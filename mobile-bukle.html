@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>studiobukle na telefonie</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;background:#ECEBE7}
+h1,h2,p{margin:0}
+.wrap{max-width:1480px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(16px,3vw,40px) 80px}
+header h1{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:600;letter-spacing:-.02em}
+header p{margin-top:12px;max-width:74ch;color:#555}
+header a{color:#1a5fb4}
+.phones{--s:.7;display:flex;flex-wrap:wrap;gap:36px 28px;margin-top:40px;justify-content:center}
+figure{margin:0;width:calc(390px * var(--s) + 20px)}
+.device{width:calc(390px * var(--s) + 20px);height:calc(844px * var(--s) + 20px);padding:10px;border-radius:46px;background:#1b1b1a;box-shadow:0 30px 50px -30px rgba(0,0,0,.45)}
+.screen{width:calc(390px * var(--s));height:calc(844px * var(--s));border-radius:36px;overflow:hidden;background:#F7F6F2}
+iframe{width:390px;height:844px;border:0;transform:scale(var(--s));transform-origin:0 0;display:block}
+figcaption{margin-top:16px;font-size:.92rem;color:#444}
+figcaption b{display:block;color:#111;font-weight:600;margin-bottom:2px}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:32px;border-top:1px solid #d4d2cc}
+.points h2{font-size:1rem;font-weight:600;margin-bottom:6px}
+.points p{color:#444;font-size:.95rem}
+@media (max-width:900px){.points{grid-template-columns:minmax(0,1fr)}.phones{--s:.72}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>studiobukle na telefonie</h1>
+    <p>Nowy układ na telefon. Obraz nie jest już przyklejony do góry ekranu, więc tekst ma całą szerokość i wysokość. Zdjęcia siedzą w treści, a tam, gdzie to ma sens, przesuwa się je w bok. Każdy telefon poniżej to działający prototyp. Desktop: <a href="prototyp-bukle.html">prototyp-bukle.html</a>, typografia: <a href="typografia.html">typografia.html</a>.</p>
+  </header>
+
+  <div class="phones">
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-bukle.html" title="Pierwszy ekran" loading="lazy"></iframe></div></div>
+      <figcaption><b>1. Pierwszy ekran</b>Wideo odsłania się jak zasłony, ale tylko na górze strony i przewija się razem z treścią. Nagłówek, opis i przycisk konsultacji mieszczą się od razu pod nim.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-bukle.html#obszary" title="Obszary" loading="lazy"></iframe></div></div>
+      <figcaption><b>2. Czym się zajmuję</b>Trzy obszary jako karty przesuwane palcem w bok. Pod spodem licznik i mosiężny pasek postępu.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-bukle.html#tkaniny" title="Tkaniny w 3D" loading="lazy"></iframe></div></div>
+      <figcaption><b>3. Tkaniny z Anglii</b>Próbka tkaniny w 3D faluje pod palcem. Pod nią wzornik przewijany w bok: dotknięcie próbki zmienia tkaninę.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-bukle.html#jak-pracujemy" title="Jak pracujemy" loading="lazy"></iframe></div></div>
+      <figcaption><b>4. Jak pracujemy</b>Dwie zakładki, a kroki jako karty w poziomie, bo to sekwencja.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-bukle.html#realizacje" title="Realizacje" loading="lazy"></iframe></div></div>
+      <figcaption><b>5. Realizacje</b>Karty z realizacjami w poziomie. Przy fotelu przełącznik Przed i Po zamiast przeciągania, żeby nie kłócił się z przesuwaniem kart.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-bukle.html#kontakt" title="Kontakt" loading="lazy"></iframe></div></div>
+      <figcaption><b>6. Kontakt</b>Kalendarz konsultacji w treści, nad formularzem. W gotowej stronie to Cal.com.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-bukle.html#menu" title="Menu" loading="lazy"></iframe></div></div>
+      <figcaption><b>7. Menu</b>Panel zasuwa się jak zasłona, linki wjeżdżają po kolei.</figcaption>
+    </figure>
+  </div>
+
+  <div class="points">
+    <div><h2>Więcej miejsca na tekst</h2><p>Na desktopie obraz dalej stoi po prawej. Na telefonie wideo jest tylko na pierwszym ekranie, a reszta strony to tekst i zdjęcia w treści.</p></div>
+    <div><h2>W poziomie tam, gdzie to ma sens</h2><p>Obszary, kroki współpracy, realizacje, opinie i wzornik tkanin przesuwa się palcem w bok. Tekst ciągły zostaje w pionie.</p></div>
+    <div><h2>Do sprawdzenia na żywo</h2><p>Tkanina w 3D działa w przeglądarce telefonu przez WebGL. Jeśli telefon go nie obsługuje, zostaje zwykłe zdjęcie próbki.</p></div>
+  </div>
+</div>
+</body>
+</html>

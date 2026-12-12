@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Grubymi nićmi: prototyp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+<style>
+:root{
+  --color-paper:#F7F6F2;
+  --color-ink:#24231F;
+  --color-ink-muted:#5E5C55;
+  --color-line:rgba(36,35,31,.14);
+  --color-line-strong:rgba(36,35,31,.32);
+  --color-chalk:#3F6694;
+  --color-green:#1F3B2E;
+  --color-green-hover:#2C4C3C;
+  --color-brass:#B08D3E;
+  --color-error:#9B3426;
+  --font-sans:"Archivo",system-ui,sans-serif;
+  --font-weight-light:320;
+  --font-weight-regular:400;
+  --font-weight-medium:500;
+  --text-display:clamp(2.1rem,3.9vw,3.6rem);
+  --text-h2:clamp(1.75rem,2.7vw,2.5rem);
+  --text-h3:1.22rem;
+  --text-lead:1.06rem;
+  --text-small:.84rem;
+  --space-gutter:clamp(20px,4vw,60px);
+  --space-section:clamp(80px,10vw,140px);
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-curtain:cubic-bezier(.65,0,.25,1);
+  --duration-fast:.2s;
+  --duration-base:.4s;
+  --duration-blind:1s;
+  --duration-reveal:1.6s;
+  --topbar:52px;
+  --stage-m:50svh;
+  interpolate-size:allow-keywords;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-sans);font-weight:var(--font-weight-regular)}
+h1,h2,h3,p,figure,blockquote,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--color-chalk);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Fragmenty do potwierdzenia z Magdą */
+.todo{text-decoration:underline dotted var(--color-chalk);text-underline-offset:4px;text-decoration-thickness:1px}
+
+.mark{position:relative;display:inline-block;padding-bottom:8px;font-weight:var(--font-weight-regular);font-stretch:112%;font-size:1.06rem;letter-spacing:.05em;white-space:nowrap}
+.mark-name{display:inline-block}
+.mark-name>span{display:inline-block;white-space:pre}
+.mark-line{position:absolute;left:0;right:.05em;bottom:0;height:4px;pointer-events:none}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mark-sub{font-size:var(--text-small);color:var(--color-ink-muted)}
+/* Logo: detal zależny od nazwy. Grubymi nićmi: ścieg z grubej nici, przeszywa się na nowo po najechaniu */
+[data-name="grubymi"] .mark-line{height:2px;background:repeating-linear-gradient(90deg,var(--color-brass) 0 7px,transparent 7px 11px)}
+[data-name="grubymi"] .mark.sew .mark-line{animation:sew .9s steps(11,end)}
+@keyframes sew{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* Na zakładkę: dwie linie zachodzą na siebie jak szew na zakładkę, po najechaniu zakładka się pogłębia */
+[data-name="zakladka"] .mark-line{background:linear-gradient(var(--color-brass),var(--color-brass)) left top/58% 1px no-repeat,linear-gradient(var(--color-brass),var(--color-brass)) right bottom/56% 1px no-repeat;transition:background-size .7s var(--ease-curtain)}
+[data-name="zakladka"] .mark:hover .mark-line,[data-name="zakladka"] .mark.sew .mark-line{background-size:72% 1px,70% 1px}
+/* Na sprężynach: litery uginają się i odbijają po najechaniu */
+[data-name="sprezyny"] .mark-line{height:1px;background:var(--color-brass);transform-origin:left}
+[data-name="sprezyny"] .mark.sew .mark-name>span{animation:boing .75s cubic-bezier(.3,.6,.3,1) backwards;animation-delay:calc(var(--i) * 28ms)}
+[data-name="sprezyny"] .mark.sew .mark-line{animation:line-boing .75s ease-out}
+@keyframes boing{0%{transform:none}25%{transform:translateY(2px) scaleY(.86)}50%{transform:translateY(-4px)}72%{transform:translateY(1px)}100%{transform:none}}
+@keyframes line-boing{0%,100%{transform:none}30%{transform:scaleX(.92)}60%{transform:scaleX(1.03)}}
+.ulink{position:relative;transition:color var(--duration-fast)}
+.ulink::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--color-chalk);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-base) var(--ease-out)}
+.ulink:hover::after,.ulink:focus-visible::after{transform:none}
+h1{font-weight:var(--font-weight-light);font-size:var(--text-display);line-height:1.08;letter-spacing:-.022em;max-width:12em;text-wrap:balance}
+h2{font-weight:var(--font-weight-light);font-size:var(--text-h2);line-height:1.12;letter-spacing:-.018em;max-width:16em;text-wrap:balance}
+h3{font-weight:var(--font-weight-regular);font-size:var(--text-h3);line-height:1.25}
+.lead{margin-top:20px;max-width:29em;font-size:var(--text-lead);line-height:1.65;color:var(--color-ink-muted)}
+.intro{margin-top:14px;max-width:30em;line-height:1.6;color:var(--color-ink-muted)}
+.actions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;border:0;background-color:var(--color-green);color:var(--color-paper);padding:15px 24px 16px;font-size:.95rem;font-weight:var(--font-weight-medium);
+  background-image:linear-gradient(var(--color-brass),var(--color-brass));background-repeat:no-repeat;background-size:0 1px;background-position:24px calc(100% - 10px);
+  transition:background-color var(--duration-base),background-size .5s var(--ease-out),opacity var(--duration-base)}
+.btn:hover,.btn:focus-visible{background-color:var(--color-green-hover);background-size:calc(100% - 48px) 1px}
+.btn:disabled{opacity:.35;cursor:default;background-size:0 1px;background-color:var(--color-green)}
+.btn-note{font-size:var(--text-small);color:var(--color-ink-muted)}
+.trust{display:flex;align-items:center;gap:12px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.trust::before{content:"";width:22px;height:1px;background:var(--color-brass);flex:none}
+
+/* ---------- Układ desktop ---------- */
+.topbar{display:none}
+.site{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}
+.col{grid-column:1;grid-row:1;padding:0 var(--space-gutter)}
+.stage{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh;z-index:9}
+.hero-copy{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:44px;padding:26px 0 30px}
+.hero-copy .trust{margin-top:30px}
+.sec{padding-top:var(--space-section);margin-top:0}
+.sec>h2+.intro{margin-top:14px}
+
+/* ---------- Scena po prawej ---------- */
+.media{position:absolute;inset:0;overflow:hidden;background:#e9e7e1;z-index:0}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media.dip video{animation:dip .5s ease-in-out}
+@keyframes dip{0%,100%{opacity:1}45%,55%{opacity:.08}}
+.edge{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--color-brass);opacity:0;z-index:3;pointer-events:none}
+.play .media{animation:curtain var(--duration-reveal) var(--ease-curtain) backwards .25s}
+.play .edge.l{animation:edge-l var(--duration-reveal) var(--ease-curtain) backwards .25s,fade .6s ease-out both calc(.25s + var(--duration-reveal))}
+.play .edge.r{animation:edge-r var(--duration-reveal) var(--ease-curtain) backwards .25s,fade .6s ease-out both calc(.25s + var(--duration-reveal))}
+@keyframes curtain{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0)}}
+@keyframes edge-l{from{left:50%}to{left:0}}
+@keyframes edge-r{from{left:50%}to{left:calc(100% - 1px)}}
+@keyframes fade{from{opacity:1}to{opacity:0}}
+
+/* Warstwy na wideo: zdjęcie, miejsce na zdjęcie, przed/po, kalendarz. Wchodzą jak roleta, z mosiężną listwą */
+.layer{position:absolute;inset:0;overflow:hidden;background:var(--color-paper)}
+.layer[hidden]{display:none}
+.rail{position:absolute;left:0;right:0;top:0;height:1px;background:var(--color-brass);z-index:10000;opacity:0;pointer-events:none}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2.5%,-2%)}}
+.ph{position:absolute;inset:76px clamp(18px,3vw,44px) clamp(18px,3vw,44px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:1px solid var(--color-line);padding:20px}
+.ph-document{inset:auto;top:50%;left:50%;width:min(64%,440px);aspect-ratio:1.414;transform:translate(-50%,-50%)}
+.ph p{font-size:.95rem}
+.ph .ph-sub{font-size:var(--text-small);color:var(--color-ink-muted)}
+
+/* Przed / po */
+.ba{--x:50%;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-przed{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba-przed img{filter:grayscale(1) sepia(.22) contrast(.8) brightness(.9)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:1px;margin-left:-.5px;background:var(--color-brass);pointer-events:none}
+.ba-grip{position:absolute;top:50%;left:50%;width:9px;height:48px;transform:translate(-50%,-50%);background:var(--color-paper);border:1px solid var(--color-brass)}
+.ba:has(.ba-range:focus-visible) .ba-grip{outline:2px solid var(--color-chalk);outline-offset:3px}
+.ba-tag{position:absolute;bottom:18px;background:rgba(247,246,242,.92);padding:5px 10px;font-size:.76rem;pointer-events:none}
+.ba-tag.l{left:18px}
+.ba-tag.r{right:18px}
+.ba-range{position:absolute;bottom:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+
+/* Kalendarz konsultacji (w gotowej stronie: Calendly) */
+.booking{display:flex;align-items:center;justify-content:center;padding:40px clamp(24px,4vw,56px);border-left:1px solid var(--color-line)}
+.bk{width:min(100%,470px)}
+.bk h3{font-weight:var(--font-weight-light);font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.012em}
+.bk-sub{margin-top:8px;color:var(--color-ink-muted);font-size:.95rem}
+.bk-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:28px}
+.bk-day>p{font-size:.8rem;line-height:1.3;color:var(--color-ink-muted);min-height:2.6em}
+.bk-day>p b{display:block;color:var(--color-ink);font-weight:var(--font-weight-medium)}
+.slot-btn{display:block;width:100%;margin-top:8px;padding:10px 0;border:1px solid var(--color-line);background:none;font-size:.88rem;font-variant-numeric:tabular-nums;transition:border-color var(--duration-fast),background-color var(--duration-fast),color var(--duration-fast)}
+.slot-btn:hover{border-color:var(--color-ink)}
+.slot-btn[aria-pressed="true"]{background:var(--color-green);border-color:var(--color-green);color:var(--color-paper)}
+.slot-btn:disabled{color:rgba(36,35,31,.28);text-decoration:line-through;border-color:transparent;cursor:default}
+.bk-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding-top:18px;border-top:1px solid var(--color-line)}
+.bk-sel{font-size:.9rem;color:var(--color-ink-muted);line-height:1.45}
+.bk-sel b{color:var(--color-ink);font-weight:var(--font-weight-medium)}
+.bk .btn{padding:12px 18px 13px;background-position:18px calc(100% - 8px);flex:none}
+.bk .btn:hover:not(:disabled){background-size:calc(100% - 36px) 1px}
+.bk-by{margin-top:14px;font-size:.76rem;color:var(--color-ink-muted)}
+
+/* Pasek scen (desktop pod tekstem, telefon na obrazie) */
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:6px;align-items:center}
+.scene{height:22px;padding:0;border:0;background:none;display:flex;align-items:center}
+.scene span{position:relative;display:block;width:100%;height:1px;background:var(--color-line);transition:height var(--duration-fast)}
+.scene span i{position:absolute;inset:0;background:var(--color-brass);transform-origin:left;transform:scaleX(var(--p,0))}
+.scene:hover span,.scene:focus-visible span{height:3px}
+.toggle{border:0;background:none;padding:0 0 0 12px;font-size:.78rem;color:var(--color-ink-muted);min-width:64px;text-align:right}
+.toggle:hover{color:var(--color-ink)}
+.cap-row{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.caption{transition:opacity .3s}
+.caption.out{opacity:0}
+.count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-bar{display:none}
+
+/* Strefy zsynchronizowane ze sceną: aktywna dostaje mosiężną linię u góry */
+.area,.work{position:relative}
+.area::before,.work::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--color-brass);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease-curtain)}
+.area.is-active::before,.work.is-active::before{transform:none}
+
+/* Obszary */
+.areas{border-top:1px solid var(--color-line);padding:clamp(40px,5vw,64px) 0 0}
+.area{min-height:58vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-top:1px solid var(--color-line);transition:opacity .5s}
+.area:first-child{border-top:0}
+.areas.tracking .area:not(.is-active){opacity:.32}
+.area p{margin-top:10px;max-width:30em;color:var(--color-ink-muted);line-height:1.6}
+.area .more{display:inline-block;margin-top:14px;font-size:.9rem;align-self:flex-start}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px;max-width:30em}
+.logos li{display:flex;align-items:center;justify-content:center;height:52px;border:1px solid var(--color-line);font-size:.72rem;color:var(--color-ink-muted);text-align:center;padding:0 6px}
+
+/* Jak pracujemy */
+.how{min-height:88vh}
+.tabs{position:relative;display:flex;gap:28px;margin-top:34px;border-bottom:1px solid var(--color-line)}
+.tab{border:0;background:none;padding:0 0 12px;font-size:1rem;color:var(--color-ink-muted);transition:color var(--duration-fast)}
+.tab:hover,.tab[aria-selected="true"]{color:var(--color-ink)}
+.tab-line{position:absolute;bottom:-1px;left:0;height:1px;width:0;background:var(--color-brass);transition:transform .55s var(--ease-curtain),width .55s var(--ease-curtain)}
+.steps{counter-reset:step;margin-top:8px;max-width:34em}
+.steps[hidden]{display:none}
+.steps.in{animation:steps-in .45s var(--ease-out)}
+@keyframes steps-in{from{opacity:0}to{opacity:1}}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px;padding:20px 0;border-bottom:1px solid var(--color-line)}
+.steps li::before{counter-increment:step;content:counter(step);grid-row:span 2;color:var(--color-chalk);font-size:.9rem;font-variant-numeric:tabular-nums;padding-top:3px}
+.steps h3{font-size:1.06rem}
+.steps p{color:var(--color-ink-muted);line-height:1.6;font-size:.97rem}
+
+/* Realizacje */
+.works{margin-top:28px;border-top:1px solid var(--color-line)}
+.work{min-height:60vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-bottom:1px solid var(--color-line)}
+.work .facts{display:grid;gap:8px;margin-top:18px;max-width:32em;font-size:.95rem}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+.facts dt{color:var(--color-ink-muted)}
+.work .hint{margin-top:18px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.work .hint::before{content:"";display:inline-block;width:22px;height:1px;background:var(--color-brass);vertical-align:middle;margin-right:10px}
+.all-works{display:inline-block;margin-top:28px}
+
+/* O mnie */
+.about-1{min-height:62vh}
+.about-2{min-height:62vh;padding-top:56px}
+.edu{margin-top:20px;max-width:32em;border-top:1px solid var(--color-line)}
+.edu li{padding:14px 0;border-bottom:1px solid var(--color-line);line-height:1.5}
+.edu li span{display:block;font-size:var(--text-small);color:var(--color-ink-muted)}
+.about-2 .intro{margin-top:20px}
+
+/* Opinie */
+.quotes{display:grid;gap:40px;margin-top:34px;max-width:32em}
+.quote blockquote p{font-weight:var(--font-weight-light);font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.45;letter-spacing:-.005em}
+.quote figcaption{margin-top:14px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.quote figcaption::before{content:"";display:inline-block;width:22px;height:1px;background:var(--color-brass);vertical-align:middle;margin-right:10px}
+
+/* FAQ */
+.faq{margin-top:30px;border-top:1px solid var(--color-line);max-width:36em}
+.faq details{border-bottom:1px solid var(--color-line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:19px 0;cursor:pointer;font-size:1.02rem;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--color-green)}
+.pm{position:relative;flex:none;width:13px;height:13px;margin-top:5px}
+.pm::before,.pm::after{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:currentColor;transition:transform .35s var(--ease-out)}
+.pm::after{transform:rotate(90deg)}
+.faq details[open] .pm::after{transform:rotate(0)}
+.faq details::details-content{height:0;overflow:clip;transition:height .4s var(--ease-out),content-visibility .4s allow-discrete}
+.faq details[open]::details-content{height:auto}
+.faq .ans{padding:0 2em 22px 0;color:var(--color-ink-muted);line-height:1.6}
+
+/* Kontakt */
+.contact-sec{padding-bottom:var(--space-section)}
+.form{display:grid;gap:24px;margin-top:36px;max-width:34em}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.field label,.legend{display:block;margin-bottom:6px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.field input,.field textarea{display:block;width:100%;font:inherit;font-size:1rem;color:var(--color-ink);background:transparent;border:0;border-bottom:1px solid var(--color-line-strong);border-radius:0;padding:8px 0 9px;transition:border-color var(--duration-fast),box-shadow var(--duration-fast)}
+.field textarea{min-height:128px;resize:vertical;border:1px solid var(--color-line-strong);padding:10px 12px;line-height:1.5}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--color-chalk);box-shadow:0 1px 0 var(--color-chalk)}
+.field textarea:focus{box-shadow:inset 0 0 0 1px var(--color-chalk)}
+.field [aria-invalid="true"]{border-color:var(--color-error)}
+.err{margin-top:6px;font-size:var(--text-small);color:var(--color-error)}
+.err:empty{display:none}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chip span{display:block;padding:9px 14px;border:1px solid var(--color-line-strong);font-size:.9rem;transition:border-color var(--duration-fast),box-shadow var(--duration-fast)}
+.chip input:hover+span{border-color:var(--color-ink)}
+.chip input:checked+span{border-color:var(--color-ink);box-shadow:inset 0 -2px 0 var(--color-brass)}
+.chip input:focus-visible+span{outline:2px solid var(--color-chalk);outline-offset:2px}
+.drop{display:flex;flex-direction:column;gap:3px;padding:22px 20px;border:1px dashed var(--color-line-strong);cursor:pointer;transition:border-color var(--duration-fast)}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--color-chalk)}
+.drop b{font-weight:var(--font-weight-medium)}
+.drop span{font-size:var(--text-small);color:var(--color-ink-muted)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs:empty{display:none}
+.thumb{position:relative;width:76px;height:76px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:4px;right:4px;width:24px;height:24px;border:0;padding:0;background:rgba(247,246,242,.94);font-size:15px;line-height:24px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.5;color:var(--color-ink-muted)}
+.consent input{margin:3px 0 0;width:17px;height:17px;accent-color:var(--color-green);flex:none}
+.consent a{color:var(--color-ink)}
+.sent{margin-top:36px;padding:28px 0;border-top:1px solid var(--color-brass);max-width:34em}
+.sent h3{font-weight:var(--font-weight-light);font-size:1.6rem}
+.sent p{margin-top:10px;color:var(--color-ink-muted);line-height:1.6}
+
+/* Stopka */
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;padding:56px var(--space-gutter) 40px;border-top:1px solid var(--color-line);font-size:.9rem;line-height:1.7;color:var(--color-ink-muted)}
+.foot .mark{color:var(--color-ink)}
+.foot a{display:block;justify-self:start;width:max-content}
+.foot a:hover{color:var(--color-ink)}
+.foot .mark+p{margin-top:10px}
+
+/* Menu jako zasłona */
+.menu-btn{background:var(--color-paper);border:0;padding:9px 16px;font-size:.86rem;color:var(--color-ink);transition:background-color var(--duration-fast)}
+.menu-btn:hover{background:#fff}
+.stage .menu-btn{position:absolute;top:20px;right:20px;z-index:6}
+.menu-panel{position:absolute;inset:0;z-index:5;background:var(--color-paper);display:flex;flex-direction:column;justify-content:space-between;gap:32px;
+  padding:88px var(--space-gutter) 36px;clip-path:inset(0 0 0 100%);transition:clip-path .75s var(--ease-curtain);border-left:1px solid var(--color-line)}
+.menu-panel.open{clip-path:inset(0)}
+.menu-panel[hidden]{display:none}
+.menu-panel nav{display:grid;gap:6px}
+.menu-panel nav a{font-weight:var(--font-weight-light);font-size:clamp(1.7rem,2.6vw,2.3rem);letter-spacing:-.015em;line-height:1.3;justify-self:start}
+.menu-panel .contact{display:grid;gap:4px;font-size:.92rem;color:var(--color-ink-muted);margin-top:18px}
+
+/* ---------- Węższy desktop ---------- */
+@media (max-width:1100px) and (min-width:761px){
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .bk-days{gap:6px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- Telefon ---------- */
+@media (max-width:760px){
+  .topbar{display:flex;position:sticky;top:0;z-index:10;height:var(--topbar);align-items:center;justify-content:space-between;padding:0 8px 0 20px;background:var(--color-paper)}
+  .site{display:block}
+  .stage{position:sticky;top:var(--topbar);height:var(--stage-m)}
+  .stage .menu-btn{display:none}
+  .col{padding:0 20px}
+  .hero-copy{min-height:0;display:block;padding:24px 0 36px}
+  .hero-copy>.brand,.hero-copy .player{display:none}
+  .topbar .mark{padding-bottom:6px;font-size:1rem}
+  .hero-copy .trust{margin-top:24px}
+  .lead{margin-top:14px;font-size:1rem}
+  .actions{margin-top:22px}
+  .m-bar{display:grid;position:absolute;left:14px;right:10px;bottom:10px;z-index:3;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:5px;transition:opacity .4s}
+  .m-bar .scene{height:18px}
+  .m-bar .scene span{height:2px;background:rgba(247,246,242,.45)}
+  .m-bar .scene span i{background:var(--color-paper)}
+  .m-bar .toggle{background:rgba(247,246,242,.92);color:var(--color-ink);padding:4px 9px;margin-left:6px;min-width:0;font-size:.72rem}
+  .stage.is-overlay .m-bar{opacity:0;pointer-events:none}
+  [data-stage]{scroll-margin-top:calc(var(--topbar) + var(--stage-m))}
+  .sec{padding-top:64px}
+  .areas{padding:28px 0 0}
+  .area{min-height:34svh;justify-content:flex-start;padding:30px 0}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how,.about-1,.about-2{min-height:0}
+  .work{min-height:40svh;justify-content:flex-start;padding:30px 0}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .facts div{grid-template-columns:5.5em minmax(0,1fr)}
+  .ph{inset:18px}
+  .ph-document{inset:auto;width:70%}
+  .booking{padding:16px 16px 14px;border-left:0;align-items:flex-start}
+  .bk h3{font-size:1.15rem}
+  .bk-sub{margin-top:4px;font-size:.84rem}
+  .bk-days{gap:5px;margin-top:14px}
+  .bk-day>p{font-size:.72rem}
+  .slot-btn{margin-top:5px;padding:7px 0;font-size:.8rem}
+  .bk-foot{margin-top:12px;padding-top:10px}
+  .bk-sel{font-size:.8rem}
+  .bk .btn{padding:10px 14px 11px;font-size:.86rem}
+  .bk-by{display:none}
+  .ba-tag{bottom:12px;font-size:.7rem}
+  .ba-tag.l{left:12px}
+  .ba-tag.r{right:12px}
+  .foot{grid-template-columns:minmax(0,1fr);gap:22px;padding:44px 20px 36px}
+  .menu-panel{position:fixed;top:var(--topbar);left:0;right:0;bottom:0;border-left:0;padding:36px 20px 32px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body data-name="grubymi">
+<header class="topbar">
+  <a class="mark" href="#" aria-label="Grubymi nićmi, strona główna"><span class="mark-name">Grubymi nićmi</span><span class="mark-line" aria-hidden="true"></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<div class="site">
+  <div class="stage" id="stage">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="menu-panel" id="menu" hidden>
+      <div><nav aria-label="Menu"><a href="#renowacja">Renowacja mebli</a><a href="#meble">Meble na zamówienie</a><a href="#dekoracje">Dekoracje okien i wnętrz</a><a href="#tkaniny">Tkaniny</a><a href="#realizacje">Realizacje</a><a href="#o-mnie">O mnie</a></nav></div>
+      <div><a class="btn" href="#kontakt">Porozmawiajmy o Twoim projekcie</a><p class="contact"><span>780 727 723</span><span>nadlesnym@gmail.com</span></p></div>
+    </div>
+    <div class="media">
+      <video muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg"><source src="assets/video/hero-1080.mp4" type="video/mp4" media="(min-width: 761px)"><source src="assets/video/hero-720.mp4" type="video/mp4"></video>
+      <div class="layer slot" hidden></div>
+      <div class="layer slot" hidden></div>
+      <div class="layer ba" hidden>
+        <img class="ba-po" alt="">
+        <div class="ba-przed"><img alt=""></div>
+        <span class="ba-line" aria-hidden="true"><span class="ba-grip"></span></span>
+        <span class="ba-tag l">Przed, <span class="todo">zdjęcie zastępcze</span></span><span class="ba-tag r">Po</span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Porównanie przed i po: przesuń w lewo albo w prawo">
+      </div>
+      <div class="layer booking" hidden></div>
+      <span class="rail" aria-hidden="true"></span>
+    </div>
+    <div class="m-bar scenes" aria-label="Realizacje w filmie"></div>
+    <span class="edge l" aria-hidden="true"></span><span class="edge r" aria-hidden="true"></span>
+  </div>
+
+  <main class="col">
+    <section class="hero-copy" data-stage="video">
+      <div class="brand"><a class="mark" href="#" aria-label="Grubymi nićmi, strona główna"><span class="mark-name">Grubymi nićmi</span><span class="mark-line" aria-hidden="true"></span></a><span class="mark-sub">pracownia tapicerska</span></div>
+      <div>
+        <h1>Renowacja, meble na zamówienie, dekoracje okien.</h1>
+        <p class="lead">Wykonuję Twój projekt albo projektuję razem z Tobą.</p>
+        <div class="actions"><a class="btn" href="#kontakt">Porozmawiajmy o Twoim projekcie</a><span class="btn-note">30 minut, bezpłatnie</span></div>
+        <p class="trust">The East London Furniture Institute, dyplom AMUSF</p>
+      </div>
+      <div class="player">
+        <div class="scenes" aria-label="Realizacje w filmie"></div>
+        <p class="cap-row"><span class="caption"></span><span class="count"></span></p>
+      </div>
+    </section>
+
+    <section class="areas" aria-label="Czym się zajmuję">
+      <article class="area" id="renowacja" data-stage="scene" data-scene="2"><h3>Renowacja mebli i antyków</h3><p>Tradycyjna renowacja foteli, krzeseł i sof. Odtwarzam oryginał albo nadaję meblowi nowy charakter, zgodnie z Twoim projektem.</p><a class="more ulink" href="#">Więcej o renowacji</a></article>
+      <article class="area" id="meble" data-stage="photo" data-src="assets/img/lawka-zdjecie.jpg" data-alt="Zielona ławka z pionowymi przeszyciami, obita tkaniną bouclé"><h3>Meble na zamówienie</h3><p>Ławki, siedziska na wymiar, wezgłowia i pufy, do domów i restauracji. Od koncepcji i wizualizacji po montaż.</p><a class="more ulink" href="#">Więcej o meblach na zamówienie</a></article>
+      <article class="area" id="dekoracje" data-stage="scene" data-scene="3"><h3>Dekoracje okien i wnętrz</h3><p>Rolety rzymskie, zasłony, lamberkiny, abażury i poduszki, szyte na miarę projektu.</p><a class="more ulink" href="#">Więcej o dekoracjach</a></article>
+      <article class="area" id="tkaniny" data-stage="scene" data-scene="1"><h3>Tkaniny</h3><p>Na stałe współpracuję z producentami tkanin z Anglii i dobieram próbki pod konkretne wnętrze.</p>
+        <ul class="logos" aria-label="Producenci tkanin"><li class="todo">Logo producenta</li><li class="todo">Logo producenta</li><li class="todo">Logo producenta</li><li class="todo">Logo producenta</li></ul>
+        <a class="more ulink" href="#">Więcej o tkaninach</a></article>
+    </section>
+
+    <section class="sec how" id="jak-pracujemy" data-stage="photo" data-src="assets/img/kadr-aksamit.jpg" data-alt="Pikowane siedzisko z żółtego aksamitu, zbliżenie" aria-labelledby="h-how">
+      <h2 id="h-how">Jak pracujemy</h2>
+      <p class="intro">Zależnie od tego, na jakim etapie jest Twój projekt.</p>
+      <div class="tabs" role="tablist" aria-label="Sposób współpracy">
+        <button class="tab" role="tab" type="button" id="tab-a" aria-selected="true" aria-controls="steps-a"
+          data-stage="photo" data-src="assets/img/kadr-aksamit.jpg" data-alt="Pikowane siedzisko z żółtego aksamitu, zbliżenie">Wykonuję Twój projekt</button>
+        <button class="tab" role="tab" type="button" id="tab-b" aria-selected="false" aria-controls="steps-b" tabindex="-1"
+          data-stage="ph" data-text="Szkic koncepcji i próbki tkanin" data-sub="zdjęcie z pracowni do zebrania">Projektuję z Tobą</button>
+        <span class="tab-line" aria-hidden="true"></span>
+      </div>
+      <ol class="steps" id="steps-a" role="tabpanel" aria-labelledby="tab-a" tabindex="0">
+        <li><h3>Projekt i wymiary</h3><p>Przesyłasz rysunki, wymiary i informację o tkaninie. Szczegóły omawiamy na bezpłatnej konsultacji.</p></li>
+        <li><h3>Wycena i próbki</h3><p>Dostajesz wycenę z terminem. Jeśli tkanina nie jest jeszcze wybrana, wysyłam próbki.</p></li>
+        <li><h3>Wykonanie</h3><p>Pracuję w pracowni w Gardei i wysyłam zdjęcia z kolejnych etapów.</p></li>
+        <li><h3>Odbiór i montaż</h3><p>Mebel wraca do wnętrza. Zasłony i rolety <span class="todo">montuję na miejscu</span>.</p></li>
+      </ol>
+      <ol class="steps" id="steps-b" role="tabpanel" aria-labelledby="tab-b" tabindex="0" hidden>
+        <li><h3>Konsultacja</h3><p>Rozmawiamy o wnętrzu, funkcji mebla i budżecie. Pierwsze 30 minut jest bezpłatne.</p></li>
+        <li><h3>Koncepcja</h3><p>Przygotowuję szkic albo wizualizację i proponuję tkaniny oraz wykończenia.</p></li>
+        <li><h3>Próbki i akceptacja</h3><p>Wysyłam próbki tkanin z Anglii, żeby pokazać je klientowi przed decyzją.</p></li>
+        <li><h3>Wykonanie i montaż</h3><p>Wykonuję mebel albo dekoracje i dostarczam je do wnętrza.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec" id="realizacje" aria-labelledby="h-works">
+      <h2 id="h-works">Realizacje</h2>
+      <p class="intro">Przy każdej podaję zakres prac, tkaninę i autora projektu wnętrza.</p>
+      <div class="works">
+        <article class="work" data-stage="ba" data-src="assets/img/kadr-fotel.jpg" data-alt="Antyczny fotel z rzeźbionymi nogami, obity tkaniną w pawie">
+          <h3>Antyczny fotel</h3>
+          <dl class="facts">
+            <div><dt>Zakres</dt><dd>Renowacja i tradycyjne tapicerowanie</dd></div>
+            <div><dt>Tkanina</dt><dd class="todo">producent i wzór do uzupełnienia</dd></div>
+            <div><dt>Projekt</dt><dd class="todo">pracownia, miasto</dd></div>
+          </dl>
+          <p class="hint">Przeciągnij po zdjęciu, żeby porównać stan przed i po.</p>
+        </article>
+        <article class="work" data-stage="photo" data-src="assets/img/kadr-lawka.jpg" data-alt="Zielona ławka bouclé z pionowymi przeszyciami, zbliżenie siedziska">
+          <h3>Ławka z przeszyciami</h3>
+          <dl class="facts">
+            <div><dt>Zakres</dt><dd>Mebel na zamówienie, od koncepcji po montaż</dd></div>
+            <div><dt>Tkanina</dt><dd>Bouclé, <span class="todo">producent do uzupełnienia</span></dd></div>
+            <div><dt>Projekt</dt><dd class="todo">pracownia, miasto</dd></div>
+          </dl>
+        </article>
+        <article class="work" data-stage="photo" data-src="assets/img/kadr-rolety.jpg" data-alt="Rolety rzymskie z tkaniny w rośliny i owoce, nad oknem w ramach">
+          <h3>Rolety rzymskie i abażur</h3>
+          <dl class="facts">
+            <div><dt>Zakres</dt><dd>Dekoracje okien, szycie i montaż</dd></div>
+            <div><dt>Tkanina</dt><dd class="todo">producent i wzór do uzupełnienia</dd></div>
+            <div><dt>Projekt</dt><dd class="todo">pracownia, miasto</dd></div>
+          </dl>
+        </article>
+      </div>
+      <a class="all-works ulink" href="#">Wszystkie realizacje</a>
+    </section>
+
+    <section class="sec" id="o-mnie" aria-labelledby="h-about">
+      <div class="about-1" data-stage="ph" data-text="Portret Magdy w pracowni" data-sub="zdjęcie do zebrania">
+        <h2 id="h-about">O mnie</h2>
+        <p class="intro">Jestem Magda. Prowadzę pracownię tapicerską w Gardei koło Kwidzyna. Rzemiosła renowacji mebli uczyłam się w Londynie i stamtąd przywiozłam tradycyjne techniki oraz kontakty z producentami tkanin.</p>
+      </div>
+      <div class="about-2" data-stage="ph" data-shape="document" data-text="Dyplom AMUSF" data-sub="skan do zebrania">
+        <h3>Wykształcenie</h3>
+        <ul class="edu">
+          <li>London Metropolitan University<span>The East London Furniture Institute</span></li>
+          <li>Shoreditch Design Rooms<span>Renowacja i tapicerstwo tradycyjne</span></li>
+          <li>Dyplom AMUSF<span>Association of Master Upholsterers and Soft Furnishers</span></li>
+        </ul>
+        <p class="intro">Na stałe współpracuję z producentami tkanin wysokiej jakości z Anglii.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="opinie" data-stage="video" aria-labelledby="h-quotes">
+      <h2 id="h-quotes">Opinie projektantów</h2>
+      <div class="quotes">
+        <figure class="quote"><blockquote><p class="todo">Miejsce na opinię projektantki lub projektanta: dwa, trzy zdania o współpracy, terminach i jakości wykonania.</p></blockquote><figcaption>Imię i nazwisko, pracownia projektowa</figcaption></figure>
+        <figure class="quote"><blockquote><p class="todo">Druga opinia, najlepiej o innym obszarze, na przykład o dekoracjach okien albo meblu na zamówienie.</p></blockquote><figcaption>Imię i nazwisko, pracownia projektowa</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="faq" data-stage="video" aria-labelledby="h-faq">
+      <h2 id="h-faq">Pytania projektantów</h2>
+      <div class="faq">
+        <details><summary>Czy pracujesz poza Pomorzem?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Pracownia jest w Gardei koło Kwidzyna. Przyjmuję zlecenia z całej Polski, <span class="todo">transport i montaż poza Pomorzem wyceniam osobno</span>.</p></details>
+        <details><summary>Ile trwa realizacja?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Zależy od zakresu prac i dostępności tkaniny. Termin podaję razem z wyceną, <span class="todo">zwykle od 3 do 8 tygodni</span>.</p></details>
+        <details><summary>Jak wyceniasz zlecenie?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Na podstawie zdjęć, wymiarów i opisu projektu. Wycenę dostajesz na piśmie, z zakresem prac i terminem.</p></details>
+        <details><summary>Czy mogę dostarczyć własną tkaninę?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Tak. Podam, ile metrów potrzeba, i sprawdzę, czy tkanina nadaje się do obicia danego mebla.</p></details>
+        <details><summary>Jakie są warunki dla pracowni projektowych?<span class="pm" aria-hidden="true"></span></summary><p class="ans"><span class="todo">Rabat albo prowizja dla projektantów, do ustalenia z Magdą.</span></p></details>
+        <details><summary>Czy wystawiasz fakturę VAT?<span class="pm" aria-hidden="true"></span></summary><p class="ans"><span class="todo">Tak, wystawiam faktury na firmę.</span></p></details>
+        <details><summary>Czy mogę dostać próbki tkanin?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Tak, wysyłam próbki od producentów, z którymi współpracuję, <span class="todo">bezpłatnie albo za zwrotem kosztów wysyłki</span>.</p></details>
+      </div>
+    </section>
+
+    <section class="sec contact-sec" id="kontakt" data-stage="booking" aria-labelledby="h-contact">
+      <h2 id="h-contact">Porozmawiajmy o Twoim projekcie</h2>
+      <p class="intro">Pierwsza konsultacja trwa 30 minut i jest bezpłatna. Wybierz termin w kalendarzu albo opisz projekt w formularzu, a odpiszę z pytaniami lub wyceną.</p>
+      <form class="form" id="form" novalidate>
+        <div class="field"><label for="f-name">Imię i nazwisko</label><input id="f-name" name="name" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+        <div class="row2">
+          <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" aria-describedby="e-mail"><p class="err" id="e-mail"></p></div>
+          <div class="field"><label for="f-tel">Telefon (opcjonalnie)</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="f-studio">Pracownia lub firma (opcjonalnie)</label><input id="f-studio" name="studio" autocomplete="organization"></div>
+        <fieldset><legend class="legend">Czego dotyczy projekt</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="area" value="renowacja"><span>Renowacja</span></label>
+            <label class="chip"><input type="checkbox" name="area" value="meble"><span>Mebel na zamówienie</span></label>
+            <label class="chip"><input type="checkbox" name="area" value="dekoracje"><span>Dekoracje okien</span></label>
+            <label class="chip"><input type="checkbox" name="area" value="tkaniny"><span>Tkaniny</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="f-desc">Opis projektu</label><textarea id="f-desc" name="desc" aria-describedby="e-desc" placeholder="Jaki mebel albo dekoracja, wymiary, tkanina, termin"></textarea><p class="err" id="e-desc"></p></div>
+        <div>
+          <label class="drop" id="drop"><b>Dodaj zdjęcia mebla lub wnętrza</b><span>albo przeciągnij je tutaj. JPG lub PNG, do 10 MB każde.</span><input id="f-files" type="file" accept="image/*" multiple></label>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div>
+          <label class="consent"><input type="checkbox" id="f-ok" aria-describedby="e-ok"><span>Zgadzam się na przetwarzanie moich danych w celu odpowiedzi na zapytanie. Szczegóły w <a class="ulink" href="#">polityce prywatności</a>.</span></label>
+          <p class="err" id="e-ok"></p>
+        </div>
+        <div><button class="btn" type="submit">Wyślij zapytanie</button></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div><a class="mark" href="#" aria-label="Grubymi nićmi, strona główna"><span class="mark-name">Grubymi nićmi</span><span class="mark-line" aria-hidden="true"></span></a><p>Pracownia tapicerska<br>Klasztorek 1, 82-520 Gardeja</p></div>
+  <div><a class="ulink" href="tel:+48780727723">780 727 723</a><a class="ulink" href="mailto:nadlesnym@gmail.com">nadlesnym@gmail.com</a><a class="ulink" href="#">Instagram</a></div>
+  <nav aria-label="Stopka"><a class="ulink" href="#renowacja">Renowacja mebli</a><a class="ulink" href="#meble">Meble na zamówienie</a><a class="ulink" href="#dekoracje">Dekoracje okien i wnętrz</a><a class="ulink" href="#tkaniny">Tkaniny</a></nav>
+  <div><a class="ulink" href="#realizacje">Realizacje</a><a class="ulink" href="#">Polityka prywatności</a><p><span class="domain">grubyminicmi.pl</span>, © 2026</p></div>
+</footer>
+
+<script>
+// Nazwa robocza: ?nazwa=grubymi | zakladka | sprezyny
+(() => {
+  const NAMES = {
+    grubymi:  { name: 'Grubymi nićmi', domain: 'grubyminicmi.pl' },
+    zakladka: { name: 'Na zakładkę',   domain: 'nazakladke.pl' },
+    sprezyny: { name: 'Na sprężynach', domain: 'nasprezynach.pl' }
+  };
+  const key = NAMES[new URLSearchParams(location.search).get('nazwa')] ? new URLSearchParams(location.search).get('nazwa') : 'grubymi';
+  const { name, domain } = NAMES[key];
+  document.body.dataset.name = key;
+  document.title = name + ': prototyp';
+  document.querySelectorAll('.mark').forEach(m => {
+    m.setAttribute('aria-label', name + ', strona główna');
+    const box = m.querySelector('.mark-name'); box.setAttribute('aria-hidden', 'true'); box.textContent = '';
+    [...name].forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.style.setProperty('--i', i); box.append(s); });
+    // Detal logo odtwarza się po najechaniu i raz po wejściu na stronę
+    let t = 0;
+    m.play = () => { m.classList.remove('sew'); void m.offsetWidth; m.classList.add('sew'); clearTimeout(t); t = setTimeout(() => m.classList.remove('sew'), 1400); };
+    m.addEventListener('mouseenter', m.play); m.addEventListener('focus', m.play);
+  });
+  document.querySelectorAll('.domain').forEach(d => { d.textContent = domain; });
+  setTimeout(() => document.querySelectorAll('.brand .mark, .topbar .mark').forEach(m => m.play()), 1900);
+})();
+
+(() => {
+  // Sceny w wideo (s). Podpisy robocze, do potwierdzenia z Magdą.
+  const SCENES = [
+    { t: 0,  label: 'Ławka z pionowymi przeszyciami, bouclé' },
+    { t: 5,  label: 'Siedzisko pikowane, aksamit' },
+    { t: 9,  label: 'Antyczny fotel po renowacji' },
+    { t: 14, label: 'Rolety rzymskie i abażur' }
+  ];
+  const END = 18;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 760px)');
+  const BLIND = 1000, EASE = 'cubic-bezier(.65,0,.25,1)';
+  const endOf = i => SCENES[i + 1]?.t ?? END;
+  const sceneAt = t => { for (let i = SCENES.length - 1; i >= 0; i--) if (t >= SCENES[i].t) return i; return 0; };
+
+  const stage = document.getElementById('stage');
+  const media = stage.querySelector('.media'), video = media.querySelector('video');
+  const cap = document.querySelector('.caption'), count = document.querySelector('.count');
+  let current = -1, raf = 0, only = null, userPaused = reduce;
+
+  // ---------- Wideo: paski scen, podpisy, pauza ----------
+  const fills = [], toggles = [];
+  document.querySelectorAll('.scenes').forEach(box => {
+    const f = [];
+    SCENES.forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'scene'; b.setAttribute('aria-label', 'Przejdź do: ' + s.label);
+      b.innerHTML = '<span><i></i></span>';
+      b.addEventListener('click', () => { only = null; seek(s.t + .02); if (video.paused && !reduce) { userPaused = false; start(); } });
+      box.append(b); f.push(b.querySelector('i'));
+    });
+    const tg = document.createElement('button');
+    tg.type = 'button'; tg.className = 'toggle';
+    tg.addEventListener('click', () => { if (video.paused) { userPaused = false; start(); } else { userPaused = true; stop(); } });
+    box.append(tg); toggles.push(tg); fills.push(f);
+  });
+  const setToggle = txt => toggles.forEach(t => t.textContent = txt);
+
+  function label(i) {
+    cap.classList.add('out');
+    setTimeout(() => { cap.textContent = SCENES[i].label; count.textContent = (i + 1) + ' z ' + SCENES.length; cap.classList.remove('out'); }, 250);
+  }
+  function tick() {
+    let t = video.currentTime;
+    if (only !== null && (t >= endOf(only) - .1 || t < SCENES[only].t)) { video.currentTime = SCENES[only].t + .02; t = video.currentTime; }
+    const idx = sceneAt(t);
+    fills.forEach(f => f.forEach((el, i) => el.style.setProperty('--p', i < idx ? 1 : i > idx ? 0 : Math.min(1, (t - SCENES[i].t) / (endOf(i) - SCENES[i].t)))));
+    if (idx !== current) { current = idx; label(idx); }
+  }
+  function loop() { tick(); raf = requestAnimationFrame(loop); }
+  function start() { video.play().catch(() => {}); setToggle('Pauza'); cancelAnimationFrame(raf); loop(); }
+  function stop() { video.pause(); setToggle('Odtwórz'); cancelAnimationFrame(raf); tick(); }
+  function seek(t) { video.currentTime = t; tick(); }
+
+  // ---------- Warstwy na wideo: wchodzą jak roleta, z mosiężną listwą ----------
+  const slots = [...media.querySelectorAll('.slot')];
+  const ba = media.querySelector('.ba'), book = media.querySelector('.booking'), rail = media.querySelector('.rail');
+  const layers = [...slots, ba, book];
+  let top = null, z = 1, curKey = 'video';
+
+  function runRail(down) {
+    if (reduce) return;
+    const a = 'calc(0% + 0px)', b = 'calc(100% - 1px)';
+    rail.animate([{ top: down ? a : b, opacity: 1 }, { top: down ? b : a, opacity: 1, offset: .85 }, { top: down ? b : a, opacity: 0 }],
+      { duration: BLIND * 1.15, easing: EASE });
+  }
+  function reveal(layer) {
+    layer.getAnimations().forEach(a => a.cancel());
+    layer.hidden = false; layer.style.zIndex = ++z; top = layer;
+    stage.classList.add('is-overlay');
+    const done = () => {
+      if (top !== layer) return;
+      layers.forEach(l => { if (l !== layer) l.hidden = true; });
+      video.pause(); cancelAnimationFrame(raf);
+    };
+    if (reduce) return done();
+    layer.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], { duration: BLIND, easing: EASE }).onfinish = done;
+    runRail(true);
+  }
+  function retract() {
+    const layer = top; if (!layer) return;
+    top = null; stage.classList.remove('is-overlay');
+    if (!userPaused) start();
+    const done = () => { if (top !== layer) layer.hidden = true; if (!top) z = 1; };
+    if (reduce) return done();
+    const a = layer.animate([{ clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: BLIND, easing: EASE, fill: 'forwards' });
+    a.onfinish = () => { done(); a.cancel(); };
+    runRail(false);
+  }
+
+  const specOf = el => ({ ...el.dataset });
+  const keyOf = s => [s.stage, s.src, s.scene, s.text].join('|');
+  function show(s) {
+    const k = keyOf(s); if (k === curKey) return;
+    const wasOverlay = !!top; curKey = k;
+    if (s.stage === 'video' || s.stage === 'scene') {
+      retract();
+      only = s.stage === 'scene' ? +s.scene : null;
+      if (only === null) return;
+      if (wasOverlay) return seek(SCENES[only].t + .02);
+      media.classList.remove('dip'); void media.offsetWidth; media.classList.add('dip');
+      return setTimeout(() => seek(SCENES[only].t + .02), 230);
+    }
+    let layer;
+    if (s.stage === 'photo' || s.stage === 'ph') {
+      layer = slots.find(l => l !== top);
+      layer.innerHTML = s.stage === 'photo'
+        ? `<img src="${s.src}" alt="${s.alt || ''}">`
+        : `<div class="ph${s.shape === 'document' ? ' ph-document' : ''}"><p>${s.text}</p><p class="ph-sub todo">${s.sub || ''}</p></div>`;
+    } else if (s.stage === 'ba') {
+      layer = ba;
+      ba.querySelectorAll('img').forEach(i => { i.src = s.src; });
+      ba.querySelector('.ba-po').alt = s.alt || '';
+      setTimeout(hintBA, BLIND * .7);
+    } else if (s.stage === 'booking') {
+      layer = book;
+    }
+    if (layer) reveal(layer);
+  }
+
+  // Wczytaj zdjęcia z góry, żeby roleta nie odsłaniała pustego tła
+  document.querySelectorAll('[data-src]').forEach(el => { const i = new Image(); i.src = el.dataset.src; });
+
+  // ---------- Przed / po ----------
+  const range = ba.querySelector('.ba-range');
+  let baX = 50, hinted = false;
+  function setX(v) { baX = Math.max(0, Math.min(100, v)); ba.style.setProperty('--x', baX + '%'); range.value = Math.round(baX); }
+  const xFrom = e => { const r = ba.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+  let pressed = false;
+  ba.addEventListener('pointerdown', e => { pressed = true; hinted = true; if (e.pointerType === 'mouse') { setX(xFrom(e)); ba.setPointerCapture(e.pointerId); } });
+  ba.addEventListener('pointermove', e => { if (pressed) setX(xFrom(e)); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => ba.addEventListener(t, () => { pressed = false; }));
+  range.addEventListener('input', () => { hinted = true; setX(+range.value); });
+  function hintBA() {
+    // Jedno przesunięcie linii, żeby było widać, że można ją przeciągać
+    if (hinted || reduce) return; hinted = true;
+    const from = 78, to = 50, t0 = performance.now(), d = 1100;
+    const step = now => { const p = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - p, 3); setX(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  // ---------- Kalendarz konsultacji (makieta Calendly) ----------
+  const DAY = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
+  const MON = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  const SHORT = ['nd', 'pon', 'wt', 'śr', 'czw', 'pt', 'sob'];
+  const SLOTS = ['9:00', '11:30', '15:00'];
+  const days = []; const d = new Date();
+  while (days.length < 5) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) days.push(new Date(d)); }
+  book.innerHTML = `<div class="bk">
+    <h3>Bezpłatna konsultacja, 30 minut</h3>
+    <p class="bk-sub">Rozmowa online albo telefoniczna. Wybierz termin.</p>
+    <div class="bk-days" role="group" aria-label="Wolne terminy">${days.map((day, i) => `<div class="bk-day"><p><b>${SHORT[day.getDay()]}</b>${day.getDate()} ${MON[day.getMonth()].slice(0, 3)}</p>${SLOTS.map((s, j) =>
+      `<button type="button" class="slot-btn" aria-pressed="false" data-day="${i}" data-slot="${j}"${(i * 3 + j) % 5 === 1 ? ' disabled aria-label="' + s + ', zajęty"' : ''}>${s}</button>`).join('')}</div>`).join('')}</div>
+    <div class="bk-foot"><p class="bk-sel" aria-live="polite">Nie wybrano terminu</p><button class="btn bk-go" type="button" disabled>Zarezerwuj termin</button></div>
+    <p class="bk-by">Kalendarz Calendly</p>
+  </div>`;
+  const sel = book.querySelector('.bk-sel'), go = book.querySelector('.bk-go');
+  let picked = null;
+  const when = p => `${DAY[days[p.day].getDay()]}, ${days[p.day].getDate()} ${MON[days[p.day].getMonth()]}, ${SLOTS[p.slot]}`;
+  book.querySelectorAll('.slot-btn').forEach(b => b.addEventListener('click', () => {
+    book.querySelectorAll('.slot-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    picked = { day: +b.dataset.day, slot: +b.dataset.slot };
+    sel.innerHTML = `<b>${when(picked)}</b>`; go.disabled = false; go.textContent = 'Zarezerwuj termin';
+  }));
+  go.addEventListener('click', () => {
+    if (!picked) return;
+    sel.innerHTML = `Termin zarezerwowany: <b>${when(picked)}</b>. Potwierdzenie przyjdzie e-mailem.`;
+    go.disabled = true; go.textContent = 'Zarezerwowano';
+  });
+
+  // ---------- Jak pracujemy: dwie zakładki, każda z własnym obrazem ----------
+  const how = document.getElementById('jak-pracujemy');
+  const tabs = [...how.querySelectorAll('.tab')], tabLine = how.querySelector('.tab-line');
+  function placeLine(tab) { tabLine.style.width = tab.offsetWidth + 'px'; tabLine.style.transform = `translateX(${tab.offsetLeft}px)`; }
+  function selectTab(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      if (on && panel.hidden) { panel.hidden = false; panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in'); }
+      else if (!on) panel.hidden = true;
+    });
+    placeLine(tab); if (focus) tab.focus();
+    ['stage', 'src', 'alt', 'text', 'sub'].forEach(k => { if (tab.dataset[k] !== undefined) how.dataset[k] = tab.dataset[k]; else delete how.dataset[k]; });
+    if (active === how) show(specOf(how));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) { e.preventDefault(); selectTab(tabs[(i + n + tabs.length) % tabs.length], true); }
+    });
+  });
+  requestAnimationFrame(() => placeLine(tabs[0]));
+  addEventListener('resize', () => placeLine(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
+  document.fonts?.ready.then(() => placeLine(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
+
+  // ---------- Przewijanie przełącza scenę ----------
+  const areas = document.querySelector('.areas');
+  const zones = [...document.querySelectorAll('main [data-stage]')].filter(z => !z.classList.contains('tab'));
+  let io, active = null;
+  function setActive(zone) {
+    active = zone;
+    zones.forEach(x => x.classList.toggle('is-active', x === zone));
+    areas.classList.toggle('tracking', zone.classList.contains('area'));
+    show(specOf(zone));
+  }
+  function observe() {
+    io?.disconnect();
+    io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setActive(e.target); }),
+      { root: document, rootMargin: mobile.matches ? '-58% 0px -36% 0px' : '-45% 0px -45% 0px' });
+    zones.forEach(x => io.observe(x));
+  }
+  observe(); mobile.addEventListener('change', observe);
+
+  // ---------- Formularz ----------
+  const form = document.getElementById('form');
+  const fileInput = document.getElementById('f-files'), drop = document.getElementById('drop'), thumbs = document.getElementById('thumbs');
+  let files = [];
+  function syncFiles() {
+    const dt = new DataTransfer(); files.forEach(f => dt.items.add(f)); fileInput.files = dt.files;
+    thumbs.innerHTML = '';
+    files.forEach((f, i) => {
+      const box = document.createElement('div'); box.className = 'thumb';
+      const img = document.createElement('img'); img.alt = ''; img.src = URL.createObjectURL(f); img.onload = () => URL.revokeObjectURL(img.src);
+      const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', 'Usuń zdjęcie ' + f.name);
+      rm.addEventListener('click', () => { files.splice(i, 1); syncFiles(); fileInput.focus(); });
+      box.append(img, rm); thumbs.append(box);
+    });
+  }
+  const addFiles = list => { files = files.concat([...list].filter(f => f.type.startsWith('image/'))); syncFiles(); };
+  fileInput.addEventListener('change', () => addFiles(fileInput.files));
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+
+  const rules = [
+    ['f-name', 'e-name', v => v.trim() ? '' : 'Wpisz imię i nazwisko.'],
+    ['f-mail', 'e-mail', v => !v.trim() ? 'Wpisz adres e-mail, na który mam odpisać.' : /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()) ? '' : 'Sprawdź adres e-mail: brakuje w nim znaku @ albo domeny.'],
+    ['f-desc', 'e-desc', v => v.trim() ? '' : 'Opisz krótko projekt: jaki mebel albo dekoracja, wymiary, termin.'],
+    ['f-ok', 'e-ok', (v, el) => el.checked ? '' : 'Zaznacz zgodę, żebym mogła odpowiedzieć na zapytanie.']
+  ];
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let first = null;
+    rules.forEach(([id, eid, check]) => {
+      const el = document.getElementById(id), msg = check(el.value, el);
+      document.getElementById(eid).textContent = msg;
+      el.setAttribute('aria-invalid', String(!!msg));
+      if (msg && !first) first = el;
+    });
+    if (first) return first.focus();
+    const sent = document.createElement('div'); sent.className = 'sent'; sent.tabIndex = -1;
+    sent.innerHTML = '<h3>Zapytanie wysłane</h3><p>Dziękuję. Odpiszę w ciągu <span class="todo">dwóch dni roboczych</span>, z pytaniami albo wstępną wyceną.</p>';
+    form.replaceWith(sent); sent.focus();
+  });
+  form.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', () => {
+    if (el.getAttribute('aria-invalid') !== 'true') return;
+    const r = rules.find(([id]) => id === el.id); if (!r) return;
+    const msg = r[2](el.value, el); document.getElementById(r[1]).textContent = msg; el.setAttribute('aria-invalid', String(!!msg));
+  }));
+
+  // ---------- Menu jako zasłona ----------
+  const panel = document.getElementById('menu'), btns = [...document.querySelectorAll('.menu-btn')];
+  const isOpen = () => panel.classList.contains('open');
+  function openMenu(focusLink) {
+    panel.hidden = false; void panel.offsetWidth; panel.classList.add('open');
+    btns.forEach(b => { b.setAttribute('aria-expanded', 'true'); b.textContent = 'Zamknij'; });
+    if (focusLink) setTimeout(() => panel.querySelector('a').focus({ preventScroll: true }), 300);
+  }
+  function closeMenu(refocus) {
+    panel.classList.remove('open');
+    btns.forEach(b => { b.setAttribute('aria-expanded', 'false'); b.textContent = 'Menu'; });
+    setTimeout(() => { if (!isOpen()) panel.hidden = true; }, 760);
+    if (refocus) btns.find(b => b.offsetParent)?.focus();
+  }
+  btns.forEach(b => b.addEventListener('click', () => isOpen() ? closeMenu(false) : openMenu(true)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) closeMenu(true); });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu(false)));
+
+  // ---------- Start: odsłonięcie jak zasłony ----------
+  cap.textContent = SCENES[0].label; count.textContent = '1 z ' + SCENES.length; current = 0; setToggle('Odtwórz');
+  document.body.classList.add('play');
+  if (!reduce) start();
+
+  // Stany do podglądu: #renowacja, #meble, #dekoracje, #tkaniny, #jak-pracujemy, #realizacje, #o-mnie, #kontakt, #menu
+  const h = location.hash.slice(1);
+  const jump = { 'realizacje': '.work', 'o-mnie': '.about-1' };
+  if (h === 'menu') setTimeout(() => openMenu(false), 900);
+  else if (h) {
+    const el = jump[h] ? document.querySelector(jump[h]) : document.getElementById(h);
+    // Po wczytaniu fontów, bo zmieniają wysokość tekstu nad celem
+    if (el) (document.fonts?.ready ?? Promise.resolve()).then(() => requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: 'instant' })));
+  }
+})();
+</script>
+</body>
+</html>

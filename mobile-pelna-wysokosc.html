@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pełna wysokość na telefonie</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;background:#ECEBE7}
+h1,h2,p{margin:0}
+.wrap{max-width:1480px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(16px,3vw,40px) 80px}
+header h1{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:600;letter-spacing:-.02em}
+header p{margin-top:12px;max-width:74ch;color:#555}
+header a{color:#1a5fb4}
+.phones{--s:.7;display:flex;flex-wrap:wrap;gap:36px 28px;margin-top:40px;justify-content:center}
+figure{margin:0;width:calc(390px * var(--s) + 20px)}
+.device{width:calc(390px * var(--s) + 20px);height:calc(844px * var(--s) + 20px);padding:10px;border-radius:46px;background:#1b1b1a;box-shadow:0 30px 50px -30px rgba(0,0,0,.45)}
+.screen{width:calc(390px * var(--s));height:calc(844px * var(--s));border-radius:36px;overflow:hidden;background:#F7F6F2}
+iframe{width:390px;height:844px;border:0;transform:scale(var(--s));transform-origin:0 0;display:block}
+figcaption{margin-top:16px;font-size:.92rem;color:#444}
+figcaption b{display:block;color:#111;font-weight:600;margin-bottom:2px}
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:32px;border-top:1px solid #d4d2cc}
+.points h2{font-size:1rem;font-weight:600;margin-bottom:6px}
+.points p{color:#444;font-size:.95rem}
+@media (max-width:900px){.points{grid-template-columns:minmax(0,1fr)}.phones{--s:.72}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Pełna wysokość na telefonie</h1>
+    <p>Na desktopie obraz stoi po prawej, na telefonie zostaje u góry ekranu, pod paskiem z menu, i zajmuje połowę wysokości. Tekst przewija się pod nim, a obraz przechodzi do tego, o czym czytasz: realizacji, porównania przed i po, portretu, a na końcu kalendarza konsultacji. Każdy telefon poniżej to działający prototyp: można w nim przewijać i klikać. Wersja desktop: <a href="prototyp-pelna-wysokosc.html">prototyp-pelna-wysokosc.html</a>.</p>
+  </header>
+
+  <div class="phones">
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-pelna-wysokosc.html" title="Pierwszy ekran"></iframe></div></div>
+      <figcaption><b>1. Pierwszy ekran</b>Wideo rozsuwa się jak zasłony. Na dole obrazu cienki pasek czterech realizacji i pauza.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-pelna-wysokosc.html#renowacja" title="Przewijanie, renowacja"></iframe></div></div>
+      <figcaption><b>2. Czytasz o renowacji</b>Obraz u góry przechodzi do fotela po renowacji i zapętla tylko tę scenę.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-pelna-wysokosc.html#meble" title="Zdjęcie zamiast wideo"></iframe></div></div>
+      <figcaption><b>3. Zdjęcie zamiast wideo</b>Przy meblach na zamówienie pojawia się zdjęcie od klientki z powolnym przybliżeniem. Tak można animować każde dostarczone zdjęcie.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-pelna-wysokosc.html#menu" title="Menu"></iframe></div></div>
+      <figcaption><b>4. Menu</b>Panel zasuwa się od prawej jak zasłona, pasek z nazwą zostaje na miejscu. Na dole przycisk konsultacji i kontakt.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-pelna-wysokosc.html#realizacje" title="Realizacje, przed i po"></iframe></div></div>
+      <figcaption><b>5. Realizacje, przed i po</b>Zdjęcie realizacji opuszcza się na wideo jak roleta. Przeciągnięcie palcem w poprzek porównuje stan przed i po, przewijanie w pionie działa dalej.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-pelna-wysokosc.html#o-mnie" title="O mnie"></iframe></div></div>
+      <figcaption><b>6. O mnie</b>Miejsce na portret Magdy, a przy wykształceniu na skan dyplomu. Ramki pokazują, jakich zdjęć jeszcze potrzebujemy.</figcaption>
+    </figure>
+    <figure>
+      <div class="device"><div class="screen"><iframe src="prototyp-pelna-wysokosc.html#kontakt" title="Kontakt i rezerwacja"></iframe></div></div>
+      <figcaption><b>7. Kontakt</b>Na górze kalendarz bezpłatnej konsultacji, pod nim formularz ze zdjęciami mebla. W gotowej stronie kalendarz to Calendly.</figcaption>
+    </figure>
+  </div>
+
+  <div class="points">
+    <div><h2>Proporcje</h2><p>Obraz zajmuje połowę ekranu, tekst drugą. Pierwszy ekran mieści nagłówek, opis i przycisk konsultacji bez przewijania.</p></div>
+    <div><h2>Wideo i zdjęcia</h2><p>Każda sekcja może mieć scenę z wideo, zdjęcie, porównanie przed i po albo kalendarz. Zdjęcia wchodzą jak roleta, z cienką mosiężną listwą na krawędzi, i powoli się przybliżają.</p></div>
+    <div><h2>Do zebrania od Magdy</h2><p>Fragmenty podkreślone kropkami to miejsca do uzupełnienia: zdjęcia przed, portret, dyplom, opinie, producenci tkanin, terminy i warunki.</p></div>
+    <div><h2>Do sprawdzenia na żywo</h2><p>Na prawdziwym telefonie pasek przeglądarki zmienia wysokość ekranu. Obraz liczy się od mniejszej wysokości, więc nie skacze.</p></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trzy nazwy do wyboru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+<style>
+:root{
+  --color-paper:#F7F6F2;
+  --color-ink:#24231F;
+  --color-ink-muted:#5E5C55;
+  --color-line:rgba(36,35,31,.14);
+  --color-chalk:#3F6694;
+  --color-green:#1F3B2E;
+  --color-brass:#B08D3E;
+  --font-sans:"Archivo",system-ui,sans-serif;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-curtain:cubic-bezier(.65,0,.25,1);
+  --gutter:clamp(20px,4vw,60px);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-sans)}
+h1,h2,h3,p,figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--color-chalk);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(32px,5vw,64px) var(--gutter) 96px}
+
+header h1{font-weight:320;font-size:clamp(2rem,3.6vw,3rem);letter-spacing:-.02em;line-height:1.1}
+header p{margin-top:14px;max-width:44em;color:var(--color-ink-muted);line-height:1.6}
+
+/* Zakładki */
+.tabs{position:relative;display:flex;gap:clamp(20px,3vw,40px);margin-top:40px;border-bottom:1px solid var(--color-line);overflow-x:auto}
+.tab{border:0;background:none;padding:0 0 14px;font-size:1.02rem;color:var(--color-ink-muted);white-space:nowrap;transition:color .2s}
+.tab:hover,.tab[aria-selected="true"]{color:var(--color-ink)}
+.tab-line{position:absolute;bottom:0;left:0;height:1px;width:0;background:var(--color-brass);transition:transform .55s var(--ease-curtain),width .55s var(--ease-curtain)}
+.panel[hidden]{display:none}
+
+/* Logo w dużej skali: te same proporcje co w prototypie, liczone w em */
+.mark{position:relative;display:inline-block;padding-bottom:.47em;font-weight:400;font-stretch:112%;letter-spacing:.05em;white-space:nowrap;line-height:1.1;border:0;background:none;text-align:left}
+.mark-name{display:inline-block}
+.mark-name>span{display:inline-block;white-space:pre}
+.mark-line{position:absolute;left:0;right:.05em;bottom:0;height:.24em;pointer-events:none}
+[data-name="grubymi"] .mark-line{height:max(2px,.05em);background:repeating-linear-gradient(90deg,var(--color-brass) 0 .34em,transparent .34em .56em)}
+[data-name="grubymi"] .mark.sew .mark-line{animation:sew .9s steps(11,end)}
+@keyframes sew{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+[data-name="zakladka"] .mark-line{--w:max(1px,.028em);background:linear-gradient(var(--color-brass),var(--color-brass)) left top/58% var(--w) no-repeat,linear-gradient(var(--color-brass),var(--color-brass)) right bottom/56% var(--w) no-repeat;transition:background-size .7s var(--ease-curtain)}
+[data-name="zakladka"] .mark:hover .mark-line,[data-name="zakladka"] .mark.sew .mark-line{background-size:72% var(--w),70% var(--w)}
+[data-name="sprezyny"] .mark-line{height:max(1px,.028em);background:var(--color-brass);transform-origin:left}
+[data-name="sprezyny"] .mark.sew .mark-name>span{animation:boing .75s cubic-bezier(.3,.6,.3,1) backwards;animation-delay:calc(var(--i) * 28ms)}
+[data-name="sprezyny"] .mark.sew .mark-line{animation:line-boing .75s ease-out}
+@keyframes boing{0%{transform:none}25%{transform:translateY(.12em) scaleY(.86)}50%{transform:translateY(-.24em)}72%{transform:translateY(.06em)}100%{transform:none}}
+@keyframes line-boing{0%,100%{transform:none}30%{transform:scaleX(.92)}60%{transform:scaleX(1.03)}}
+
+/* Panel nazwy */
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px clamp(32px,5vw,80px);align-items:end;padding:clamp(48px,6vw,88px) 0 clamp(40px,5vw,64px);border-bottom:1px solid var(--color-line)}
+.specimen .mark{font-size:clamp(2.2rem,4.6vw,4.4rem)}
+.specimen .sub{margin-top:22px;display:flex;gap:10px 28px;flex-wrap:wrap;font-size:.92rem;color:var(--color-ink-muted)}
+.specimen .hint{margin-top:10px;font-size:.84rem;color:var(--color-ink-muted)}
+.about{display:grid;gap:18px;max-width:34em}
+.about p{line-height:1.65;color:var(--color-ink-muted)}
+.about .say{color:var(--color-ink);font-weight:320;font-size:1.25rem;line-height:1.4;letter-spacing:-.005em}
+.about dl{display:grid;gap:6px;margin:0;font-size:.92rem}
+.about dl div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px}
+.about dt{color:var(--color-ink-muted)}
+.about dd{margin:0}
+
+/* Na stronie: desktop i telefon */
+.live{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,3vw,48px);align-items:start;margin-top:40px}
+.live h3{font-weight:400;font-size:.92rem;color:var(--color-ink-muted);margin-bottom:12px}
+.desk{position:relative;aspect-ratio:1440/900;overflow:hidden;border:1px solid var(--color-line);background:#ECEBE7}
+.desk iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform:scale(var(--s,.5));transform-origin:0 0}
+.phone{--p:.62;width:calc(390px * var(--p) + 20px);height:calc(844px * var(--p) + 20px);padding:10px;border-radius:44px;background:#1b1b1a;box-shadow:0 30px 50px -30px rgba(0,0,0,.45)}
+.phone .screen{width:calc(390px * var(--p));height:calc(844px * var(--p));border-radius:34px;overflow:hidden;background:var(--color-paper)}
+.phone iframe{width:390px;height:844px;border:0;transform:scale(var(--p));transform-origin:0 0;display:block}
+.note{margin-top:14px;font-size:.84rem;color:var(--color-ink-muted)}
+.note a{color:var(--color-chalk)}
+
+/* Obok siebie */
+.side{margin-top:clamp(64px,8vw,112px);padding-top:32px;border-top:1px solid var(--color-line)}
+.side h2{font-weight:320;font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.015em}
+.side>p{margin-top:8px;color:var(--color-ink-muted)}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px;border:1px solid var(--color-line)}
+.bar .mark{font-size:1.06rem;cursor:default}
+.bar span.menu{font-size:.86rem}
+
+@media (max-width:980px){
+  .intro{grid-template-columns:minmax(0,1fr);align-items:start}
+  .live{grid-template-columns:minmax(0,1fr)}
+  .phone{justify-self:center}
+  .bars{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .desk-wrap{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Trzy nazwy do wyboru</h1>
+    <p>Każda nazwa w logo i na żywej stronie. Najedź na logo albo je kliknij, żeby zobaczyć detal. Podglądy pod spodem działają: można w nich przewijać i klikać.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Nazwy">
+    <button class="tab" role="tab" type="button" id="t-grubymi" aria-controls="p-grubymi" aria-selected="true">Grubymi nićmi</button>
+    <button class="tab" role="tab" type="button" id="t-zakladka" aria-controls="p-zakladka" aria-selected="false" tabindex="-1">Na zakładkę</button>
+    <button class="tab" role="tab" type="button" id="t-sprezyny" aria-controls="p-sprezyny" aria-selected="false" tabindex="-1">Na sprężynach</button>
+    <span class="tab-line" aria-hidden="true"></span>
+  </div>
+
+  <section class="panel" id="p-grubymi" role="tabpanel" aria-labelledby="t-grubymi" data-name="grubymi">
+    <div class="intro">
+      <div class="specimen">
+        <button class="mark" type="button" data-word="Grubymi nićmi"><span class="mark-name"></span><span class="mark-line" aria-hidden="true"></span></button>
+        <p class="sub"><span>pracownia tapicerska</span><span>grubyminicmi.pl</span></p>
+        <p class="hint">Pod nazwą ścieg z grubej nici. Po najechaniu przeszywa się na nowo, ścieg po ściegu.</p>
+      </div>
+      <div class="about">
+        <p class="say">„Fotel odnawiała mi pracownia Grubymi nićmi.”</p>
+        <p>Tradycyjne tapicerstwo naprawdę szyje się grubymi nićmi i sznurkiem: wiąże się nimi sprężyny, przeszywa krawędzie, pikuje. Idiom zna każdy, a tu działa na odwrót: niczego nie ukrywamy, pokazujemy rzemiosło.</p>
+        <dl><div><dt>Charakter</dt><dd>przekorny, z dystansem</dd></div><div><dt>Domena</dt><dd>grubyminicmi.pl, wolna</dd></div></dl>
+      </div>
+    </div>
+    <div class="live"></div>
+  </section>
+
+  <section class="panel" id="p-zakladka" role="tabpanel" aria-labelledby="t-zakladka" data-name="zakladka" hidden>
+    <div class="intro">
+      <div class="specimen">
+        <button class="mark" type="button" data-word="Na zakładkę"><span class="mark-name"></span><span class="mark-line" aria-hidden="true"></span></button>
+        <p class="sub"><span>pracownia tapicerska</span><span>nazakladke.pl</span></p>
+        <p class="hint">Pod nazwą dwie linie zachodzą na siebie jak szew na zakładkę. Po najechaniu zakładka się pogłębia.</p>
+      </div>
+      <div class="about">
+        <p class="say">„Zasłony i ławkę szyła mi pracownia Na zakładkę.”</p>
+        <p>Zakładka to szew, w którym jedna tkanina zachodzi na drugą, i fałda w zasłonie albo rolecie rzymskiej. Na zakładkę pracuje się też z projektantem: koncepcja przechodzi płynnie w wykonanie.</p>
+        <dl><div><dt>Charakter</dt><dd>ciepły, o współpracy</dd></div><div><dt>Domena</dt><dd>nazakladke.pl, wolna</dd></div></dl>
+      </div>
+    </div>
+    <div class="live"></div>
+  </section>
+
+  <section class="panel" id="p-sprezyny" role="tabpanel" aria-labelledby="t-sprezyny" data-name="sprezyny" hidden>
+    <div class="intro">
+      <div class="specimen">
+        <button class="mark" type="button" data-word="Na sprężynach"><span class="mark-name"></span><span class="mark-line" aria-hidden="true"></span></button>
+        <p class="sub"><span>pracownia tapicerska</span><span>nasprezynach.pl</span></p>
+        <p class="hint">Po najechaniu litery uginają się i odbijają jak siedzisko na sprężynach.</p>
+      </div>
+      <div class="about">
+        <p class="say">„Ławkę do restauracji zrobiła nam pracownia Na sprężynach.”</p>
+        <p>Sprężyny są w środku każdego tradycyjnego siedziska, od antycznego fotela po ławkę na zamówienie. „Jak na sprężynach” to też energia i lekkość. Z trzech nazw ta najmocniej mówi o meblach.</p>
+        <dl><div><dt>Charakter</dt><dd>lekki, energiczny</dd></div><div><dt>Domena</dt><dd>nasprezynach.pl, wolna</dd></div></dl>
+      </div>
+    </div>
+    <div class="live"></div>
+  </section>
+
+  <section class="side" aria-labelledby="h-side">
+    <h2 id="h-side">Obok siebie</h2>
+    <p>Tak wygląda górny pasek strony na telefonie. Najedź, żeby porównać detale.</p>
+    <div class="bars">
+      <div class="bar" data-name="grubymi"><span class="mark" data-word="Grubymi nićmi"><span class="mark-name"></span><span class="mark-line" aria-hidden="true"></span></span><span class="menu">Menu</span></div>
+      <div class="bar" data-name="zakladka"><span class="mark" data-word="Na zakładkę"><span class="mark-name"></span><span class="mark-line" aria-hidden="true"></span></span><span class="menu">Menu</span></div>
+      <div class="bar" data-name="sprezyny"><span class="mark" data-word="Na sprężynach"><span class="mark-name"></span><span class="mark-line" aria-hidden="true"></span></span><span class="menu">Menu</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  // Logo: litery w osobnych spanach (do odbicia przy sprężynach), detal po najechaniu, kliknięciu i wyborze zakładki
+  document.querySelectorAll('.mark').forEach(m => {
+    const word = m.dataset.word, box = m.querySelector('.mark-name');
+    m.setAttribute('aria-label', word + (m.tagName === 'BUTTON' ? ': pokaż detal logo' : ''));
+    box.setAttribute('aria-hidden', 'true');
+    [...word].forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.style.setProperty('--i', i); box.append(s); });
+    let t = 0;
+    m.play = () => { m.classList.remove('sew'); void m.offsetWidth; m.classList.add('sew'); clearTimeout(t); t = setTimeout(() => m.classList.remove('sew'), 1400); };
+    m.addEventListener('mouseenter', m.play);
+    m.addEventListener('click', m.play);
+  });
+
+  // Podglądy ładują się tylko w otwartej zakładce, żeby nie grały trzy wideo naraz
+  const live = (key, word) => `
+    <div class="desk-wrap"><h3>Desktop</h3><div class="desk"><iframe title="${word}: strona na desktopie" data-src="prototyp-pelna-wysokosc.html?nazwa=${key}"></iframe></div>
+      <p class="note">Pełny ekran: <a href="prototyp-pelna-wysokosc.html?nazwa=${key}" target="_blank" rel="noopener">otwórz prototyp z nazwą ${word}</a></p></div>
+    <div><h3>Telefon</h3><div class="phone"><div class="screen"><iframe title="${word}: strona na telefonie" data-src="prototyp-pelna-wysokosc.html?nazwa=${key}"></iframe></div></div></div>`;
+  const panels = [...document.querySelectorAll('.panel')];
+  panels.forEach(p => { p.querySelector('.live').innerHTML = live(p.dataset.name, p.querySelector('.specimen .mark').dataset.word); });
+
+  function scaleDesk() {
+    document.querySelectorAll('.desk').forEach(d => d.style.setProperty('--s', d.clientWidth / 1440));
+  }
+  new ResizeObserver(scaleDesk).observe(document.body);
+
+  const tabs = [...document.querySelectorAll('.tab')], line = document.querySelector('.tab-line');
+  const place = t => { line.style.width = t.offsetWidth + 'px'; line.style.transform = `translateX(${t.offsetLeft}px)`; };
+  function select(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab, p = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; p.hidden = !on;
+      p.querySelectorAll('iframe').forEach(f => { f.src = on ? f.dataset.src : 'about:blank'; });
+      if (on) setTimeout(() => p.querySelector('.specimen .mark').play(), 350);
+    });
+    place(tab); scaleDesk();
+    if (focus) tab.focus();
+    history.replaceState(null, '', '#' + tab.id.slice(2));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) { e.preventDefault(); select(tabs[(i + n + tabs.length) % tabs.length], true); }
+    });
+  });
+  const start = tabs.find(t => '#' + t.id.slice(2) === location.hash) || tabs[0];
+  (document.fonts?.ready ?? Promise.resolve()).then(() => select(start));
+  addEventListener('resize', () => place(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.studiobukle.pl"
+        }
+      ],
+      "destination": "https://studiobukle.pl/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "studiobukle.vercel.app"
+        }
+      ],
+      "destination": "https://studiobukle.pl/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/prototyp-bukle"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(kierunki.*|nazwy|typografia|mobile-.*|prototyp-pelna-wysokosc|etykiety|ksiega-znaku)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

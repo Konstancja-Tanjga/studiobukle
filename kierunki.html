@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Trzy kierunki wizualne, pracownia Magdy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Serif&family=Instrument+Sans:wght@400;500;600&family=Archivo:wdth,wght@62..125,300..800&display=swap">
+<style>
+/* ---------- Dokument porównawczy (neutralny, nie konkuruje z kierunkami) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;background:#fff}
+h1,h2,h3,p,ul,figure,pre{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #1a5fb4;outline-offset:3px}
+.doc{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.doc-head{padding:clamp(40px,6vw,72px) 0 28px}
+.doc-head h1{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.doc-head p{margin-top:14px;max-width:68ch;color:#555}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid #ddd;margin-top:28px;position:sticky;top:0;background:#fff;z-index:20;padding-top:8px}
+.tabs button{background:none;border:0;padding:12px 16px 14px;border-bottom:2px solid transparent;margin-bottom:-1px;color:#666;font-weight:500}
+.tabs button[aria-selected="true"]{color:#111;border-bottom-color:#111}
+.tabs button:hover{color:#111}
+.panel{padding:32px 0 56px}
+.panel-bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.panel-bar p{color:#666;font-size:.92rem}
+.replay{background:#f2f2f2;border:1px solid #ddd;border-radius:6px;padding:7px 14px;font-size:.9rem}
+.replay:hover{background:#e8e8e8}
+.frame{border:1px solid #d6d6d6;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 #eee}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:44px}
+.spec h2{font-size:1.15rem;font-weight:600;margin-bottom:12px}
+.spec section+section{margin-top:36px}
+.spec p,.spec li{color:#444;max-width:62ch}
+.spec ul.list{display:grid;gap:10px}
+.spec ul.list li{padding-left:18px;position:relative}
+.spec ul.list li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:7px;border-radius:50%;background:#bbb}
+.spec b{color:#111;font-weight:600}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sw{border:1px solid #e2e2e2;border-radius:6px;overflow:hidden;font-size:.84rem}
+.sw i{display:block;height:64px}
+.sw div{padding:8px 10px 10px;display:grid;gap:1px}
+.sw strong{font-weight:600;font-size:.88rem}
+.sw span{color:#666;font-variant-numeric:tabular-nums}
+.type-row{border-top:1px solid #eee;padding:14px 0}
+.type-row:last-child{border-bottom:1px solid #eee}
+.type-row small{display:block;color:#777;font-size:.8rem;margin-bottom:4px}
+pre.wire{font:12.5px/1.35 ui-monospace,Menlo,monospace;background:#f6f6f6;border-radius:6px;padding:14px 16px;overflow-x:auto;color:#333}
+.compare{padding:48px 0 80px;border-top:1px solid #ddd}
+.compare h2{font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+.compare>p{margin-top:10px;color:#555;max-width:72ch}
+.tbl-wrap{overflow-x:auto;margin-top:24px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid #e6e6e6}
+thead th{font-weight:600;border-bottom:1px solid #bbb}
+tbody th{font-weight:500;color:#555;width:18%}
+.rec{margin-top:32px;padding:22px 24px;background:#f5f7fa;border-radius:8px;max-width:84ch}
+.rec h3{font-size:1.1rem;font-weight:600;margin-bottom:8px}
+.rec p+p{margin-top:10px}
+@media (max-width:860px){.spec{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Wspólne dla makiet ---------- */
+.hero{position:relative;overflow:hidden}
+.hero a{color:inherit;text-decoration:none}
+
+/* =====================================================================
+   A. ANGIELSKI WARSZTAT
+   ===================================================================== */
+.A{--green:#1F3B2E;--green2:#2A4939;--calico:#EEEAE0;--brass:#B08D3E;--oxblood:#6B2230;--ink:#1C1B18;
+  background:var(--green);color:var(--calico);font-family:"Libre Caslon Text",Georgia,serif;padding:22px clamp(18px,3.5vw,48px) 30px}
+.A .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.A .mark{font-family:"Libre Caslon Display",serif;font-size:1.9rem;line-height:1;letter-spacing:.01em}
+.A .mark em{font-family:"Libre Caslon Text",serif;font-size:.78rem;font-style:italic;display:block;opacity:.75;margin-top:4px;letter-spacing:0}
+.A .links{display:flex;gap:22px;font-size:.92rem;flex-wrap:wrap}
+.A .stitch{background:linear-gradient(90deg,var(--brass) 55%,transparent 0) 0 100%/7px 1px repeat-x;background-size:0 1px;padding-bottom:3px;transition:background-size .5s cubic-bezier(.3,.7,.2,1)}
+.A .stitch:hover,.A .stitch:focus-visible{background-size:7px 1px;animation:sew .9s linear infinite}
+@keyframes sew{to{background-position:7px 100%}}
+.A .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(26px,4vw,48px);align-items:center}
+.A .photo{position:relative;aspect-ratio:4/4.3;background:var(--green2);display:grid;place-items:center}
+.A .photo svg.chair{width:64%;height:auto}
+.A .photo figcaption{position:absolute;left:16px;right:16px;top:14px;font-size:.78rem;font-style:italic;opacity:.6}
+.A .nails{position:absolute;left:10px;right:10px;bottom:12px;display:flex;justify-content:space-between}
+.A .nails i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#F2DFA6 0 18%,var(--brass) 45%,#6E5520 100%);box-shadow:0 1px 1px rgba(0,0,0,.45)}
+.A.play .nails i{animation:tack .32s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--i) * 42ms + 250ms)}
+@keyframes tack{0%{opacity:0;transform:translateY(-14px) scale(1.5)}60%{opacity:1;transform:translateY(0) scale(.86,1.1)}100%{transform:none}}
+.A h1{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:clamp(2.4rem,4.6vw,4.3rem);line-height:1.03;letter-spacing:-.01em}
+.A .lead{margin-top:20px;font-size:1.04rem;line-height:1.65;max-width:34em;opacity:.88}
+.A .ticket{position:relative;margin-top:34px;background:var(--calico);color:var(--ink);padding:22px 24px 22px 54px;max-width:420px;transform:rotate(-2deg);transform-origin:20px 50%;
+  transition:transform .6s cubic-bezier(.3,1.6,.4,1);clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+.A .ticket::before{content:"";position:absolute;left:20px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--green);box-shadow:inset 0 0 0 2px var(--brass)}
+.A .ticket:hover,.A .ticket:focus-within{transform:rotate(.6deg)}
+.A .ticket b{display:block;font-family:"Libre Caslon Display",serif;font-weight:400;font-size:1.35rem}
+.A .ticket span{display:block;font-size:.88rem;font-style:italic;color:#5a564d;margin-top:2px}
+.A .btn{margin-top:16px;display:inline-flex;align-items:center;gap:0;background:var(--oxblood);color:var(--calico);border:0;padding:13px 20px;font-family:inherit;font-size:.98rem;transition:gap .3s,background .3s}
+.A .btn::before{content:"";width:0;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#F2DFA6 0 18%,var(--brass) 50%);transition:width .3s}
+.A .btn:hover,.A .btn:focus-visible{background:#561a26;gap:10px}
+.A .btn:hover::before,.A .btn:focus-visible::before{width:9px}
+.A .trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:clamp(26px,4vw,44px);padding-top:18px;border-top:1px solid rgba(238,234,224,.18);font-size:.88rem;opacity:.85}
+.A .trust span{display:inline-flex;gap:10px;align-items:center}
+.A .trust span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brass)}
+@media (max-width:820px){.A .grid{grid-template-columns:minmax(0,1fr)}.A .photo{aspect-ratio:4/3.2}.A .photo svg.chair{width:42%;margin-top:28px}.A .links{display:none}.A .nails i:nth-child(even){display:none}.A .trust{gap:10px 28px}}
+
+/* =====================================================================
+   B. GALERIA TKANIN
+   ===================================================================== */
+.B{--chalk:#F3F2EF;--graphite:#2B2C30;--mid:#67686D;--line:#D9D8D3;--acc:#2E3A6B;
+  background:var(--chalk);color:var(--graphite);font-family:"Instrument Sans",system-ui,sans-serif;padding:22px clamp(18px,3.5vw,48px) 34px;transition:--acc .5s}
+.B .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.B .mark{font-family:"Instrument Serif",serif;font-size:2rem;line-height:1}
+.B .links{display:flex;gap:22px;font-size:.92rem;flex-wrap:wrap;color:var(--mid)}
+.B .links a{transition:color .2s}
+.B .links a:hover{color:var(--graphite)}
+.B .nav-cta{border:1px solid var(--graphite);padding:8px 14px;font-size:.9rem;border-radius:999px;transition:background .25s,color .25s}
+.B .nav-cta:hover{background:var(--graphite);color:var(--chalk)}
+.B .rail{position:relative;margin-top:30px;padding-top:14px;border-top:3px solid #9b9a95;display:flex;gap:10px;overflow-x:auto;padding-bottom:16px;scrollbar-width:thin}
+.B .swatch{flex:1 0 auto;position:relative;height:clamp(180px,24vw,270px);border:0;padding:0;transform-origin:50% -14px;transition:transform .35s cubic-bezier(.3,1.4,.4,1),box-shadow .35s}
+.B .swatch::before{content:"";position:absolute;left:50%;top:-16px;width:2px;height:16px;background:#8a8984;transform:translateX(-50%)}
+.B .swatch:hover,.B .swatch:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 24px -14px rgba(0,0,0,.5)}
+.B .swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--chalk),0 0 0 5px var(--graphite)}
+.B .swatch .tag{position:absolute;left:8px;bottom:8px;right:8px;background:var(--chalk);color:var(--graphite);font-size:.76rem;text-align:left;padding:5px 7px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.B .swatch:hover .tag,.B .swatch:focus-visible .tag,.B .swatch[aria-pressed="true"] .tag{opacity:1;transform:none}
+.B.play .swatch{animation:swing 1.3s cubic-bezier(.3,.6,.3,1) backwards;animation-delay:calc(var(--i) * 80ms + 150ms)}
+@keyframes swing{0%{opacity:0;transform:translateY(-40px) rotate(-10deg)}25%{opacity:1;transform:rotate(7deg)}45%{transform:rotate(-4deg)}65%{transform:rotate(2deg)}82%{transform:rotate(-.8deg)}100%{transform:none}}
+/* wzory tkanin w CSS (w produkcji: zdjęcia makro próbek) */
+.f-velvet{width:120px;background:linear-gradient(115deg,#3c4a24,#6a7d3f 38%,#4b5a2c 52%,#2f3a1c)}
+.f-linen{width:150px;background:repeating-linear-gradient(0deg,rgba(60,45,20,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 4px),#D6CCB7}
+.f-ticking{width:100px;background:repeating-linear-gradient(90deg,#2E3A6B 0 4px,transparent 4px 13px,#2E3A6B 13px 14px,transparent 14px 26px),#ECE8DE}
+.f-chevron{width:135px;background:linear-gradient(135deg,#5A524A 25%,transparent 25%) -10px 0/20px 20px,linear-gradient(225deg,#5A524A 25%,transparent 25%) -10px 0/20px 20px,linear-gradient(315deg,#5A524A 25%,transparent 25%) 0 0/20px 20px,linear-gradient(45deg,#5A524A 25%,transparent 25%) 0 0/20px 20px,#8B8175}
+.f-check{width:110px;background:repeating-linear-gradient(90deg,rgba(61,74,63,.55) 0 9px,transparent 9px 18px),repeating-linear-gradient(0deg,rgba(61,74,63,.55) 0 9px,transparent 9px 18px),#E6E2D6}
+.f-floral{width:160px;background:radial-gradient(circle at 30% 30%,#D9A3A0 0 3px,transparent 4px) 0 0/22px 22px,radial-gradient(circle at 75% 70%,#9BB08A 0 3px,transparent 4px) 0 0/22px 22px,radial-gradient(circle at 50% 50%,rgba(122,46,59,.35) 0 6px,transparent 7px) 11px 11px/22px 22px,#7A2E3B}
+.f-boucle{width:115px;background:radial-gradient(circle,rgba(255,255,255,.55) 0 1.4px,transparent 2px) 0 0/7px 7px,radial-gradient(circle,rgba(0,0,0,.12) 0 1.6px,transparent 2.2px) 3px 4px/9px 9px,#D8D3CA}
+.B .below{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(20px,3vw,36px);align-items:end}
+.B h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2.6rem,5.2vw,5rem);line-height:.98;letter-spacing:-.015em}
+.B .lead{margin-top:18px;max-width:36em;color:var(--mid);font-size:1.02rem}
+.B .btn{margin-top:24px;display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-size:1rem;font-weight:500;transition:background .5s,transform .2s}
+.B .btn:hover{transform:translateY(-1px)}
+.B .btn:active{transform:scale(.98)}
+.B .card{border-top:1px solid var(--line);padding-top:16px}
+.B .card small{color:var(--mid);font-size:.82rem}
+.B .card h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.7rem;line-height:1.1;margin-top:4px;color:var(--acc);transition:color .5s}
+.B .card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0;font-size:.9rem}
+.B .card dt{color:var(--mid)}
+.B .card dd{margin:0}
+.B .card .fade{transition:opacity .2s}
+.B .card.swap .fade{opacity:0}
+.B .logos{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.B .logos span{flex:1 1 70px;height:34px;border:1px dashed #b9b8b2;display:grid;place-items:center;font-size:.72rem;color:var(--mid)}
+@media (max-width:820px){.B .below{grid-template-columns:minmax(0,1fr)}.B .links{display:none}}
+
+/* =====================================================================
+   C. PRACOWNIA OD KUCHNI
+   ===================================================================== */
+.C{--linen:#E8E6E0;--graphite:#24231F;--hessian:#9A7B4F;--chalk:#3F6694;--chalkline:#5B82B0;--yellow:#E2C25B;--paper:#F7F6F2;
+  background:var(--linen);color:var(--graphite);font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;padding:22px clamp(18px,3.5vw,48px) 30px}
+.C .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.C .mark{font-weight:750;font-stretch:75%;font-size:1.6rem;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.C .mark svg{width:38px;height:10px}
+.C .links{display:flex;gap:22px;font-size:.9rem;flex-wrap:wrap;font-stretch:87%}
+.C .links a{position:relative}
+.C .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--chalkline);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.5,0,.2,1)}
+.C .links a:hover::after{transform:none}
+.C .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);margin-top:clamp(22px,3.5vw,44px);align-items:center}
+.C h1{font-weight:720;font-stretch:72%;font-size:clamp(2.6rem,5.4vw,5rem);line-height:.96;letter-spacing:-.015em}
+.C .lead{margin-top:20px;max-width:34em;font-size:1.02rem;line-height:1.6;color:#4a4842}
+.C .btn{margin-top:26px;display:inline-flex;align-items:center;gap:10px;background:var(--graphite);color:var(--linen);border:0;padding:14px 22px;font-family:inherit;font-weight:560;font-size:1rem;transition:background .3s}
+.C .btn:hover,.C .btn:focus-visible{background:var(--chalk)}
+.C .note{margin-top:10px;font-size:.86rem;color:var(--chalk)}
+.C .board{background:var(--paper);padding:14px 10px 6px;position:relative}
+.C .board svg{width:100%;height:auto;display:block}
+.C .cap{min-height:3.2em;padding:6px 12px 8px;font-size:.9rem;color:#4a4842;border-top:1px dashed #cfcbc0}
+.C .cap b{font-weight:640;color:var(--graphite)}
+.C .ly,.C .lb{transition:opacity .3s}
+.C svg.dim .ly:not(.on),.C svg.dim .lb:not(.on){opacity:.18}
+.C .lb{cursor:pointer;outline:none}
+.C .lb text{font-family:"Archivo",sans-serif;font-size:15px;fill:var(--graphite)}
+.C .lb text.n{fill:var(--chalk);font-weight:700}
+.C .lb .lead-line{stroke:var(--chalkline);stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+.C .lb.on .hl{opacity:1}
+.C .lb .hl{opacity:0;fill:var(--yellow);transition:opacity .25s}
+.C.play .ly{animation:layer .55s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--i) * 190ms + 200ms)}
+@keyframes layer{0%{opacity:0;transform:translateY(-26px)}100%{opacity:1;transform:none}}
+.C.play .lb{animation:lbl .4s ease-out backwards;animation-delay:calc(var(--i) * 190ms + 420ms)}
+@keyframes lbl{0%{opacity:0;transform:translateX(-8px)}100%{opacity:1;transform:none}}
+.C.play .springs{animation:squash .5s ease-in-out both;animation-delay:1.05s;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes squash{0%,100%{transform:none}45%{transform:scaleY(.94)}}
+@media (max-width:820px){.C .grid{grid-template-columns:minmax(0,1fr)}.C .links{display:none}}
+.C .legend{display:none}
+@media (max-width:600px){
+  .C .lb{display:none}
+  .C .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 4px 4px;margin:0;list-style:none}
+  .C .legend button{width:100%;min-height:44px;text-align:left;background:none;border:1px solid #d6d2c6;padding:8px 10px;font:inherit;font-size:.86rem;font-stretch:87%;color:var(--graphite)}
+  .C .legend button b{color:var(--chalk);margin-right:6px}
+  .C .legend button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero *,.hero{animation:none !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="doc">
+  <header class="doc-head">
+    <h1>Trzy kierunki wizualne dla pracowni Magdy</h1>
+    <p>Każdy kierunek ma działającą makietę hero z jednym zaplanowanym momentem ruchu i kilkoma mikrointerakcjami do wypróbowania myszą i klawiaturą. Pod makietą: paleta, typografia, układ, motion i to, czego kierunek wymaga od Magdy. Nazwy na makietach są robocze, każda pochodzi z innej grupy propozycji.</p>
+    <div class="tabs" role="tablist" aria-label="Kierunki wizualne">
+      <button role="tab" id="t-a" aria-controls="p-a" aria-selected="true">Angielski warsztat</button>
+      <button role="tab" id="t-b" aria-controls="p-b" aria-selected="false" tabindex="-1">Galeria tkanin</button>
+      <button role="tab" id="t-c" aria-controls="p-c" aria-selected="false" tabindex="-1">Pracownia od kuchni</button>
+    </div>
+  </header>
+
+  <!-- ================= A ================= -->
+  <section class="panel" id="p-a" role="tabpanel" aria-labelledby="t-a">
+    <div class="panel-bar"><p>Makieta hero, desktop. Najedź na menu, bilecik i przycisk.</p><button class="replay" type="button">Odtwórz animację</button></div>
+    <div class="frame">
+      <div class="hero A">
+        <div class="nav">
+          <a class="mark" href="#p-a">Calico<em>pracownia tapicerska Magdy</em></a>
+          <nav class="links" aria-label="Makieta menu A"><a class="stitch" href="#p-a">Renowacja</a><a class="stitch" href="#p-a">Meble na zamówienie</a><a class="stitch" href="#p-a">Okna i wnętrza</a><a class="stitch" href="#p-a">Tkaniny</a><a class="stitch" href="#p-a">Realizacje</a></nav>
+        </div>
+        <div class="grid">
+          <figure class="photo">
+            <figcaption>Miejsce na zdjęcie: fotel uszak w trakcie renowacji, boczne światło z okna pracowni</figcaption>
+            <svg class="chair" viewBox="0 0 200 220" fill="none" stroke="#B08D3E" stroke-width="2" aria-hidden="true">
+              <path d="M52 120 V40 C52 18 148 18 148 40 V120"/>
+              <path d="M52 62 C30 60 26 74 30 92 L38 128 M148 62 C170 60 174 74 170 92 L162 128"/>
+              <path d="M38 128 H162 V158 H38 Z"/>
+              <path d="M44 128 C60 114 140 114 156 128"/>
+              <path d="M46 158 L42 196 M154 158 L158 196 M70 158 L68 186 M130 158 L132 186"/>
+            </svg>
+            <div class="nails" aria-hidden="true"></div>
+          </figure>
+          <div>
+            <h1>Tapicerstwo tradycyjne, wyuczone w Londynie</h1>
+            <p class="lead">Odnawiam antyki, robię meble tapicerowane na zamówienie i szyję dekoracje okien. Pracuję dla projektantów wnętrz, na tkaninach od angielskich producentów, z którymi współpracuję na stałe.</p>
+            <div class="ticket">
+              <b>Pierwsza konsultacja</b>
+              <span>30 minut, bezpłatnie</span>
+              <a class="btn" href="#p-a">Porozmawiajmy o Twoim projekcie</a>
+            </div>
+          </div>
+        </div>
+        <div class="trust"><span>Dyplom AMUSF, The East London Furniture Institute</span><span>Tkaniny od producentów z Anglii</span><span>Gardeja, Pomorze</span></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <div>
+        <section>
+          <h2>Paleta</h2>
+          <div class="sw-grid">
+            <div class="sw"><i style="background:#1F3B2E"></i><div><strong>Zieleń warsztatu</strong><span>#1F3B2E</span><span>tło główne</span></div></div>
+            <div class="sw"><i style="background:#EEEAE0"></i><div><strong>Calico</strong><span>#EEEAE0</span><span>tekst na zieleni 10.2:1</span></div></div>
+            <div class="sw"><i style="background:#B08D3E"></i><div><strong>Mosiądz</strong><span>#B08D3E</span><span>tylko ćwieki i ściegi</span></div></div>
+            <div class="sw"><i style="background:#6B2230"></i><div><strong>Oxblood</strong><span>#6B2230</span><span>CTA, calico 9.3:1</span></div></div>
+            <div class="sw"><i style="background:#1C1B18"></i><div><strong>Atrament</strong><span>#1C1B18</span><span>tekst na calico</span></div></div>
+          </div>
+          <p style="margin-top:12px">Zieleń zajmuje większość ekranu, a podstrony z dłuższym tekstem przechodzą na calico. Mosiądz nigdy nie jest kolorem tekstu (kontrast 3.9:1), to wyłącznie metal.</p>
+        </section>
+        <section>
+          <h2>Typografia</h2>
+          <div class="type-row"><small>Nagłówki: Libre Caslon Display 400</small><p style="font-family:'Libre Caslon Display';font-size:2.2rem;line-height:1.05">Renowacja foteli i krzeseł</p></div>
+          <div class="type-row"><small>Tekst i kursywa na podpisy: Libre Caslon Text 400</small><p style="font-family:'Libre Caslon Text';font-size:1.05rem">Obicie mebli tkaniną klienta lub z naszych wzorników. <em>Fotel klubowy, przed i po renowacji.</em></p></div>
+          <p style="margin-top:12px">Caslon to krój z XVIII-wiecznego Londynu, więc jest częścią opowieści o warsztacie, a nie tylko ozdobą. Jedna rodzina w dwóch optycznych rozmiarach, z pełnym zestawem polskich znaków. Skala 1.333, tekst 17 px.</p>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Układ hero</h2>
+<pre class="wire">┌───────────────────────────────────────────────┐
+│ Calico                 Renowacja  Meble  ...  │
+│                                               │
+│ ┌──────────────────┐   Tapicerstwo            │
+│ │                  │   tradycyjne, wyuczone   │
+│ │  zdjęcie mebla   │   w Londynie             │
+│ │  w pracowni      │                          │
+│ │                  │   lead (2–3 zdania)      │
+│ │ ● ● ● ● ● ● ● ●  │   ╭─○ bilecik ────────╮  │
+│ └──────────────────┘   │ konsultacja 30 min│  │
+│                        ╰ [Porozmawiajmy]  ─╯  │
+│ ● dyplom AMUSF  ● tkaniny z Anglii  ● Pomorze │
+└───────────────────────────────────────────────┘</pre>
+          <p style="margin-top:10px">Zdjęcie po lewej, tekst wyrównany do lewej. CTA mieści się na bileciku warsztatowym, jaki przyczepia się do mebla przyjętego do renowacji. Pasek zaufania od razu pokazuje Londyn.</p>
+        </section>
+        <section>
+          <h2>Motion</h2>
+          <p><b>Jeden moment: nabijanie ćwieków.</b> Po załadowaniu wzdłuż dolnej krawędzi zdjęcia pojawia się rząd mosiężnych ćwieków, jeden po drugim, z krótkim odbiciem, jak przy ozdobnym nabijaniu brzegu siedziska. Trwa około 1,5 s i więcej się nie powtarza. Wideo w hero znika: zdjęcie waży około 150 kB zamiast 12 MB.</p>
+        </section>
+        <section>
+          <h2>Mikrointerakcje</h2>
+          <ul class="list">
+            <li>Linki w menu po najechaniu „zszywają się” mosiężnym ściegiem, który przesuwa się jak nić.</li>
+            <li>Bilecik z CTA lekko obraca się na sznurku przy najechaniu i focusie.</li>
+            <li>W przycisku wsuwa się ćwiek przed tekstem.</li>
+            <li>Na realizacjach: suwak przed/po z uchwytem w kształcie ćwieka.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Dla projektanta i dla Magdy</h2>
+          <ul class="list">
+            <li><b>Mówi:</b> angielskie wykształcenie i rzemiosło z tradycją, bez wyjaśniania.</li>
+            <li><b>Wymaga:</b> dobrych zdjęć z pracowni (portret przy pracy, meble w trakcie). Bez nich to tylko zielone tło.</li>
+            <li><b>Ryzyko:</b> strona może brzmieć „tylko antyki” i zniechęcić projektanta restauracji albo nowoczesnego wnętrza.</li>
+            <li><b>Nazwa:</b> pasuje do kierunku „angielski warsztat” (Calico, Hessian, Tack &amp; Thread).</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="panel" id="p-b" role="tabpanel" aria-labelledby="t-b" hidden>
+    <div class="panel-bar"><p>Makieta hero, desktop. Kliknij próbkę: zmienia kolor akcentu i opis tkaniny.</p><button class="replay" type="button">Odtwórz animację</button></div>
+    <div class="frame">
+      <div class="hero B">
+        <div class="nav">
+          <a class="mark" href="#p-b">Splot</a>
+          <nav class="links" aria-label="Makieta menu B"><a href="#p-b">Renowacja</a><a href="#p-b">Meble na zamówienie</a><a href="#p-b">Okna i wnętrza</a><a href="#p-b">Tkaniny</a><a href="#p-b">Realizacje</a></nav>
+          <a class="nav-cta" href="#p-b">Konsultacja 30 min</a>
+        </div>
+        <div class="rail" role="group" aria-label="Próbki tkanin">
+          <button type="button" class="swatch f-velvet" style="--i:0" aria-pressed="false" data-name="Aksamit bawełniany, oliwka" data-comp="100% bawełna" data-use="fotele klubowe, wezgłowia" data-acc="#4A5A2E"><span class="tag">Aksamit, oliwka</span></button>
+          <button type="button" class="swatch f-linen" style="--i:1" aria-pressed="false" data-name="Len naturalny, ciężki" data-comp="100% len" data-use="zasłony, rolety rzymskie" data-acc="#6E5F45"><span class="tag">Len naturalny</span></button>
+          <button type="button" class="swatch f-ticking" style="--i:2" aria-pressed="true" data-name="Ticking w pasy, indygo" data-comp="bawełna z lnem" data-use="poduszki, siedziska, pufy" data-acc="#2E3A6B"><span class="tag">Ticking, indygo</span></button>
+          <button type="button" class="swatch f-chevron" style="--i:3" aria-pressed="false" data-name="Wełna w jodełkę, grafit" data-comp="wełna z domieszką" data-use="krzesła, ławki do restauracji" data-acc="#5A524A"><span class="tag">Jodełka, grafit</span></button>
+          <button type="button" class="swatch f-check" style="--i:4" aria-pressed="false" data-name="Kratka, butelkowa zieleń" data-comp="bawełna" data-use="abażury, lamberkiny" data-acc="#3D4A3F"><span class="tag">Kratka</span></button>
+          <button type="button" class="swatch f-floral" style="--i:5" aria-pressed="false" data-name="Żakard kwiatowy, bordo" data-comp="wiskoza z bawełną" data-use="antyki, krzesła do jadalni" data-acc="#7A2E3B"><span class="tag">Żakard kwiatowy</span></button>
+          <button type="button" class="swatch f-boucle" style="--i:6" aria-pressed="false" data-name="Bouclé, piasek" data-comp="wełna z poliestrem" data-use="nowoczesne fotele, pufy" data-acc="#5E5A55"><span class="tag">Bouclé</span></button>
+        </div>
+        <div class="below">
+          <div>
+            <h1>Tkanina decyduje o meblu. Pomogę ją dobrać.</h1>
+            <p class="lead">Obijam, szyję i odnawiam według Twojego projektu. Na stałe współpracuję z producentami tkanin z Anglii i dobieram próbki pod konkretne wnętrze.</p>
+            <a class="btn" href="#p-b">Porozmawiajmy o Twoim projekcie</a>
+          </div>
+          <div class="card" aria-live="polite">
+            <small>Wybrana tkanina</small>
+            <h3 class="fade" data-f="name">Ticking w pasy, indygo</h3>
+            <dl class="fade"><dt>Skład</dt><dd data-f="comp">bawełna z lnem</dd><dt>Sprawdza się w</dt><dd data-f="use">poduszki, siedziska, pufy</dd></dl>
+            <div class="logos" aria-label="Miejsca na logotypy producentów"><span>logo 1</span><span>logo 2</span><span>logo 3</span><span>logo 4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <div>
+        <section>
+          <h2>Paleta</h2>
+          <div class="sw-grid">
+            <div class="sw"><i style="background:#F3F2EF"></i><div><strong>Kreda</strong><span>#F3F2EF</span><span>tło, chłodne</span></div></div>
+            <div class="sw"><i style="background:#2B2C30"></i><div><strong>Grafit</strong><span>#2B2C30</span><span>tekst 13:1</span></div></div>
+            <div class="sw"><i style="background:#67686D"></i><div><strong>Grafit 500</strong><span>#67686D</span><span>tekst drugorzędny 5:1</span></div></div>
+            <div class="sw"><i style="background:#D9D8D3"></i><div><strong>Linia</strong><span>#D9D8D3</span><span>podziały</span></div></div>
+            <div class="sw"><i style="background:#2E3A6B"></i><div><strong>Akcent z tkaniny</strong><span>zmienny</span><span>domyślnie indygo 9.7:1</span></div></div>
+          </div>
+          <p style="margin-top:12px">Interfejs jest szary i cichy, a kolor pochodzi z tkanin. Akcent (CTA, nagłówek karty) przejmuje barwę wybranej próbki. Każda próbka ma zapisany ciemny odcień, który z białym tekstem trzyma kontrast powyżej 4.5:1.</p>
+        </section>
+        <section>
+          <h2>Typografia</h2>
+          <div class="type-row"><small>Nagłówki i nazwy tkanin: Instrument Serif 400</small><p style="font-family:'Instrument Serif';font-size:2.4rem;line-height:1">Zasłony na wymiar</p></div>
+          <div class="type-row"><small>Tekst, menu, opisy: Instrument Sans 400/500</small><p style="font-family:'Instrument Sans';font-size:1.02rem">Skład: len 54%, bawełna 46%. Gramatura 420 g/m². Sprawdza się w rolecie rzymskiej.</p></div>
+          <p style="margin-top:12px">Para z jednej rodziny: wąski, galeryjny szeryf do dużych stopni i precyzyjna grotesk do danych o tkaninie. Wygląda jak opis eksponatu w muzeum. Skala 1.25, tekst 17 px.</p>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Układ hero</h2>
+<pre class="wire">┌───────────────────────────────────────────────┐
+│ Splot          Renowacja  Meble  ...  (30 min)│
+│ ════════════════════════════════════════════  │
+│  ┃     ┃      ┃    ┃      ┃    ┃       ┃      │
+│ ▓▓▓▓ ░░░░░ ║║║║ ^^^^^ ▦▦▦▦ ✿✿✿✿✿ ∘∘∘∘         │
+│ ▓▓▓▓ ░░░░░ ║║║║ ^^^^^ ▦▦▦▦ ✿✿✿✿✿ ∘∘∘∘         │
+│ ▓▓▓▓ ░░░░░ ║║║║ ^^^^^ ▦▦▦▦ ✿✿✿✿✿ ∘∘∘∘         │
+│                                               │
+│ Tkanina decyduje         Wybrana tkanina      │
+│ o meblu. Pomogę          Ticking, indygo      │
+│ ją dobrać.               skład / zastosowanie │
+│ [Porozmawiajmy]          [logo][logo][logo]   │
+└───────────────────────────────────────────────┘</pre>
+          <p style="margin-top:10px">Drążek z próbkami na całą szerokość, różne szerokości jak przy prawdziwych wycinkach. Pod spodem nagłówek po lewej, karta tkaniny i logotypy producentów po prawej. Na mobilu drążek przewija się poziomo.</p>
+        </section>
+        <section>
+          <h2>Motion</h2>
+          <p><b>Jeden moment: próbki zawieszane na drążku.</b> Wjeżdżają z góry jedna po drugiej i kołyszą się z wygasającym ruchem, jak wycinki zawieszone w showroomie. Zero wideo: wzory to zdjęcia makro, po kilkadziesiąt kB.</p>
+        </section>
+        <section>
+          <h2>Mikrointerakcje</h2>
+          <ul class="list">
+            <li>Najechanie unosi próbkę i pokazuje metkę z nazwą.</li>
+            <li>Kliknięcie wybiera tkaninę: akcent strony płynnie zmienia kolor, karta podmienia skład i zastosowanie.</li>
+            <li>W docelowej wersji: lupa pokazująca splot w powiększeniu i podgląd „ten fotel w tej tkaninie”.</li>
+            <li>Logotypy producentów jako grzbiety wzorników na podstronie /tkaniny.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Dla projektanta i dla Magdy</h2>
+          <ul class="list">
+            <li><b>Mówi:</b> językiem projektanta, czyli materiałem, składem i zastosowaniem.</li>
+            <li><b>Wymaga:</b> zdjęć makro prawdziwych próbek, nazw producentów i zgód na logotypy, których jeszcze nie mamy.</li>
+            <li><b>Ryzyko:</b> może wyglądać jak sklep z tkaninami. Renowacja i rzemiosło schodzą na drugi plan.</li>
+            <li><b>Nazwa:</b> pasuje do słów z rzemiosła (Splot, Krosno, Lico).</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section class="panel" id="p-c" role="tabpanel" aria-labelledby="t-c" hidden>
+    <div class="panel-bar"><p>Makieta hero, desktop. Najedź albo przejdź klawiszem Tab po warstwach przekroju.</p><button class="replay" type="button">Odtwórz animację</button></div>
+    <div class="frame">
+      <div class="hero C">
+        <div class="nav">
+          <a class="mark" href="#p-c">Fastryga <svg viewBox="0 0 38 10" aria-hidden="true"><path d="M1 5h7M14 5h7M27 5h7" stroke="#5B82B0" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+          <nav class="links" aria-label="Makieta menu C"><a href="#p-c">Renowacja</a><a href="#p-c">Meble na zamówienie</a><a href="#p-c">Okna i wnętrza</a><a href="#p-c">Tkaniny</a><a href="#p-c">Realizacje</a></nav>
+        </div>
+        <div class="grid">
+          <div>
+            <h1>Widzisz obicie. Ja odpowiadam za wszystko, co pod nim.</h1>
+            <p class="lead">Renowacja antyków i meble tapicerowane na zamówienie, warstwa po warstwie, metodami, których uczyłam się w Londynie.</p>
+            <a class="btn" href="#p-c">Porozmawiajmy o Twoim projekcie</a>
+            <p class="note">Pierwsza konsultacja: 30 minut, bezpłatnie</p>
+          </div>
+          <figure class="board">
+            <svg class="cut" viewBox="0 52 640 362" role="group" aria-label="Przekrój tradycyjnie tapicerowanego siedziska">
+              <defs>
+                <pattern id="web" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#C9B07A"/><path d="M0 8L8 0" stroke="#9A7B4F" stroke-width="1"/></pattern>
+                <pattern id="tick" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#3F6694"/><rect width="3" height="12" fill="#E8E6E0" opacity=".8"/></pattern>
+                <pattern id="hair" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#3A332B"/><path d="M0 6c3-4 5 4 8 0s4-3 6 0" stroke="#6b5f50" fill="none" stroke-width="1"/></pattern>
+              </defs>
+              <!-- 1 rama -->
+              <g class="ly" data-l="1" style="--i:0">
+                <rect x="40" y="330" width="52" height="72" fill="#B98E5A"/><rect x="328" y="330" width="52" height="72" fill="#B98E5A"/>
+                <path d="M48 342h36M48 356h36M48 372h36M336 342h36M336 360h36M336 380h36" stroke="#8d6a40" stroke-width="1"/>
+              </g>
+              <!-- 2 pasy -->
+              <g class="ly" data-l="2" style="--i:1"><rect x="40" y="320" width="340" height="10" fill="url(#web)"/></g>
+              <!-- 3 sprężyny -->
+              <g class="ly" data-l="3" style="--i:2"><g class="springs" fill="none" stroke="#24231F" stroke-width="2" stroke-linejoin="round">
+                <polyline points="78,320 119,308 84,296 112,284 91,272 112,260 84,248 119,236 78,224"/><polyline points="158,320 199,308 164,296 192,284 171,272 192,260 164,248 199,236 158,224"/><polyline points="238,320 279,308 244,296 272,284 251,272 272,260 244,248 279,236 238,224"/><polyline points="300,320 341,308 306,296 334,284 313,272 334,260 306,248 341,236 300,224"/>
+                <path d="M40 224 Q80 218 100 224 T180 224 T260 224 T340 224 T380 226" stroke="#9A7B4F" stroke-width="1.4"/>
+              </g></g>
+              <!-- 4 płótno jutowe -->
+              <g class="ly" data-l="4" style="--i:3"><path d="M40 218 Q210 208 380 218" stroke="#9A7B4F" stroke-width="6" fill="none"/></g>
+              <!-- 5 włosie -->
+              <g class="ly" data-l="5" style="--i:4"><path d="M40 216 C72 168 348 168 380 216 Z" fill="url(#hair)"/></g>
+              <!-- 6 calico -->
+              <g class="ly" data-l="6" style="--i:5"><path d="M40 216 C70 162 350 162 380 216" stroke="#D3CBB6" stroke-width="5" fill="none"/></g>
+              <!-- 7 wata -->
+              <g class="ly" data-l="7" style="--i:6"><path d="M40 216 C68 154 352 154 380 216 C350 162 70 162 40 216 Z" fill="#FFFFFF" stroke="#cfc9bb" stroke-width="1"/></g>
+              <!-- 8 tkanina -->
+              <g class="ly" data-l="8" style="--i:7"><path d="M36 220 C64 144 356 144 384 220 L384 404 L378 404 L378 222 C352 154 68 154 42 222 L42 404 L36 404 Z" fill="url(#tick)"/></g>
+
+              <!-- etykiety: numer = kolejność pracy od ramy w górę -->
+              <g class="lb" data-l="8" style="--i:7" tabindex="0" role="button" aria-label="8, tkanina obiciowa"><rect class="hl" x="424" y="62" width="196" height="26" rx="3"/><polyline class="lead-line" points="300,158 360,80 424,80"/><text class="n" x="430" y="80">8</text><text x="450" y="80">Tkanina obiciowa</text></g>
+              <g class="lb" data-l="7" style="--i:6" tabindex="0" role="button" aria-label="7, wata"><rect class="hl" x="424" y="98" width="196" height="26" rx="3"/><polyline class="lead-line" points="330,172 380,116 424,116"/><text class="n" x="430" y="116">7</text><text x="450" y="116">Wata</text></g>
+              <g class="lb" data-l="6" style="--i:5" tabindex="0" role="button" aria-label="6, płótno bawełniane"><rect class="hl" x="424" y="134" width="196" height="26" rx="3"/><polyline class="lead-line" points="352,188 396,152 424,152"/><text class="n" x="430" y="152">6</text><text x="450" y="152">Płótno bawełniane (calico)</text></g>
+              <g class="lb" data-l="5" style="--i:4" tabindex="0" role="button" aria-label="5, włosie końskie"><rect class="hl" x="424" y="170" width="196" height="26" rx="3"/><polyline class="lead-line" points="250,192 404,188 424,188"/><text class="n" x="430" y="188">5</text><text x="450" y="188">Włosie końskie</text></g>
+              <g class="lb" data-l="4" style="--i:3" tabindex="0" role="button" aria-label="4, płótno jutowe"><rect class="hl" x="424" y="206" width="196" height="26" rx="3"/><polyline class="lead-line" points="372,216 404,224 424,224"/><text class="n" x="430" y="224">4</text><text x="450" y="224">Płótno jutowe</text></g>
+              <g class="lb" data-l="3" style="--i:2" tabindex="0" role="button" aria-label="3, sprężyny wiązane ręcznie"><rect class="hl" x="424" y="254" width="196" height="26" rx="3"/><polyline class="lead-line" points="346,268 424,272"/><text class="n" x="430" y="272">3</text><text x="450" y="272">Sprężyny wiązane ręcznie</text></g>
+              <g class="lb" data-l="2" style="--i:1" tabindex="0" role="button" aria-label="2, pasy jutowe"><rect class="hl" x="424" y="306" width="196" height="26" rx="3"/><polyline class="lead-line" points="370,325 424,324"/><text class="n" x="430" y="324">2</text><text x="450" y="324">Pasy jutowe</text></g>
+              <g class="lb" data-l="1" style="--i:0" tabindex="0" role="button" aria-label="1, rama bukowa"><rect class="hl" x="424" y="358" width="196" height="26" rx="3"/><polyline class="lead-line" points="372,376 424,376"/><text class="n" x="430" y="376">1</text><text x="450" y="376">Rama bukowa</text></g>
+            </svg>
+            <ol class="legend" aria-label="Warstwy siedziska"></ol>
+            <figcaption class="cap" aria-live="polite">Tradycyjne siedzisko ma osiem warstw. Numery to kolejność pracy, od ramy w górę.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <div>
+        <section>
+          <h2>Paleta</h2>
+          <div class="sw-grid">
+            <div class="sw"><i style="background:#E8E6E0"></i><div><strong>Len surowy</strong><span>#E8E6E0</span><span>tło, chłodne</span></div></div>
+            <div class="sw"><i style="background:#24231F"></i><div><strong>Grafit</strong><span>#24231F</span><span>tekst, CTA</span></div></div>
+            <div class="sw"><i style="background:#3F6694"></i><div><strong>Kreda krawiecka</strong><span>#3F6694</span><span>tekst na lnie 4.75:1</span></div></div>
+            <div class="sw"><i style="background:#9A7B4F"></i><div><strong>Juta</strong><span>#9A7B4F</span><span>tylko rysunki</span></div></div>
+            <div class="sw"><i style="background:#E2C25B"></i><div><strong>Kreda żółta</strong><span>#E2C25B</span><span>zaznaczenie</span></div></div>
+            <div class="sw"><i style="background:#F7F6F2"></i><div><strong>Papier</strong><span>#F7F6F2</span><span>tło rysunków</span></div></div>
+          </div>
+          <p style="margin-top:12px">Kolory wzięte z materiałów, które leżą na stole tapicera: surowy len, juta, niebieska i żółta kreda krawiecka. Kreda służy do znaczników i linii odniesienia, tak jak na tkaninie przed cięciem.</p>
+        </section>
+        <section>
+          <h2>Typografia</h2>
+          <div class="type-row"><small>Nagłówki: Archivo, szerokość 72%, waga 720</small><p style="font-family:Archivo;font-stretch:72%;font-weight:720;font-size:2.4rem;line-height:1">Sprężyny wiązane ręcznie</p></div>
+          <div class="type-row"><small>Tekst: Archivo, szerokość 100%, waga 400</small><p style="font-family:Archivo;font-size:1.02rem">Zdejmuję obicie, sprawdzam ramę i pokazuję Ci, co zostawiamy, a co wymieniamy, zanim podamy wycenę.</p></div>
+          <p style="margin-top:12px">Jedna zmienna rodzina z osią szerokości. Wąskie, mocne nagłówki przypominają napisy na skrzyniach i metkach warsztatowych, a tekst ma normalną szerokość i dobrze się czyta. Jeden plik woff2 zamiast trzynastu rodzin.</p>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Układ hero</h2>
+<pre class="wire">┌───────────────────────────────────────────────┐
+│ Fastryga — — —      Renowacja  Meble  ...     │
+│                                               │
+│ Widzisz obicie.     ┌───────────────────────┐ │
+│ Ja odpowiadam za    │  ╭──tkanina──╮  8 ─── │ │
+│ wszystko, co pod    │ ╭─włosie─────╮  5 ─── │ │
+│ nim.                │ ║ ⌇  ⌇  ⌇  ⌇ ║  3 ─── │ │
+│                     │ ▓▓▓▓▓pasy▓▓▓▓  2 ─── │ │
+│ lead                │ █          █   1 ─── │ │
+│ [Porozmawiajmy]     │ opis wybranej warstwy │ │
+│ 30 min bezpłatnie   └───────────────────────┘ │
+└───────────────────────────────────────────────┘</pre>
+          <p style="margin-top:10px">Tekst po lewej, po prawej przekrój siedziska na papierze z opisanymi warstwami. To jedyne miejsce w hero, gdzie pada coś „efektownego”, reszta jest prosta.</p>
+        </section>
+        <section>
+          <h2>Motion</h2>
+          <p><b>Jeden moment: tapicerowanie od ramy w górę.</b> Warstwy spadają kolejno w kolejności pracy: rama, pasy, sprężyny (lekko się uginają, gdy ląduje na nich wypełnienie), juta, włosie, calico, wata, tkanina. Etykiety dołączają razem z warstwą. To zwykłe SVG, więc rysunek waży kilka kB, a nie 12 MB.</p>
+        </section>
+        <section>
+          <h2>Mikrointerakcje</h2>
+          <ul class="list">
+            <li>Najechanie lub focus na warstwie przygasza pozostałe, podświetla etykietę żółtą kredą i pokazuje opis pod rysunkiem.</li>
+            <li>Linki podkreśla linia kredy rysowana od lewej.</li>
+            <li>Na realizacjach: suwak przed/po z uchwytem jak pruwacz i podpisem, co zostało wymienione.</li>
+            <li>Formularz: po dodaniu zdjęć mebla miniatury dostają znacznik „przyjęte do oceny”.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Dla projektanta i dla Magdy</h2>
+          <ul class="list">
+            <li><b>Mówi:</b> to, czego nie widać na zdjęciach w portfolio, czyli jakość pod tkaniną. To argument za ceną.</li>
+            <li><b>Wymaga:</b> zdjęć z etapów pracy. Przekrój jest rysowany, więc hero działa od pierwszego dnia, bez sesji.</li>
+            <li><b>Ryzyko:</b> mniej „wnętrzarskie” dla zasłon i dekoracji. Trzeba to zrównoważyć zdjęciami gotowych wnętrz.</li>
+            <li><b>Nazwa:</b> pasuje do słów z rzemiosła (Fastryga, Fałda). Calico to też warstwa nr 6.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare">
+    <h2>Porównanie</h2>
+    <p>Wszystkie trzy kierunki rozwiązują problemy obecnej strony tak samo: jedna rodzina krojów zamiast trzynastu, brak 12-megabajtowego wideo w hero, osobna podstrona renowacji.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th></th><th>Angielski warsztat</th><th>Galeria tkanin</th><th>Pracownia od kuchni</th></tr></thead>
+        <tbody>
+          <tr><th>Pierwsze wrażenie</th><td>Rzemiosło z tradycją, Londyn</td><td>Materiał i wybór</td><td>Wiedza i technika</td></tr>
+          <tr><th>Najmocniej sprzedaje</th><td>Renowację antyków</td><td>Dekoracje okien, tkaniny</td><td>Renowację i meble na zamówienie</td></tr>
+          <tr><th>Moment motion</th><td>Nabijanie ćwieków</td><td>Kołysanie próbek</td><td>Tapicerowanie warstw</td></tr>
+          <tr><th>Krój</th><td>Libre Caslon</td><td>Instrument Serif + Sans</td><td>Archivo (zmienny)</td></tr>
+          <tr><th>Brakujące materiały</th><td>Sesja w pracowni, portret</td><td>Zdjęcia makro próbek, nazwy producentów, zgody na logo</td><td>Zdjęcia etapów pracy (hero gotowe bez nich)</td></tr>
+          <tr><th>Główne ryzyko</th><td>„Tylko antyki”</td><td>Wygląda jak sklep z tkaninami</td><td>Mniej wnętrzarski klimat</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rec">
+      <h3>Rekomendacja: Pracownia od kuchni jako szkielet</h3>
+      <p>Projektant widzi gotowe meble w każdym portfolio. Nie widzi tego, co jest pod tkaniną, a właśnie tam Magda różni się od zwykłego tapicera i tam pracuje jej londyńskie wykształcenie. Ten kierunek pokazuje to w pierwszych sekundach i nie czeka na materiały, których jeszcze nie mamy.</p>
+      <p>Z Galerii tkanin warto wziąć jedną rzecz: drążek z próbkami na podstronę /tkaniny, gdy będą nazwy producentów i zgody. Ruch zostaje jeden na stronę główną.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+
+  function play(panel) {
+    const hero = panel.querySelector('.hero');
+    hero.classList.remove('play');
+    void hero.offsetWidth;
+    hero.classList.add('play');
+  }
+  function show(i, focus) {
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+    if (focus) tabs[i].focus();
+    history.replaceState(null, '', '#' + panels[i].id);
+    play(panels[i]);
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show((i + 1) % tabs.length, true);
+      if (e.key === 'ArrowLeft') show((i + tabs.length - 1) % tabs.length, true);
+    });
+  });
+  document.querySelectorAll('.replay').forEach(b => b.addEventListener('click', () => play(b.closest('.panel'))));
+
+  // A: ćwieki
+  const nails = document.querySelector('.A .nails');
+  for (let i = 0; i < 26; i++) { const n = document.createElement('i'); n.style.setProperty('--i', i); nails.append(n); }
+
+  // B: wybór próbki
+  const B = document.querySelector('.B'), card = B.querySelector('.card');
+  B.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', () => {
+    B.querySelectorAll('.swatch').forEach(o => o.setAttribute('aria-pressed', o === s));
+    B.style.setProperty('--acc', s.dataset.acc);
+    card.classList.add('swap');
+    setTimeout(() => {
+      card.querySelector('[data-f="name"]').textContent = s.dataset.name;
+      card.querySelector('[data-f="comp"]').textContent = s.dataset.comp;
+      card.querySelector('[data-f="use"]').textContent = s.dataset.use;
+      card.classList.remove('swap');
+    }, 200);
+  }));
+
+  // C: warstwy przekroju
+  const desc = {
+    1: ['Rama bukowa', 'Sprawdzam i kleję połączenia, uzupełniam ubytki drewna. Bez stabilnej ramy reszta nie ma sensu.'],
+    2: ['Pasy jutowe', 'Przeplatane i naciągane ręcznie, przybijane gwoździami tapicerskimi.'],
+    3: ['Sprężyny wiązane ręcznie', 'Przyszywane do pasów i wiązane sznurkiem w ośmiu kierunkach, tak jak w XIX wieku.'],
+    4: ['Płótno jutowe', 'Przykrywa sprężyny i daje podstawę dla wypełnienia.'],
+    5: ['Włosie końskie', 'Naturalne wypełnienie, które oddycha i trzyma kształt przez dekady. Formowane i przeszywane.'],
+    6: ['Płótno bawełniane (calico)', 'Ustala ostateczny kształt siedziska przed obiciem.'],
+    7: ['Wata', 'Cienka warstwa, która wygładza powierzchnię pod tkaniną.'],
+    8: ['Tkanina obiciowa', 'Dobrana razem z projektantem, najczęściej od producentów z Anglii.']
+  };
+  const svg = document.querySelector('.C svg.cut'), cap = document.querySelector('.C .cap'), base = cap.innerHTML;
+  const narrow = matchMedia('(max-width:600px)');
+  const fit = () => svg.setAttribute('viewBox', narrow.matches ? '20 120 380 296' : '0 52 640 362');
+  fit(); narrow.addEventListener('change', fit);
+  const legend = document.querySelector('.C .legend');
+  Object.keys(desc).reverse().forEach(l => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.dataset.k = l; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<b>' + l + '</b>' + desc[l][0];
+    b.addEventListener('click', () => b.getAttribute('aria-pressed') === 'true' ? off() : on(l));
+    li.append(b); legend.append(li);
+  });
+  const on = l => {
+    legend.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === l));
+    svg.classList.add('dim');
+    svg.querySelectorAll('[data-l]').forEach(el => el.classList.toggle('on', el.dataset.l === l));
+    cap.innerHTML = '<b>' + l + '. ' + desc[l][0] + '.</b> ' + desc[l][1];
+  };
+  const off = () => { legend.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); svg.classList.remove('dim'); svg.querySelectorAll('.on').forEach(el => el.classList.remove('on')); cap.innerHTML = base; };
+  svg.querySelectorAll('[data-l]').forEach(el => {
+    el.addEventListener('mouseenter', () => on(el.dataset.l));
+    el.addEventListener('mouseleave', off);
+    el.addEventListener('focus', () => on(el.dataset.l));
+    el.addEventListener('blur', off);
+  });
+
+  const start = Math.max(0, panels.findIndex(p => '#' + p.id === location.hash));
+  show(start);
+})();
+</script>
+</body>
+</html>

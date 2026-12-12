@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hero z wideo, trzy warianty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+<style>
+/* ---------- Dokument (neutralny) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;background:#fff}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #1a5fb4;outline-offset:3px}
+.doc{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.doc-head{padding:clamp(40px,6vw,72px) 0 0}
+.doc-head h1{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.doc-head p{margin-top:14px;max-width:72ch;color:#555}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid #ddd;margin-top:28px;position:sticky;top:0;background:#fff;z-index:20;padding-top:8px}
+.tabs button{background:none;border:0;padding:12px 16px 14px;border-bottom:2px solid transparent;margin-bottom:-1px;color:#666;font-weight:500}
+.tabs button[aria-selected="true"]{color:#111;border-bottom-color:#111}
+.tabs button:hover{color:#111}
+.panel{padding:32px 0 8px}
+.panel-bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.panel-bar p{color:#666;font-size:.92rem}
+.replay{background:#f2f2f2;border:1px solid #ddd;border-radius:6px;padding:7px 14px;font-size:.9rem}
+.replay:hover{background:#e8e8e8}
+.frame{border:1px solid #d6d6d6;border-radius:10px;overflow:hidden}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.notes h3{font-size:1rem;font-weight:600;margin-bottom:8px}
+.notes p,.notes li{color:#444;font-size:.95rem}
+.spec{border-top:1px solid #ddd;margin-top:48px;padding:44px 0 80px}
+.spec>h2{font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+.spec>p{margin-top:10px;color:#555;max-width:72ch}
+.spec-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:32px}
+.spec h3{font-size:1.1rem;font-weight:600;margin-bottom:12px}
+.spec section+section{margin-top:36px}
+.spec p,.spec li{color:#444;max-width:62ch}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw{border:1px solid #e2e2e2;border-radius:6px;overflow:hidden;font-size:.84rem}
+.sw i{display:block;height:72px}
+.sw div{padding:8px 10px 10px;display:grid;gap:1px}
+.sw strong{font-weight:600;font-size:.88rem}
+.sw span{color:#666;font-variant-numeric:tabular-nums}
+.sw code{font:12px ui-monospace,Menlo,monospace;color:#1a5fb4}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin-top:14px;border:1px solid #e2e2e2}
+.type-row{border-top:1px solid #eee;padding:14px 0}
+.type-row:last-child{border-bottom:1px solid #eee}
+.type-row small{display:block;color:#777;font-size:.8rem;margin-bottom:4px}
+.type-row small code{font:12px ui-monospace,Menlo,monospace;color:#1a5fb4}
+@media (max-width:860px){.notes,.spec-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* =====================================================================
+   TOKENY (nazwy jak w przyszłym tokens.json → tokens.css)
+   ===================================================================== */
+.H{
+  --color-paper:#F7F6F2;
+  --color-ink:#24231F;
+  --color-ink-muted:#5E5C55;
+  --color-line:rgba(36,35,31,.14);
+  --color-chalk:#3F6694;
+  --color-green:#1F3B2E;
+  --color-green-hover:#2C4C3C;
+  --color-brass:#B08D3E;
+  --font-sans:"Archivo",system-ui,sans-serif;
+  --font-weight-light:320;
+  --font-weight-regular:400;
+  --font-weight-medium:500;
+  --text-display:clamp(2.2rem,3.9vw,3.6rem);
+  --text-lead:1.06rem;
+  --text-body:1rem;
+  --text-small:.84rem;
+  --tracking-display:-.022em;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-curtain:cubic-bezier(.65,0,.25,1);
+  --duration-fast:.2s;
+  --duration-base:.4s;
+  --duration-reveal:1.6s;
+  position:relative;overflow:hidden;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-sans);font-weight:var(--font-weight-regular)}
+.H a{color:inherit;text-decoration:none}
+.H .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.H .mark{font-weight:var(--font-weight-regular);font-stretch:112%;font-size:1.06rem;letter-spacing:.05em}
+.H .links{display:flex;gap:28px;font-size:.88rem;flex-wrap:wrap;color:var(--color-ink-muted)}
+.H .links a{position:relative;transition:color var(--duration-fast)}
+.H .links a:hover,.H .links a:focus-visible{color:var(--color-ink)}
+.H .links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--color-chalk);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-base) var(--ease-out)}
+.H .links a:hover::after,.H .links a:focus-visible::after{transform:none}
+.H h1{font-weight:var(--font-weight-light);font-size:var(--text-display);line-height:1.08;letter-spacing:var(--tracking-display);max-width:13em;text-wrap:balance}
+.H .lead{margin-top:22px;max-width:30em;font-size:var(--text-lead);line-height:1.65;color:var(--color-ink-muted)}
+.H .actions{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:34px}
+.H .btn{display:inline-block;background-color:var(--color-green);color:var(--color-paper);padding:15px 24px 16px;font-size:.95rem;font-weight:var(--font-weight-medium);letter-spacing:.005em;
+  background-image:linear-gradient(var(--color-brass),var(--color-brass));background-repeat:no-repeat;background-size:0 1px;background-position:24px calc(100% - 10px);
+  transition:background-color var(--duration-base),background-size .5s var(--ease-out)}
+.H .btn:hover,.H .btn:focus-visible{background-color:var(--color-green-hover);background-size:calc(100% - 48px) 1px}
+.H .btn-note{font-size:var(--text-small);color:var(--color-ink-muted)}
+.H .trust{display:flex;align-items:center;gap:12px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.H .trust::before{content:"";width:22px;height:1px;background:var(--color-brass);flex:none}
+
+/* Wideo + sceny */
+.H .media{position:relative;overflow:hidden;background:#e9e7e1}
+.H .media video{display:block;width:100%;height:100%;object-fit:cover}
+.H .scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:6px;align-items:center;margin-top:14px}
+.H .scene{height:22px;padding:0;border:0;background:none;display:flex;align-items:center}
+.H .scene span{position:relative;display:block;width:100%;height:1px;background:var(--color-line);transition:height var(--duration-fast)}
+.H .scene span i{position:absolute;inset:0;background:var(--color-brass);transform-origin:left;transform:scaleX(var(--p,0))}
+.H .scene:hover span,.H .scene:focus-visible span{height:3px}
+.H .toggle{border:0;background:none;padding:0 0 0 10px;font-size:.78rem;color:var(--color-ink-muted);min-width:70px;text-align:right}
+.H .toggle:hover{color:var(--color-ink)}
+.H .caption{margin-top:6px;font-size:var(--text-small);color:var(--color-ink-muted);min-height:1.5em;transition:opacity .35s}
+.H .caption.out{opacity:0}
+
+/* ---------- Wariant 1: Kadr (roleta) ---------- */
+.v1{padding:26px clamp(20px,4vw,60px) 40px}
+.v1 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,88px);margin-top:clamp(36px,5vw,72px);align-items:end}
+.v1 .copy{padding-bottom:58px}
+.v1 .trust{margin-top:clamp(40px,6vw,88px)}
+.v1 .media{aspect-ratio:3/4}
+.v1.play .media{animation:blind var(--duration-reveal) var(--ease-curtain) backwards .25s}
+@keyframes blind{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+
+/* ---------- Wariant 2: Pełna wysokość (zasłony) ---------- */
+.v2{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:680px}
+.v2 .copy{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:26px clamp(20px,4vw,60px) 34px}
+.v2 .side{position:relative;display:flex;flex-direction:column}
+.v2 .media{flex:1;min-height:420px}
+.v2 .menu{position:absolute;top:20px;right:20px;z-index:2;background:var(--color-paper);border:0;padding:9px 16px;font-size:.86rem;letter-spacing:.01em;transition:background-color var(--duration-fast)}
+.v2 .menu:hover{background:#fff}
+.v2 .under{padding:0 20px 18px}
+.v2.play .media{animation:curtain var(--duration-reveal) var(--ease-curtain) backwards .25s}
+@keyframes curtain{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0)}}
+
+/* ---------- Wariant 3: Galeria (obraz w środku) ---------- */
+.v3{padding:26px clamp(20px,4vw,60px) 40px}
+.v3 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,3.5vw,56px);margin-top:clamp(36px,5vw,64px);align-items:end}
+.v3 h1{font-size:clamp(1.9rem,2.9vw,2.7rem);max-width:9em}
+.v3 .media{aspect-ratio:3/4}
+.v3 .right .lead{margin-top:0;font-size:.98rem}
+.v3 .right .actions{margin-top:24px;flex-direction:column;align-items:flex-start;gap:12px}
+.v3 .left,.v3 .right{padding-bottom:62px}
+.v3 .trust{margin-top:28px}
+.v3.play .media video{animation:settle 2.2s var(--ease-out) backwards .2s}
+@keyframes settle{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .H .links{display:none}
+  .v1 .grid,.v3 .grid{grid-template-columns:minmax(0,1fr);align-items:start}
+  .v1 .copy,.v3 .left,.v3 .right{padding-bottom:0}
+  .v1 .trust{margin-top:28px}
+  .v2{grid-template-columns:minmax(0,1fr)}
+  .v2 .side{order:-1}
+  .v2 .media{aspect-ratio:4/5;min-height:0;flex:none}
+  .v1 .media,.v3 .media{aspect-ratio:4/5}
+  .v3 .media-wrap{order:-1}
+}
+@media (prefers-reduced-motion:reduce){.H,.H *,.H *::before,.H *::after{animation:none !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div class="doc">
+  <header class="doc-head">
+    <h1>Hero z wideo: trzy warianty</h1>
+    <p>Wideo z obecnej strony jest głównym elementem we wszystkich wariantach, przycięte do pionowego kadru 3:4 (bez białych pasów z oryginału) i skompresowane z 12,7 MB do 2,9 MB (desktop) i 1,5 MB (telefon), bez dźwięku. Pod wideo cienki pasek pokazuje, która realizacja jest na ekranie: kliknięcie przeskakuje do niej. Warianty różnią się układem, nagłówkiem i sposobem, w jaki wideo się odsłania.</p>
+    <div class="tabs" role="tablist" aria-label="Warianty hero">
+      <button role="tab" id="t-1" aria-controls="p-1" aria-selected="true">1. Kadr</button>
+      <button role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1">2. Pełna wysokość</button>
+      <button role="tab" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1">3. Galeria</button>
+    </div>
+  </header>
+
+  <!-- ================= 1. KADR ================= -->
+  <section class="panel" id="p-1" role="tabpanel" aria-labelledby="t-1">
+    <div class="panel-bar"><p>Wideo odsłania się od dołu, jak podnoszona roleta rzymska.</p><button class="replay" type="button">Odtwórz animację</button></div>
+    <div class="frame">
+      <div class="H v1">
+        <div class="nav">
+          <a class="mark" href="#p-1">Fastryga</a>
+          <nav class="links" aria-label="Makieta menu"><a href="#p-1">Renowacja</a><a href="#p-1">Meble na zamówienie</a><a href="#p-1">Okna i wnętrza</a><a href="#p-1">Tkaniny</a><a href="#p-1">Realizacje</a><a href="#p-1">O mnie</a></nav>
+        </div>
+        <div class="grid">
+          <div class="copy">
+            <h1>Tapicerka, która dopełnia projekt.</h1>
+            <p class="lead">Renowacja antyków, meble tapicerowane na zamówienie i dekoracje okien. Tradycyjnego rzemiosła uczyłam się w Londynie, pracuję na tkaninach od angielskich producentów.</p>
+            <div class="actions"><a class="btn" href="#p-1">Porozmawiajmy o Twoim projekcie</a><span class="btn-note">Pierwsza konsultacja: 30 minut, bezpłatnie</span></div>
+            <p class="trust">The East London Furniture Institute, dyplom AMUSF</p>
+          </div>
+          <div class="media-wrap">
+            <figure class="media"><video muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg"><source src="assets/video/hero-1080.mp4" type="video/mp4" media="(min-width: 900px)"><source src="assets/video/hero-720.mp4" type="video/mp4"></video></figure>
+            <div class="scenes"></div>
+            <p class="caption" aria-live="off"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><h3>Układ</h3><p>Tekst po lewej, pionowy kadr po prawej, wyrównane do dolnej krawędzi. Dużo pustego papieru wokół wideo.</p></div>
+      <div><h3>Motion</h3><p>Wideo odsłania się od dołu do góry w 1,6 s, jak podnoszona roleta rzymska. Raz, po załadowaniu.</p></div>
+      <div><h3>Mikrointerakcje</h3><p>Pasek scen pogrubia się pod kursorem, podpis zmienia się płynnie z każdą realizacją, w przycisku rysuje się mosiężna linia.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= 2. PEŁNA WYSOKOŚĆ ================= -->
+  <section class="panel" id="p-2" role="tabpanel" aria-labelledby="t-2" hidden>
+    <div class="panel-bar"><p>Wideo rozsuwa się od środka, jak zasłony.</p><button class="replay" type="button">Odtwórz animację</button></div>
+    <div class="frame">
+      <div class="H v2">
+        <div class="copy">
+          <a class="mark" href="#p-2">Fastryga</a>
+          <div>
+            <h1>Renowacja, meble na zamówienie, dekoracje okien.</h1>
+            <p class="lead">Dla projektantów wnętrz. Wykonuję Twój projekt albo projektuję razem z Tobą, na tkaninach od angielskich producentów.</p>
+            <div class="actions"><a class="btn" href="#p-2">Porozmawiajmy o Twoim projekcie</a><span class="btn-note">30 minut, bezpłatnie</span></div>
+          </div>
+          <p class="trust">The East London Furniture Institute, dyplom AMUSF</p>
+        </div>
+        <div class="side media-wrap">
+          <button class="menu" type="button">Menu</button>
+          <figure class="media"><video muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg"><source src="assets/video/hero-1080.mp4" type="video/mp4" media="(min-width: 900px)"><source src="assets/video/hero-720.mp4" type="video/mp4"></video></figure>
+          <div class="under"><div class="scenes"></div><p class="caption" aria-live="off"></p></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><h3>Układ</h3><p>Wideo zajmuje całą prawą połowę, od górnej krawędzi. Menu chowa się pod jednym przyciskiem, żeby nic nie konkurowało z obrazem.</p></div>
+      <div><h3>Motion</h3><p>Wideo rozsuwa się od środka na boki, jak zasłony. Raz, po załadowaniu.</p></div>
+      <div><h3>Ryzyko</h3><p>Wysokość hero zależy od okna przeglądarki, więc wideo przycina się różnie na różnych ekranach. Na telefonie stoi nad tekstem.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= 3. GALERIA ================= -->
+  <section class="panel" id="p-3" role="tabpanel" aria-labelledby="t-3" hidden>
+    <div class="panel-bar"><p>Wideo pojawia się powoli i lekko się ustawia, jak obraz w galerii.</p><button class="replay" type="button">Odtwórz animację</button></div>
+    <div class="frame">
+      <div class="H v3">
+        <div class="nav">
+          <a class="mark" href="#p-3">Fastryga</a>
+          <nav class="links" aria-label="Makieta menu"><a href="#p-3">Renowacja</a><a href="#p-3">Meble na zamówienie</a><a href="#p-3">Okna i wnętrza</a><a href="#p-3">Tkaniny</a><a href="#p-3">Realizacje</a><a href="#p-3">O mnie</a></nav>
+        </div>
+        <div class="grid">
+          <div class="left">
+            <h1>Rzemiosło tapicerskie dla projektantów wnętrz.</h1>
+            <p class="trust">The East London Furniture Institute, dyplom AMUSF</p>
+          </div>
+          <div class="media-wrap">
+            <figure class="media"><video muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg"><source src="assets/video/hero-1080.mp4" type="video/mp4" media="(min-width: 900px)"><source src="assets/video/hero-720.mp4" type="video/mp4"></video></figure>
+            <div class="scenes"></div>
+            <p class="caption" aria-live="off"></p>
+          </div>
+          <div class="right">
+            <p class="lead">Renowacja antyków, meble tapicerowane na zamówienie, zasłony i rolety rzymskie. Na tkaninach od angielskich producentów.</p>
+            <div class="actions"><a class="btn" href="#p-3">Porozmawiajmy o Twoim projekcie</a><span class="btn-note">Pierwsza konsultacja: 30 minut, bezpłatnie</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><h3>Układ</h3><p>Wideo w środku jak obraz na ścianie, nagłówek i opis po bokach jak etykiety w galerii. Najbardziej symetryczny i najspokojniejszy.</p></div>
+      <div><h3>Motion</h3><p>Wideo pojawia się z delikatnym przybliżeniem, które przez 2 s wraca do normalnej skali.</p></div>
+      <div><h3>Ryzyko</h3><p>Trzy kolumny potrzebują szerokiego ekranu. Na laptopie 13" tekst po bokach robi się wąski.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= SYSTEM ================= -->
+  <section class="spec">
+    <h2>Paleta i typografia</h2>
+    <p>Pięć kolorów: papier jako jedyne tło, grafit na tekst, zieleń na działanie, mosiądz i kreda na detale. Kolor na stronie dają realizacje. Nazwy pod próbkami to przyszłe tokeny w React.</p>
+    <div class="spec-grid">
+      <section>
+        <h3>Paleta</h3>
+        <div class="sw-grid">
+          <div class="sw"><i style="background:#F7F6F2"></i><div><strong>Papier</strong><span>#F7F6F2</span><span>tło</span><code>color.paper</code></div></div>
+          <div class="sw"><i style="background:#24231F"></i><div><strong>Grafit</strong><span>#24231F</span><span>tekst 15:1, wariant 500 #5E5C55 6:1</span><code>color.ink</code></div></div>
+          <div class="sw"><i style="background:#1F3B2E"></i><div><strong>Zieleń warsztatu</strong><span>#1F3B2E</span><span>przycisk główny 11:1</span><code>color.green</code></div></div>
+          <div class="sw"><i style="background:#B08D3E"></i><div><strong>Mosiądz</strong><span>#B08D3E</span><span>linie 1 px, postęp</span><code>color.brass</code></div></div>
+          <div class="sw"><i style="background:#3F6694"></i><div><strong>Kreda krawiecka</strong><span>#3F6694</span><span>linki, znaczniki 5.5:1</span><code>color.chalk</code></div></div>
+        </div>
+        <div class="bar" aria-label="Proporcje kolorów"><i style="flex:84;background:#F7F6F2"></i><i style="flex:10;background:#24231F"></i><i style="flex:3;background:#1F3B2E"></i><i style="flex:2;background:#3F6694"></i><i style="flex:1;background:#B08D3E"></i></div>
+        <p style="margin-top:12px">Linie i podziały to grafit z 14% krycia, nie osobny kolor. Odpadły len (za bliski papierowi) i juta (za bliska mosiądzowi).</p>
+      </section>
+      <section>
+        <h3>Typografia: Archivo, lekko</h3>
+        <div class="type-row"><small>Nagłówek, 320, 58 px <code>text.display</code></small><p style="font-family:Archivo;font-weight:320;font-size:2.6rem;line-height:1.08;letter-spacing:-.022em">Tapicerka, która dopełnia projekt.</p></div>
+        <div class="type-row"><small>Lead, 400, 17 px <code>text.lead</code></small><p style="font-family:Archivo;font-size:1.06rem;color:#5E5C55">Tradycyjnego rzemiosła uczyłam się w Londynie.</p></div>
+        <div class="type-row"><small>Przycisk, 500, 15 px <code>text.button</code></small><p style="font-family:Archivo;font-weight:500;font-size:.95rem">Porozmawiajmy o Twoim projekcie</p></div>
+        <div class="type-row"><small>Podpis, 400, 13 px <code>text.small</code></small><p style="font-family:Archivo;font-size:.84rem;color:#5E5C55">Antyczny fotel po renowacji</p></div>
+        <div class="type-row"><small>Logo robocze, 400, szerokość 112%, światło 5% <code>text.wordmark</code></small><p style="font-family:Archivo;font-stretch:112%;letter-spacing:.05em">Fastryga</p></div>
+        <p style="margin-top:12px">Ta sama rodzina co wcześniej, ale cienka i w normalnej szerokości zamiast wąskiej i grubej. Bez wersalików, bez dekoracji.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  // Sceny w wideo (s). Podpisy robocze, do potwierdzenia z Magdą.
+  const SCENES = [
+    { t: 0,  label: 'Ławka z pionowymi przeszyciami, bouclé' },
+    { t: 5,  label: 'Siedzisko pikowane, aksamit' },
+    { t: 9,  label: 'Antyczny fotel po renowacji' },
+    { t: 14, label: 'Rolety rzymskie i abażur' }
+  ];
+  const END = 18;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function heroVideo(root) {
+    const video = root.querySelector('video'), bars = root.querySelector('.scenes'), cap = root.querySelector('.caption');
+    let current = -1, raf = 0;
+    SCENES.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'scene'; b.setAttribute('aria-label', 'Przejdź do: ' + s.label);
+      b.innerHTML = '<span><i></i></span>';
+      b.addEventListener('click', () => { video.currentTime = s.t + .05; if (video.paused) start(); else tick(); });
+      bars.append(b);
+    });
+    const toggle = document.createElement('button');
+    toggle.type = 'button'; toggle.className = 'toggle';
+    toggle.addEventListener('click', () => video.paused ? start() : stop());
+    bars.append(toggle);
+    const fills = [...bars.querySelectorAll('.scene i')];
+
+    function tick() {
+      const t = video.currentTime;
+      let idx = SCENES.length - 1;
+      for (let i = 0; i < SCENES.length; i++) if (t < (SCENES[i + 1]?.t ?? END)) { idx = i; break; }
+      fills.forEach((f, i) => {
+        const a = SCENES[i].t, z = SCENES[i + 1]?.t ?? END;
+        f.style.setProperty('--p', i < idx ? 1 : i > idx ? 0 : Math.min(1, (t - a) / (z - a)));
+      });
+      if (idx !== current) {
+        current = idx;
+        cap.classList.add('out');
+        setTimeout(() => { cap.textContent = SCENES[idx].label; cap.classList.remove('out'); }, 300);
+      }
+    }
+    function loop() { tick(); raf = requestAnimationFrame(loop); }
+    function start() { video.play().catch(() => {}); toggle.textContent = 'Wstrzymaj'; cancelAnimationFrame(raf); loop(); }
+    function stop() { video.pause(); toggle.textContent = 'Odtwórz'; cancelAnimationFrame(raf); tick(); }
+    cap.textContent = SCENES[0].label; current = 0; toggle.textContent = 'Odtwórz';
+    return { start, stop, reset() { video.currentTime = 0; tick(); } };
+  }
+
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const players = panels.map(p => heroVideo(p.querySelector('.H')));
+
+  function play(i) {
+    const h = panels[i].querySelector('.H');
+    h.classList.remove('play'); void h.offsetWidth; h.classList.add('play');
+    players.forEach((p, j) => j === i ? null : p.stop());
+    players[i].reset();
+    if (!reduce) players[i].start();
+  }
+  function show(i, focus) {
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+    if (focus) tabs[i].focus();
+    history.replaceState(null, '', '#' + panels[i].id);
+    play(i);
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show((i + 1) % tabs.length, true);
+      if (e.key === 'ArrowLeft') show((i + tabs.length - 1) % tabs.length, true);
+    });
+  });
+  document.querySelectorAll('.replay').forEach((b, i) => b.addEventListener('click', () => play(i)));
+  window.addEventListener('hashchange', () => { const i = panels.findIndex(p => '#' + p.id === location.hash); if (i > -1) show(i); });
+  show(Math.max(0, panels.findIndex(p => '#' + p.id === location.hash)));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Realizacje: renowacja mebli, meble na zamówienie, dekoracje okien | studiobukle</title>
+<meta name="description" content="Realizacje pracowni studiobukle: renowacja antyków i foteli, meble tapicerowane na zamówienie, rolety rzymskie, zasłony i abażury. Filtruj po meblu, wnętrzu i tkaninie.">
+<link rel="canonical" href="https://studiobukle.pl/realizacje">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="studiobukle">
+<meta property="og:title" content="Realizacje pracowni studiobukle">
+<meta property="og:description" content="Renowacja mebli, meble tapicerowane na zamówienie i dekoracje okien. Przed i po, z tkaniną i autorem projektu.">
+<meta property="og:url" content="https://studiobukle.pl/realizacje">
+<meta property="og:image" content="https://studiobukle.pl/assets/og/og-studiobukle.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..700&display=swap">
+<style>
+:root{
+  --color-paper:#F7F6F2;--color-ink:#24231F;--color-ink-muted:#5E5C55;
+  --color-line:rgba(36,35,31,.14);--color-line-strong:rgba(36,35,31,.32);
+  --color-chalk:#3F6694;--color-green:#1F3B2E;--color-green-hover:#2C4C3C;--color-brass:#B08D3E;
+  --font-sans:"Archivo",system-ui,sans-serif;
+  --font-weight-regular:370;--font-weight-medium:470;
+  --text-small:.84rem;
+  --space-gutter:clamp(20px,4vw,60px);
+  --ease-out:cubic-bezier(.2,.7,.2,1);--ease-curtain:cubic-bezier(.65,0,.25,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-sans);font-weight:var(--font-weight-regular);line-height:1.55}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--color-chalk);outline-offset:3px}
+.todo{text-decoration:underline dotted var(--color-chalk);text-underline-offset:4px;text-decoration-thickness:1px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--space-gutter)}
+
+/* ---------- Pasek: logo i rozmowa ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:84px}
+.mark{position:relative;display:inline-block;padding-bottom:12px;font-size:1.55rem;line-height:1;white-space:nowrap;font-weight:340;font-stretch:116%;letter-spacing:.025em;text-decoration:none}
+.mark i{font-style:normal;font-weight:160}
+.thread{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;height:12px}
+.thread i{display:block;height:1px;margin-bottom:1.5px;background:var(--color-brass)}
+.thread i:first-child{flex:0 0 64%}.thread i:last-child{flex:1 1 auto}
+.thread svg{flex:none;width:22px;height:12px;overflow:visible}
+.thread path{fill:none;stroke:var(--color-brass);stroke-width:1}
+.top-r{display:flex;align-items:center;gap:22px}
+.back{font-size:.92rem;color:var(--color-ink-muted);text-decoration:none}
+.back:hover{color:var(--color-ink)}
+.btn{display:inline-block;border:0;background-color:var(--color-green);color:var(--color-paper);padding:13px 20px 14px;font-size:.92rem;font-weight:var(--font-weight-medium);text-decoration:none;cursor:pointer;
+  background-image:linear-gradient(var(--color-brass),var(--color-brass));background-repeat:no-repeat;background-size:0 1px;background-position:20px calc(100% - 9px);
+  transition:background-color .4s,background-size .5s var(--ease-out)}
+.btn:hover,.btn:focus-visible{background-color:var(--color-green-hover);background-size:calc(100% - 40px) 1px}
+
+/* ---------- Nagłówek ---------- */
+.head{padding:48px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:20px 60px;align-items:end}
+h1{font-weight:200;font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.02;letter-spacing:-.02em}
+.lead{color:var(--color-ink-muted);font-size:1.02rem;max-width:34em}
+
+/* ---------- Obszary: zakładki z mosiężną linią ---------- */
+.tabs{position:relative;display:flex;gap:4px;margin-top:44px;border-bottom:1px solid var(--color-line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;padding:12px 14px 14px;font-size:1rem;cursor:pointer;color:var(--color-ink-muted);transition:color .25s;white-space:nowrap}
+.tab:first-child{padding-left:0}
+.tab sup{font-size:.72rem;margin-left:4px;vertical-align:top;position:relative;top:-.1em;color:var(--color-ink-muted)}
+.tab[aria-selected="true"]{color:var(--color-ink)}
+.tab:hover{color:var(--color-ink)}
+.tab-line{position:absolute;bottom:-1px;left:0;height:1px;background:var(--color-brass);transition:transform .55s var(--ease-curtain),width .55s var(--ease-curtain);pointer-events:none}
+
+/* ---------- Filtry ---------- */
+.filters{display:grid;gap:12px;padding:22px 0 6px}
+.fg{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:8px 16px;align-items:start}
+.fg>span{font-size:var(--text-small);color:var(--color-ink-muted);padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--color-line-strong);background:none;font-size:.84rem;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,opacity .25s,transform .25s var(--ease-out)}
+.badge i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(36,35,31,.15)}
+.badge b{font-weight:var(--font-weight-regular);font-size:.74rem;color:var(--color-ink-muted);font-variant-numeric:tabular-nums}
+.badge:hover{border-color:var(--color-ink)}
+.badge:active{transform:scale(.96)}
+.badge[aria-pressed="true"]{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-paper)}
+.badge[aria-pressed="true"] b{color:rgba(247,246,242,.7)}
+.badge:disabled{opacity:.35;cursor:default;border-color:var(--color-line)}
+.more{display:grid;gap:12px}
+.fg-more[hidden]{display:none}
+.f-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:14px 0 0}
+.linkbtn{border:0;background:none;padding:6px 0;font-size:.9rem;cursor:pointer;position:relative}
+.linkbtn::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--color-chalk);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out)}
+.linkbtn:hover::after,.linkbtn:focus-visible::after{transform:none}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;cursor:pointer}
+.switch input{appearance:none;margin:0;width:32px;height:18px;border:1px solid var(--color-line-strong);position:relative;cursor:pointer;transition:background-color .25s,border-color .25s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;background:var(--color-ink);transition:transform .3s var(--ease-out),background-color .25s}
+.switch input:checked{background:var(--color-ink);border-color:var(--color-ink)}
+.switch input:checked::after{transform:translateX(14px);background:var(--color-paper)}
+.status{display:flex;align-items:baseline;gap:18px;margin:26px 0 18px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.status[hidden]{display:none}
+.m-filters{display:none}
+
+/* ---------- Siatka realizacji ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px;padding-bottom:20px}
+.card{display:block;text-decoration:none;color:inherit}
+.ph{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#e9e7e1}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+/* „Przed” zjeżdża jak roleta z mosiężną listwą na krawędzi */
+.ph .przed{position:absolute;inset:0;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease-curtain)}
+.ph .przed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--color-brass)}
+.ph .tag{position:absolute;left:12px;bottom:12px;padding:5px 9px;background:rgba(247,246,242,.92);font-size:.74rem;transition:opacity .3s}
+.ph .tag-przed{opacity:0}
+@media (hover:hover){
+  .card:hover .ph img{transform:scale(1.03)}
+  .card:hover .przed,.card:focus-visible .przed{clip-path:inset(0 0 0 0)}
+  .card:hover .tag-ba,.card:focus-visible .tag-ba{opacity:0}
+  .card:hover .tag-przed,.card:focus-visible .tag-przed{opacity:1}
+}
+.card h3{margin-top:14px;font-size:1.12rem;font-weight:var(--font-weight-regular);line-height:1.3}
+.card .sub{margin-top:4px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.grid .card.enter{animation:roll .9s var(--ease-curtain) both;animation-delay:calc(var(--n) * 55ms)}
+@keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.empty{grid-column:1/-1;padding:40px 0;max-width:30em;color:var(--color-ink-muted)}
+.empty a{color:var(--color-ink)}
+
+/* ---------- Szczegóły realizacji ---------- */
+dialog.case{width:min(1180px,calc(100vw - 40px));max-width:none;max-height:calc(100svh - 40px);padding:0;border:0;background:var(--color-paper);color:var(--color-ink);overflow:hidden}
+#case-title:focus{outline:none}
+dialog.case::backdrop{background:rgba(36,35,31,.55)}
+dialog.case[open]{animation:open .7s var(--ease-curtain)}
+@keyframes open{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.case-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);height:min(760px,calc(100svh - 40px))}
+.case-media{position:relative;background:#e9e7e1;overflow:hidden}
+.case-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba{--x:50%;position:absolute;inset:0;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-przed{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:1px;margin-left:-.5px;background:var(--color-brass);pointer-events:none}
+.ba-grip{position:absolute;top:50%;left:50%;width:9px;height:48px;transform:translate(-50%,-50%);background:var(--color-paper);border:1px solid var(--color-brass)}
+.ba:has(.ba-range:focus-visible) .ba-grip{outline:2px solid var(--color-chalk);outline-offset:3px}
+.ba-tag{position:absolute;bottom:16px;background:rgba(247,246,242,.92);padding:5px 10px;font-size:.76rem;pointer-events:none}
+.ba-tag.l{left:16px}.ba-tag.r{right:16px}
+.ba-range{position:absolute;bottom:0;left:0;width:1px;height:1px;opacity:0;margin:0}
+.case-body{display:flex;flex-direction:column;padding:28px clamp(24px,3.4vw,48px) 30px;overflow:auto}
+.case-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.88rem;color:var(--color-ink-muted)}
+.case-nav div{display:flex;gap:18px}
+.case-area{margin-top:38px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.case h2{margin-top:8px;font-weight:200;font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.06;letter-spacing:-.015em}
+.case-desc{margin-top:16px;color:var(--color-ink-muted);max-width:32em}
+.facts{margin-top:26px;display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:9px 16px;font-size:.94rem;border-top:1px solid var(--color-line);padding-top:18px}
+.facts dt{color:var(--color-ink-muted)}
+.case-cta{margin-top:auto;padding-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.case-cta p{font-size:var(--text-small);color:var(--color-ink-muted)}
+.hint{margin-top:14px;display:flex;align-items:center;gap:12px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.hint::before{content:"";width:22px;height:1px;background:var(--color-brass)}
+
+.foot{margin-top:80px;padding:20px 0 40px;border-top:1px solid var(--color-line);font-size:.84rem;color:var(--color-ink-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* ---------- Tablet i telefon ---------- */
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .head{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .top{height:72px}
+  .mark{font-size:1.4rem}
+  .back{display:none}
+  .btn-top .long{display:none}
+  .head{padding-top:28px}
+  .tabs{margin:30px calc(var(--space-gutter) * -1) 0;padding:0 var(--space-gutter)}
+  /* Filtry na telefonie: panel wysuwany od dołu */
+  .m-filters{display:flex;align-items:center;margin-top:16px}
+  .status{margin-top:14px}
+  .m-filters .badge{min-height:40px}
+  .filters{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:82svh;overflow:auto;background:var(--color-paper);padding:22px var(--space-gutter) 0;
+    transform:translateY(101%);transition:transform .55s var(--ease-curtain);border-top:1px solid var(--color-brass)}
+  .filters.open{transform:none}
+  .fg{grid-template-columns:minmax(0,1fr);gap:8px}
+  .fg>span{padding-top:0}
+  .fg-more[hidden]{display:grid}
+  .more-btn{display:none}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .sheet-foot{position:sticky;bottom:0;background:var(--color-paper);padding:14px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--color-line);margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .scrim{position:fixed;inset:0;z-index:19;background:rgba(36,35,31,.4);opacity:0;pointer-events:none;transition:opacity .4s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .grid{gap:30px 14px}
+  .card h3{font-size:1rem;margin-top:10px}
+  .card .sub{font-size:.78rem}
+  .ph .tag{left:8px;bottom:8px;font-size:.7rem}
+  dialog.case{width:100vw;max-height:100svh;height:100svh;margin:0}
+  .case-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100svh}
+  .case-media{aspect-ratio:4/5;max-height:56svh;width:100%}
+  .case-body{padding:18px var(--space-gutter) 24px}
+  .case-area{margin-top:4px}
+}
+@media (min-width:761px){.sheet-head,.sheet-foot,.scrim{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="prototyp-bukle.html" aria-label="studiobukle, strona główna"><i>studio</i>bukle<span class="thread" aria-hidden="true"><i></i><svg viewBox="0 0 22 12"><path d="M0 10.5C7 10.5 11.6 10 12.6 6.4 13.4 3.2 10.9 1 8.8 2.3 6.6 3.7 7.4 7.8 10.8 9.5 13.3 10.7 16 10.5 22 10.5"/></svg><i></i></span></a>
+    <div class="top-r">
+      <a class="back" href="prototyp-bukle.html#realizacje">Strona główna</a>
+      <a class="btn btn-top" href="https://wa.me/48780727723?text=Dzie%C5%84%20dobry%2C%20pisz%C4%99%20w%20sprawie%20projektu." rel="noopener">Porozmawiajmy<span class="long"> o Twoim projekcie</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1>Realizacje</h1>
+      <p class="lead">Renowacje, meble na zamówienie i dekoracje okien. Przy każdej podaję zakres prac, tkaninę i autora projektu wnętrza. Tam, gdzie mam zdjęcia sprzed prac, pokazuję stan przed i po.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Obszar">
+      <span class="tab-line" aria-hidden="true"></span>
+    </div>
+
+    <div class="m-filters">
+      <button type="button" class="badge" id="open-filters" aria-controls="filters" aria-expanded="false">Filtry</button>
+    </div>
+    <div class="scrim" id="scrim"></div>
+
+    <section class="filters" id="filters" aria-label="Filtry realizacji">
+      <div class="sheet-head"><b style="font-weight:470">Filtry</b><button type="button" class="linkbtn" id="close-filters">Zamknij</button></div>
+      <div class="fg" data-g="mebel"><span>Mebel</span><div class="chips"></div></div>
+      <div class="fg" data-g="wnetrze"><span>Wnętrze</span><div class="chips"></div></div>
+      <div class="more" id="more">
+        <div class="fg fg-more" data-g="rodzaj" hidden><span>Tkanina</span><div class="chips"></div></div>
+        <div class="fg fg-more" data-g="kolor" hidden><span>Kolor</span><div class="chips"></div></div>
+        <div class="fg fg-more" data-g="styl" hidden><span>Styl</span><div class="chips"></div></div>
+      </div>
+      <div class="f-row">
+        <button type="button" class="linkbtn more-btn" id="more-btn" aria-expanded="false" aria-controls="more">Więcej filtrów: tkanina, kolor, styl</button>
+        <label class="switch"><input type="checkbox" id="only-ba">Tylko przed i po</label>
+      </div>
+      <div class="sheet-foot"><button type="button" class="linkbtn clear-btn">Wyczyść</button><button type="button" class="btn" id="apply-filters">Pokaż</button></div>
+    </section>
+
+    <p class="status" aria-live="polite"><span id="count"></span><button type="button" class="linkbtn clear-btn" hidden>Wyczyść filtry</button></p>
+
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer class="foot">
+    <span>studiobukle.pl, © 2026. Zdjęcia zastępcze: Pexels</span>
+    <span>Koncepcja i realizacja: <a href="https://konstancja-tanjga.github.io/portfolio-site/" rel="noopener" translate="no">Konstancja Tanjga-Nawrot</a></span>
+  </footer>
+</div>
+
+<dialog class="case" id="case" aria-labelledby="case-title">
+  <div class="case-in">
+    <div class="case-media" id="case-media"></div>
+    <div class="case-body">
+      <div class="case-nav">
+        <span id="case-pos"></span>
+        <div><button type="button" class="linkbtn" id="case-prev">Poprzednia</button><button type="button" class="linkbtn" id="case-next">Następna</button><button type="button" class="linkbtn" id="case-close">Zamknij</button></div>
+      </div>
+      <p class="case-area" id="case-area"></p>
+      <h2 id="case-title" tabindex="-1"></h2>
+      <p class="case-desc" id="case-desc"></p>
+      <dl class="facts" id="case-facts"></dl>
+      <div class="case-cta">
+        <a class="btn" id="case-wa" href="#" rel="noopener">Porozmawiajmy o podobnym projekcie</a>
+        <p>Pierwsze 30 minut bezpłatnie</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  // ---------- Dane: jedna lista realizacji (w wersji docelowej osobny plik danych, bez CMS) ----------
+  // Zdjęcia zastępcze z Pexels (licencja Pexels). Pola z „todo” uzupełnia Magda.
+  const IMG = 'assets/img/';
+  const P = [
+    { id: 'antyczny-fotel', t: 'Antyczny fotel', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'aksamit', kolor: 'zolcie', styl: 'antyk',
+      img: 'fotel-antyk-po.jpg', przed: 'fotel-antyk-przed.jpg', alt: 'Antyczny fotel z rzeźbioną ramą, pikowane oparcie w musztardowym aksamicie',
+      zakres: 'Renowacja ramy, tapicerowanie tradycyjne z pikowaniem', tk: 'Aksamit, musztarda',
+      desc: 'Rama oczyszczona i wzmocniona, nowe sprężyny i wypełnienie z włosia, oparcie pikowane ręcznie na guziki.' },
+    { id: 'sofa-aksamit', t: 'Sofa w aksamicie', o: 'renowacja', mebel: 'sofa', wnetrze: 'dom', rodzaj: 'aksamit', kolor: 'zielenie', styl: 'wspolczesny',
+      img: 'sofa-po.jpg', przed: 'sofa-przed.jpg', alt: 'Sofa obita butelkowo zielonym aksamitem, pikowane siedzisko',
+      zakres: 'Nowe obicie, wymiana pianek i pasów', tk: 'Aksamit, butelkowa zieleń',
+      desc: 'Stara sofa z wygodną ramą dostała nowe pianki, pasy i obicie w kolorze dobranym do zieleni w salonie.' },
+    { id: 'antyczna-kanapa', t: 'Antyczna kanapa', o: 'renowacja', mebel: 'sofa', wnetrze: 'dom', rodzaj: 'aksamit', kolor: 'roze', styl: 'antyk',
+      img: 'kanapa-antyk-po.jpg', przed: 'kanapa-antyk-przed.jpg', alt: 'Antyczna kanapa ze złoconą ramą i pikowanym oparciem w pudrowym aksamicie',
+      zakres: 'Renowacja i złocenie ramy, pikowanie oparcia', tk: 'Aksamit, pudrowy róż',
+      desc: 'Rzeźbiona rama odnowiona i złocona, oparcie pikowane w karo tak jak w oryginale.' },
+    { id: 'fotel-pawie', t: 'Fotel w pawie', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'blekity', styl: 'antyk',
+      img: 'kadr-fotel.jpg', alt: 'Antyczny fotel obity bawełną z nadrukiem w pawie',
+      zakres: 'Renowacja i obicie tkaniną wybraną przez projektantkę', tk: 'Bawełna z nadrukiem w pawie',
+      desc: 'Wzór ułożony tak, żeby środek motywu wypadał na oparciu i siedzisku.' },
+    { id: 'szezlong', t: 'Szezlong przy oknie', o: 'renowacja', mebel: 'szezlong', wnetrze: 'dom', rodzaj: 'zakard', kolor: 'neutralne', styl: 'klasyczny',
+      img: 'szezlong.jpg', alt: 'Szezlong obity żakardem w ornament, stoi przy oknie',
+      zakres: 'Nowe obicie, poduszka w pasy do kompletu', tk: 'Żakard w ornament',
+      desc: 'Szezlong do czytania przy oknie, żakard odporny na ścieranie.' },
+    { id: 'lawka-przeszycia', t: 'Ławka z przeszyciami', o: 'meble', mebel: 'siedzisko', wnetrze: 'dom', rodzaj: 'boucle', kolor: 'zielenie', styl: 'wspolczesny',
+      img: 'kadr-lawka.jpg', alt: 'Zielona ławka bouclé z pionowymi przeszyciami',
+      zakres: 'Mebel na zamówienie, od koncepcji po montaż', tk: 'Bouclé, szałwia',
+      desc: 'Ławka na wymiar do wnęki, oparcie z pionowymi przeszyciami.' },
+    { id: 'siedzisko-kawiarnia', t: 'Siedzisko pikowane w kawiarni', o: 'meble', mebel: 'siedzisko', wnetrze: 'gastronomia', rodzaj: 'aksamit', kolor: 'zolcie', styl: 'wspolczesny',
+      img: 'kadr-aksamit.jpg', alt: 'Siedzisko pikowane z musztardowego aksamitu na drewnianych nogach',
+      zakres: 'Siedziska na wymiar do kawiarni', tk: 'Aksamit z wykończeniem odpornym na plamy',
+      desc: 'Pikowanie głębokie, ale łatwe w czyszczeniu; tkanina do wnętrz użytkowych.' },
+    { id: 'wezglowie-apartament', t: 'Wezgłowie w apartamencie', o: 'meble', mebel: 'wezglowie', wnetrze: 'hotel', rodzaj: 'aksamit', kolor: 'neutralne', styl: 'wspolczesny',
+      img: 'wezglowie.jpg', alt: 'Szare wezgłowie pikowane w karo nad łóżkiem',
+      zakres: 'Wezgłowie na wymiar, pikowanie w karo, montaż na ścianie', tk: 'Welur, szary',
+      desc: 'Seria wezgłowi do apartamentów na wynajem, montowane na listwach.' },
+    { id: 'restauracja', t: 'Siedziska do restauracji', o: 'meble', mebel: 'siedzisko', wnetrze: 'gastronomia', rodzaj: 'skora', kolor: 'roze', styl: 'wspolczesny',
+      img: 'restauracja-siedziska.jpg', alt: 'Czerwone ławy restauracyjne z pionowymi przeszyciami',
+      zakres: 'Ławy z pionowymi przeszyciami, montaż w lokalu', tk: 'Skóra ekologiczna, czerwień',
+      desc: 'Ławy w zabudowie, tkanina o wysokiej odporności na ścieranie.' },
+    { id: 'rolety-figi', t: 'Rolety rzymskie w figi', o: 'dekoracje', mebel: 'roleta', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'zielenie', styl: 'klasyczny',
+      img: 'kadr-rolety.jpg', alt: 'Rolety rzymskie z tkaniny w figi i liście',
+      zakres: 'Szycie i montaż rolet, abażur do kompletu', tk: 'Bawełna z nadrukiem w figi',
+      desc: 'Trzy rolety w jednym raporcie wzoru, żeby motywy łączyły się między oknami.' },
+    { id: 'zaslony-len', t: 'Zasłony z grafitowego lnu', o: 'dekoracje', mebel: 'zaslony', wnetrze: 'dom', rodzaj: 'len', kolor: 'neutralne', styl: 'wspolczesny',
+      img: 'zaslony.jpg', alt: 'Grafitowe lniane zasłony do podłogi przy oknie',
+      zakres: 'Zasłony na wymiar z podszewką zaciemniającą', tk: 'Len, grafit',
+      desc: 'Zasłony do samej podłogi, marszczenie na taśmie, podszewka zaciemniająca.' },
+    { id: 'abazur-len', t: 'Abażur z lnu', o: 'dekoracje', mebel: 'abazur', wnetrze: 'dom', rodzaj: 'len', kolor: 'neutralne', styl: 'klasyczny',
+      img: 'abazur.jpg', alt: 'Lampa z ceramiczną podstawą i lnianym abażurem',
+      zakres: 'Abażur na zamówienie do istniejącej lampy', tk: 'Len, kremowy',
+      desc: 'Proporcje abażuru dobrane do podstawy lampy, lniana tkanina na sztywnym stelażu.' }
+  ];
+  const AREAS = { renowacja: 'Renowacja', meble: 'Meble na zamówienie', dekoracje: 'Dekoracje okien i wnętrz' };
+  const GROUPS = {
+    mebel: { fotel: 'Fotele', sofa: 'Sofy i kanapy', szezlong: 'Szezlongi', siedzisko: 'Siedziska i ławki', wezglowie: 'Wezgłowia', roleta: 'Rolety rzymskie', zaslony: 'Zasłony', abazur: 'Abażury' },
+    wnetrze: { dom: 'Dom', gastronomia: 'Restauracje i kawiarnie', hotel: 'Hotele i apartamenty' },
+    rodzaj: { boucle: 'Bouclé', aksamit: 'Aksamit', len: 'Len', bawelna: 'Bawełna', zakard: 'Żakard', skora: 'Skóra ekologiczna' },
+    kolor: { zielenie: 'Zielenie', zolcie: 'Żółcie', blekity: 'Błękity i granaty', roze: 'Róże i czerwienie', neutralne: 'Neutralne' },
+    styl: { antyk: 'Antyk', klasyczny: 'Klasyczny', wspolczesny: 'Współczesny' }
+  };
+  const DOTS = { zielenie: '#5E7A5F', zolcie: '#C49A3E', blekity: '#3F5A86', roze: '#B87862', neutralne: '#D6CDBC' };
+  const WA = 'https://wa.me/48780727723?text=';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 760px)');
+
+  // ---------- Stan filtrów, zapisany w adresie (?obszar=renowacja&mebel=fotel,sofa) ----------
+  const state = { obszar: '', ba: false, sel: Object.fromEntries(Object.keys(GROUPS).map(g => [g, new Set()])) };
+  {
+    const q = new URLSearchParams(location.search);
+    if (AREAS[q.get('obszar')]) state.obszar = q.get('obszar');
+    state.ba = q.get('przedpo') === '1';
+    for (const g in GROUPS) (q.get(g) || '').split(',').filter(v => GROUPS[g][v]).forEach(v => state.sel[g].add(v));
+  }
+  function writeURL() {
+    const q = new URLSearchParams();
+    if (state.obszar) q.set('obszar', state.obszar);
+    for (const g in GROUPS) if (state.sel[g].size) q.set(g, [...state.sel[g]].join(','));
+    if (state.ba) q.set('przedpo', '1');
+    history.replaceState(null, '', (q.toString() ? '?' + q : location.pathname) + location.hash);
+  }
+  // W obrębie grupy „albo”, między grupami „i”
+  const match = (p, sel = state.sel, obszar = state.obszar, ba = state.ba) =>
+    (!obszar || p.o === obszar) && (!ba || p.przed) && Object.keys(GROUPS).every(g => !sel[g].size || sel[g].has(p[g]));
+  const plural = n => n === 1 ? 'realizacja' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'realizacje' : 'realizacji';
+
+  // ---------- Zakładki obszarów ----------
+  const tabsEl = document.querySelector('.tabs'), tabLine = tabsEl.querySelector('.tab-line');
+  [['', 'Wszystkie'], ...Object.entries(AREAS)].forEach(([v, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab'); b.dataset.v = v;
+    b.innerHTML = `${label}<sup></sup>`;
+    b.addEventListener('click', () => { state.obszar = v; update(true); });
+    tabsEl.insertBefore(b, tabLine);
+  });
+  const tabs = [...tabsEl.querySelectorAll('.tab')];
+  function placeLine() {
+    const t = tabs.find(x => x.dataset.v === state.obszar), pad = t === tabs[0] ? 0 : 14;
+    tabLine.style.width = (t.offsetWidth - pad - 14) + 'px';
+    tabLine.style.transform = `translateX(${t.offsetLeft + pad}px)`;
+    // na wąskim ekranie wybrana zakładka nie może być ucięta
+    if (t.offsetLeft + t.offsetWidth > tabsEl.scrollLeft + tabsEl.clientWidth || t.offsetLeft < tabsEl.scrollLeft)
+      tabsEl.scrollTo({ left: t.offsetLeft - 20, behavior: reduce ? 'instant' : 'smooth' });
+  }
+
+  // ---------- Odznaki filtrów z licznikami; puste wyłączone ----------
+  const badges = [];
+  for (const g in GROUPS) {
+    const box = document.querySelector(`.fg[data-g="${g}"] .chips`);
+    for (const [v, label] of Object.entries(GROUPS[g])) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'badge'; b.dataset.g = g; b.dataset.v = v;
+      b.innerHTML = (DOTS[v] ? `<i style="background:${DOTS[v]}"></i>` : '') + `${label} <b></b>`;
+      b.addEventListener('click', () => { const s = state.sel[g]; s.has(v) ? s.delete(v) : s.add(v); update(true); });
+      box.append(b); badges.push(b);
+    }
+  }
+  const onlyBA = document.getElementById('only-ba');
+  onlyBA.addEventListener('change', () => { state.ba = onlyBA.checked; update(true); });
+  const moreBtn = document.getElementById('more-btn'), moreGroups = document.querySelectorAll('.fg-more');
+  const setMore = open => { moreGroups.forEach(x => { x.hidden = !open; }); moreBtn.setAttribute('aria-expanded', String(open)); moreBtn.textContent = open ? 'Mniej filtrów' : 'Więcej filtrów: tkanina, kolor, styl'; };
+  moreBtn.addEventListener('click', () => setMore(moreBtn.getAttribute('aria-expanded') !== 'true'));
+  if (['rodzaj', 'kolor', 'styl'].some(g => state.sel[g].size)) setMore(true);
+  document.querySelectorAll('.clear-btn').forEach(b => b.addEventListener('click', () => {
+    for (const g in GROUPS) state.sel[g].clear(); state.ba = false; state.obszar = ''; update(true);
+  }));
+
+  // ---------- Siatka ----------
+  const grid = document.getElementById('grid');
+  const cards = P.map((p, i) => {
+    const b = document.createElement('a');
+    b.className = 'card'; b.href = '#' + p.id; b.dataset.i = i;
+    b.innerHTML = `<span class="ph"><img src="${IMG + p.img}" alt="${p.alt}" loading="lazy">` +
+      (p.przed ? `<span class="przed"><img src="${IMG + p.przed}" alt="" loading="lazy"></span><span class="tag tag-ba">Przed i po</span><span class="tag tag-przed">Przed</span>` : '') +
+      `</span><h3>${p.t}</h3><p class="sub">${AREAS[p.o]}, ${p.tk.charAt(0).toLowerCase() + p.tk.slice(1)}</p>`;
+    b.addEventListener('click', e => { e.preventDefault(); openCase(i); });
+    return b;
+  });
+  const empty = document.createElement('p'); empty.className = 'empty';
+  empty.innerHTML = 'Nie mam jeszcze takiej realizacji na stronie, ale mogę ją zrobić. <a href="' + WA + encodeURIComponent('Dzień dobry, szukam realizacji, której nie ma na stronie: ') + '" rel="noopener">Napisz, czego szukasz</a>.';
+  const countEl = document.getElementById('count'), clearInline = document.querySelector('.status .clear-btn');
+  const applyBtn = document.getElementById('apply-filters'), openBtn = document.getElementById('open-filters');
+  let visible = [];
+
+  function update(animate) {
+    writeURL();
+    visible = P.map((p, i) => i).filter(i => match(P[i]));
+    // zakładki: liczba realizacji w obszarze przy obecnych filtrach
+    tabs.forEach(t => {
+      t.setAttribute('aria-selected', String(t.dataset.v === state.obszar));
+      t.querySelector('sup').textContent = P.filter(p => match(p, state.sel, t.dataset.v)).length;
+    });
+    placeLine();
+    // odznaki: ile byłoby wyników po kliknięciu
+    badges.forEach(b => {
+      // licznik: ile realizacji daje ta odznaka sama, przy filtrach z pozostałych grup
+      const { g, v } = b.dataset, on = state.sel[g].has(v);
+      const n = P.filter(p => match(p, { ...state.sel, [g]: new Set([v]) })).length;
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('b').textContent = on ? '' : n;
+      b.disabled = !on && n === 0;
+    });
+    onlyBA.checked = state.ba;
+    const active = state.obszar || state.ba || Object.values(state.sel).some(s => s.size);
+    const nf = Object.values(state.sel).reduce((a, s) => a + s.size, 0) + (state.ba ? 1 : 0);
+    countEl.textContent = `${visible.length} ${plural(visible.length)}`;
+    clearInline.hidden = !active;
+    openBtn.textContent = nf ? `Filtry (${nf})` : 'Filtry';
+    applyBtn.textContent = `Pokaż ${visible.length} ${plural(visible.length)}`;
+    // karty wjeżdżają jak roleta, jedna po drugiej
+    grid.replaceChildren(...(visible.length ? visible.map(i => cards[i]) : [empty]));
+    visible.forEach((i, n) => {
+      const c = cards[i]; c.classList.remove('enter');
+      if (animate && !reduce) { c.style.setProperty('--n', Math.min(n, 8)); void c.offsetWidth; c.classList.add('enter'); }
+    });
+  }
+
+  // ---------- Panel filtrów na telefonie ----------
+  const filtersEl = document.getElementById('filters'), scrim = document.getElementById('scrim');
+  const sheet = open => {
+    filtersEl.classList.toggle('open', open); scrim.classList.toggle('on', open);
+    openBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) filtersEl.querySelector('button').focus(); else openBtn.focus();
+  };
+  openBtn.addEventListener('click', () => sheet(true));
+  document.getElementById('close-filters').addEventListener('click', () => sheet(false));
+  applyBtn.addEventListener('click', () => { sheet(false); grid.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' }); });
+  scrim.addEventListener('click', () => sheet(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && filtersEl.classList.contains('open')) sheet(false); });
+  mobile.addEventListener('change', () => { if (!mobile.matches) sheet(false); });
+
+  // ---------- Szczegóły realizacji ----------
+  const dlg = document.getElementById('case'), media = document.getElementById('case-media');
+  let cur = -1;
+  function setupBA(ba) {
+    const range = ba.querySelector('.ba-range'); let pressed = false;
+    const setX = v => { v = Math.max(0, Math.min(100, v)); ba.style.setProperty('--x', v + '%'); range.value = Math.round(v); };
+    const xFrom = e => { const r = ba.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    ba.addEventListener('pointerdown', e => { pressed = true; setX(xFrom(e)); ba.setPointerCapture(e.pointerId); });
+    ba.addEventListener('pointermove', e => { if (pressed) setX(xFrom(e)); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => ba.addEventListener(t, () => { pressed = false; }));
+    range.addEventListener('input', () => setX(+range.value));
+    // linia raz sama się przesuwa, żeby było widać, że można ją przeciągnąć
+    if (!reduce) { const t0 = performance.now(); const step = now => { const p = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - p, 3); setX(78 - 28 * e); if (p < 1) requestAnimationFrame(step); }; setTimeout(() => requestAnimationFrame(step), 500); }
+  }
+  function openCase(i) {
+    cur = i; const p = P[i];
+    media.innerHTML = p.przed
+      ? `<div class="ba"><img src="${IMG + p.img}" alt="${p.alt}"><div class="ba-przed"><img src="${IMG + p.przed}" alt="${p.t}, stan przed pracami"></div><span class="ba-line" aria-hidden="true"><span class="ba-grip"></span></span><span class="ba-tag l">Przed</span><span class="ba-tag r">Po</span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Porównanie przed i po: przesuń w lewo albo w prawo"></div>`
+      : `<img src="${IMG + p.img}" alt="${p.alt}">`;
+    if (p.przed) setupBA(media.querySelector('.ba'));
+    document.getElementById('case-area').textContent = AREAS[p.o];
+    document.getElementById('case-title').textContent = p.t;
+    document.getElementById('case-desc').textContent = p.desc;
+    document.getElementById('case-facts').innerHTML =
+      `<dt>Zakres</dt><dd>${p.zakres}</dd><dt>Tkanina</dt><dd>${p.tk} <span class="todo">(producent do uzupełnienia)</span></dd>` +
+      `<dt>Wnętrze</dt><dd>${GROUPS.wnetrze[p.wnetrze]}</dd><dt>Projekt</dt><dd class="todo">pracownia, miasto</dd><dt>Rok</dt><dd class="todo">do uzupełnienia</dd>`;
+    document.getElementById('case-wa').href = WA + encodeURIComponent(`Dzień dobry, mam projekt podobny do realizacji „${p.t}” ze strony studiobukle.`);
+    const pos = visible.indexOf(i);
+    document.getElementById('case-pos').textContent = pos >= 0 ? `${pos + 1} z ${visible.length}` : '';
+    if (!dlg.open) dlg.showModal();
+    document.getElementById('case-title').focus({ preventScroll: true });
+    history.replaceState(null, '', location.search + '#' + p.id);
+  }
+  const step = d => { const pos = visible.indexOf(cur); if (pos < 0 || !visible.length) return; openCase(visible[(pos + d + visible.length) % visible.length]); };
+  document.getElementById('case-prev').addEventListener('click', () => step(-1));
+  document.getElementById('case-next').addEventListener('click', () => step(1));
+  document.getElementById('case-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', e => { if (e.target.type === 'range') return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  dlg.addEventListener('close', () => { history.replaceState(null, '', location.pathname + location.search); cards[cur]?.focus({ preventScroll: true }); });
+
+  update(false);
+  (document.fonts?.ready ?? Promise.resolve()).then(placeLine);
+  addEventListener('resize', placeLine);
+  // Link do konkretnej realizacji: realizacje.html#antyczny-fotel
+  const deep = P.findIndex(p => '#' + p.id === location.hash);
+  if (deep >= 0) openCase(deep);
+})();
+</script>
+</body>
+</html>

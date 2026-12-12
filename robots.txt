@@ -1,0 +1,7 @@
+# studiobukle.pl
+# Archiwum rund projektowych i narzędzia pracowni nie są blokowane tutaj, bo mają noindex
+# (w HTML i w nagłówku X-Robots-Tag z vercel.json); Google musi je pobrać, żeby noindex zobaczyć.
+User-agent: *
+Allow: /
+
+Sitemap: https://studiobukle.pl/sitemap.xml

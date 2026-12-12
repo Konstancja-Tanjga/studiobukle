@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Kadr i Pełna wysokość, dopracowanie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+<style>
+/* ---------- Dokument (neutralny) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;background:#fff}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #1a5fb4;outline-offset:3px}
+.doc{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.doc-head{padding:clamp(40px,6vw,72px) 0 0}
+.doc-head h1{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.doc-head p{margin-top:14px;max-width:72ch;color:#555}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid #ddd;margin-top:28px;position:sticky;top:0;background:#fff;z-index:20;padding-top:8px;height:57px}
+.tabs button{background:none;border:0;padding:12px 16px 14px;border-bottom:2px solid transparent;margin-bottom:-1px;color:#666;font-weight:500}
+.tabs button[aria-selected="true"]{color:#111;border-bottom-color:#111}
+.tabs button:hover{color:#111}
+.panel{padding:32px 0 8px}
+.panel-bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.panel-bar p{color:#666;font-size:.92rem;max-width:80ch}
+.replay{background:#f2f2f2;border:1px solid #ddd;border-radius:6px;padding:7px 14px;font-size:.9rem}
+.replay:hover{background:#e8e8e8}
+.frame{border:1px solid #d6d6d6;border-radius:10px;overflow:clip}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.notes h3{font-size:1rem;font-weight:600;margin-bottom:8px}
+.notes p{color:#444;font-size:.95rem}
+.spec{border-top:1px solid #ddd;margin-top:48px;padding:44px 0 80px}
+.spec>h2{font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+.spec>p{margin-top:10px;color:#555;max-width:72ch}
+.sw-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
+.sw{border:1px solid #e2e2e2;border-radius:6px;overflow:hidden;font-size:.84rem}
+.sw i{display:block;height:64px}
+.sw div{padding:8px 10px 10px;display:grid;gap:1px}
+.sw strong{font-weight:600;font-size:.88rem}
+.sw span{color:#666}
+.sw code{font:12px ui-monospace,Menlo,monospace;color:#1a5fb4}
+@media (max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* =====================================================================
+   TOKENY (nazwy jak w przyszłym tokens.json)
+   ===================================================================== */
+.H{
+  --color-paper:#F7F6F2;
+  --color-ink:#24231F;
+  --color-ink-muted:#5E5C55;
+  --color-line:rgba(36,35,31,.14);
+  --color-chalk:#3F6694;
+  --color-green:#1F3B2E;
+  --color-green-hover:#2C4C3C;
+  --color-brass:#B08D3E;
+  --font-sans:"Archivo",system-ui,sans-serif;
+  --font-weight-light:320;
+  --font-weight-regular:400;
+  --font-weight-medium:500;
+  --text-display:clamp(2.2rem,3.9vw,3.6rem);
+  --text-h2:clamp(1.6rem,2.4vw,2.2rem);
+  --text-h3:1.22rem;
+  --text-lead:1.06rem;
+  --text-small:.84rem;
+  --tracking-display:-.022em;
+  --space-gutter:clamp(20px,4vw,60px);
+  --space-section:clamp(72px,10vw,140px);
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-curtain:cubic-bezier(.65,0,.25,1);
+  --duration-fast:.2s;
+  --duration-base:.4s;
+  --duration-reveal:1.6s;
+  --sticky-top:57px; /* wysokość paska zakładek w tym dokumencie; na stronie 0 */
+  position:relative;overflow:clip;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-sans);font-weight:var(--font-weight-regular)}
+.H a{color:inherit;text-decoration:none}
+.H .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.H .mark{font-weight:var(--font-weight-regular);font-stretch:112%;font-size:1.06rem;letter-spacing:.05em}
+.H .links{display:flex;gap:28px;font-size:.88rem;color:var(--color-ink-muted)}
+.H .ulink{position:relative;transition:color var(--duration-fast)}
+.H .ulink:hover,.H .ulink:focus-visible{color:var(--color-ink)}
+.H .ulink::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--color-chalk);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-base) var(--ease-out)}
+.H .ulink:hover::after,.H .ulink:focus-visible::after{transform:none}
+.H h1{font-weight:var(--font-weight-light);font-size:var(--text-display);line-height:1.08;letter-spacing:var(--tracking-display);max-width:12em;text-wrap:balance}
+.H .sec-title{font-weight:var(--font-weight-light);font-size:var(--text-h2);line-height:1.15;letter-spacing:-.015em}
+.H h3{font-weight:var(--font-weight-regular);font-size:var(--text-h3);line-height:1.25;letter-spacing:-.005em;transition:color var(--duration-fast)}
+.H .lead{margin-top:22px;max-width:29em;font-size:var(--text-lead);line-height:1.65;color:var(--color-ink-muted)}
+.H .actions{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;margin-top:34px}
+.H .btn{display:inline-block;background-color:var(--color-green);color:var(--color-paper);padding:15px 24px 16px;font-size:.95rem;font-weight:var(--font-weight-medium);
+  background-image:linear-gradient(var(--color-brass),var(--color-brass));background-repeat:no-repeat;background-size:0 1px;background-position:24px calc(100% - 10px);
+  transition:background-color var(--duration-base),background-size .5s var(--ease-out)}
+.H .btn:hover,.H .btn:focus-visible{background-color:var(--color-green-hover);background-size:calc(100% - 48px) 1px}
+.H .btn-note{font-size:var(--text-small);color:var(--color-ink-muted)}
+.H .trust{display:flex;align-items:center;gap:12px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.H .trust::before{content:"";width:22px;height:1px;background:var(--color-brass);flex:none}
+.H .more{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--color-ink)}
+
+/* Wideo i pasek scen */
+.H .media{position:relative;overflow:hidden;background:#e9e7e1;margin:0}
+.H .media video{display:block;width:100%;height:100%;object-fit:cover}
+.H .media.dip video{animation:dip .5s ease-in-out}
+@keyframes dip{0%,100%{opacity:1}45%,55%{opacity:.08}}
+.H .scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:6px;align-items:center}
+.H .scene{height:22px;padding:0;border:0;background:none;display:flex;align-items:center}
+.H .scene span{position:relative;display:block;width:100%;height:1px;background:var(--color-line);transition:height var(--duration-fast)}
+.H .scene span i{position:absolute;inset:0;background:var(--color-brass);transform-origin:left;transform:scaleX(var(--p,0))}
+.H .scene:hover span,.H .scene:focus-visible span{height:3px}
+.H .toggle{border:0;background:none;padding:0 0 0 12px;font-size:.78rem;color:var(--color-ink-muted);min-width:64px;text-align:right}
+.H .toggle:hover{color:var(--color-ink)}
+.H .cap-row{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font-size:var(--text-small);color:var(--color-ink-muted)}
+.H .caption{transition:opacity .3s}
+.H .caption.out{opacity:0}
+.H .count{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Menu (panel jak zasłona) */
+.H .menu-btn{position:absolute;z-index:6;background:var(--color-paper);border:0;padding:9px 16px;font-size:.86rem;color:var(--color-ink);transition:background-color var(--duration-fast)}
+.H .menu-btn:hover{background:#fff}
+.H .menu-panel{position:absolute;inset:0;z-index:5;background:var(--color-paper);display:flex;flex-direction:column;justify-content:space-between;gap:32px;
+  padding:88px var(--space-gutter) 36px;clip-path:inset(0 0 0 100%);transition:clip-path .75s var(--ease-curtain);border-left:1px solid var(--color-line)}
+.H .menu-panel.open{clip-path:inset(0)}
+.H .menu-panel[hidden]{display:none}
+.H .menu-panel nav{display:grid;gap:6px}
+.H .menu-panel nav a{font-weight:var(--font-weight-light);font-size:clamp(1.6rem,2.6vw,2.3rem);letter-spacing:-.015em;line-height:1.3;justify-self:start}
+.H .menu-panel .contact{display:grid;gap:4px;font-size:.92rem;color:var(--color-ink-muted);margin-top:18px}
+
+/* ---------- Wariant 1: Kadr ---------- */
+.v1{padding:26px var(--space-gutter) var(--space-section)}
+.v1 .menu-btn{display:none;top:18px;right:12px}
+.v1 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,88px);margin-top:clamp(36px,5vw,72px);align-items:end}
+.v1 .copy{padding-bottom:62px}
+.v1 .copy .trust{margin-top:clamp(40px,6vw,88px)}
+.v1 .box{position:relative}
+.v1 .media{aspect-ratio:3/4}
+.v1 .rail{position:absolute;left:0;right:0;top:0;height:1px;background:var(--color-brass);opacity:0;pointer-events:none}
+.v1 .scenes{margin-top:14px}
+.v1.play .media{animation:blind var(--duration-reveal) var(--ease-curtain) backwards .25s}
+.v1.play .rail{animation:rail-up var(--duration-reveal) var(--ease-curtain) backwards .25s,fade .6s ease-out both calc(.25s + var(--duration-reveal))}
+@keyframes blind{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes rail-up{from{top:100%}to{top:0}}
+@keyframes fade{from{opacity:1}to{opacity:0}}
+.v1 .areas{margin-top:var(--space-section);border-top:1px solid var(--color-line);padding-top:clamp(28px,4vw,48px)}
+.v1 .areas-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,88px);align-items:end}
+.v1 .areas-head p{color:var(--color-ink-muted);max-width:30em}
+.v1 .a-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:clamp(32px,4vw,56px)}
+.v1 .a-item .img{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#e9e7e1}
+.v1 .a-item .img img{width:100%;height:100%;object-fit:cover}
+.v1 .a-item .img::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--color-brass);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out)}
+.v1 .a-item:hover .img::after,.v1 .a-item:focus-visible .img::after{transform:none}
+.v1 .a-item h3{margin-top:18px}
+.v1 .a-item:hover h3,.v1 .a-item:focus-visible h3{color:var(--color-green)}
+.v1 .a-item p{margin-top:8px;font-size:.92rem;line-height:1.55;color:var(--color-ink-muted)}
+
+/* ---------- Wariant 2: Pełna wysokość ---------- */
+.v2{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}
+.v2 .col{padding:0 var(--space-gutter)}
+.v2 .hero-copy{min-height:calc(100vh - var(--sticky-top));display:flex;flex-direction:column;justify-content:space-between;gap:44px;padding:26px 0 30px}
+.v2 .hero-copy .trust{margin-top:30px}
+.v2 .side{position:sticky;top:var(--sticky-top);height:calc(100vh - var(--sticky-top))}
+.v2 .side .media{height:100%}
+.v2 .menu-btn{top:20px;right:20px}
+.v2 .edge{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--color-brass);opacity:0;z-index:2;pointer-events:none}
+.v2.play .media{animation:curtain var(--duration-reveal) var(--ease-curtain) backwards .25s}
+.v2.play .edge.l{animation:edge-l var(--duration-reveal) var(--ease-curtain) backwards .25s,fade .6s ease-out both calc(.25s + var(--duration-reveal))}
+.v2.play .edge.r{animation:edge-r var(--duration-reveal) var(--ease-curtain) backwards .25s,fade .6s ease-out both calc(.25s + var(--duration-reveal))}
+@keyframes curtain{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0)}}
+@keyframes edge-l{from{left:50%}to{left:0}}
+@keyframes edge-r{from{left:50%}to{left:calc(100% - 1px)}}
+.v2 .areas{border-top:1px solid var(--color-line);padding:clamp(40px,5vw,64px) 0 var(--space-section)}
+.v2 .area{min-height:58vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-bottom:1px solid var(--color-line);transition:opacity .5s}
+.v2 .area:last-child{border-bottom:0}
+.v2 .areas.tracking .area:not(.is-active){opacity:.32}
+.v2 .area img{display:none}
+.v2 .area p{margin-top:10px;max-width:30em;color:var(--color-ink-muted);line-height:1.6}
+
+@media (max-width:900px){
+  .H{--sticky-top:0px}
+  .H .links{display:none}
+  .v1 .menu-btn{display:block}
+  .v1 .hero,.v1 .areas-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .v1 .copy{padding-bottom:0}
+  .v1 .copy .trust{margin-top:28px}
+  .v1 .media{aspect-ratio:4/5}
+  .v1 .a-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v2{grid-template-columns:minmax(0,1fr)}
+  .v2 .side{position:relative;top:auto;height:auto;order:-1}
+  .v2 .side .media{height:auto;aspect-ratio:4/5}
+  .v2 .hero-copy{min-height:0}
+  .v2 .area{min-height:0}
+  .v2 .areas.tracking .area:not(.is-active){opacity:1}
+  .v2 .area img{display:block;aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:18px}
+}
+@media (prefers-reduced-motion:reduce){.H,.H *,.H *::before,.H *::after{animation:none !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div class="doc">
+  <header class="doc-head">
+    <h1>Kadr i Pełna wysokość: dopracowanie</h1>
+    <p>Oba warianty pokazują teraz hero i pierwszą sekcję pod nim, bo tam widać, jak koncept prowadzi dalej. Ten sam system: papier, grafit, zieleń, mosiądz, kreda, Archivo lekko. Wypróbuj przewijanie, pasek scen pod wideo, menu i najechanie na obszary.</p>
+    <div class="tabs" role="tablist" aria-label="Warianty">
+      <button role="tab" id="t-1" aria-controls="p-1" aria-selected="true">1. Kadr</button>
+      <button role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1">2. Pełna wysokość</button>
+    </div>
+  </header>
+
+  <!-- ================= 1. KADR ================= -->
+  <section class="panel" id="p-1" role="tabpanel" aria-labelledby="t-1">
+    <div class="panel-bar"><p>Wideo odsłania się od dołu jak roleta rzymska, a wzdłuż krawędzi jedzie mosiężna listwa. Pod hero cztery obszary z kadrami z realizacji.</p><button class="replay" type="button">Odtwórz animację</button></div>
+    <div class="frame">
+      <div class="H v1">
+        <div class="nav">
+          <a class="mark" href="#p-1">Fastryga</a>
+          <nav class="links" aria-label="Makieta menu"><a class="ulink" href="#p-1">Renowacja</a><a class="ulink" href="#p-1">Meble na zamówienie</a><a class="ulink" href="#p-1">Okna i wnętrza</a><a class="ulink" href="#p-1">Tkaniny</a><a class="ulink" href="#p-1">Realizacje</a><a class="ulink" href="#p-1">O mnie</a></nav>
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-1">Menu</button>
+        <div class="menu-panel" id="menu-1" hidden>
+          <div><nav aria-label="Menu"><a href="#p-1">Renowacja mebli</a><a href="#p-1">Meble na zamówienie</a><a href="#p-1">Dekoracje okien i wnętrz</a><a href="#p-1">Tkaniny</a><a href="#p-1">Realizacje</a><a href="#p-1">O mnie</a></nav></div>
+          <div><a class="btn" href="#p-1">Porozmawiajmy o Twoim projekcie</a><p class="contact"><span>780 727 723</span><span>nadlesnym@gmail.com</span></p></div>
+        </div>
+
+        <div class="hero">
+          <div class="copy">
+            <h1>Tapicerka, która dopełnia projekt.</h1>
+            <p class="lead">Renowacja antyków, meble tapicerowane na zamówienie i dekoracje okien. Rzemiosła uczyłam się w Londynie.</p>
+            <div class="actions"><a class="btn" href="#p-1">Porozmawiajmy o Twoim projekcie</a><span class="btn-note">Pierwsza konsultacja: 30 minut, bezpłatnie</span></div>
+            <p class="trust">The East London Furniture Institute, dyplom AMUSF</p>
+          </div>
+          <div class="player">
+            <div class="box">
+              <figure class="media"><video muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg"><source src="assets/video/hero-1080.mp4" type="video/mp4" media="(min-width: 900px)"><source src="assets/video/hero-720.mp4" type="video/mp4"></video></figure>
+              <span class="rail" aria-hidden="true"></span>
+            </div>
+            <div class="scenes"></div>
+            <p class="cap-row"><span class="caption"></span><span class="count"></span></p>
+          </div>
+        </div>
+
+        <section class="areas">
+          <div class="areas-head">
+            <h2 class="sec-title">Czym się zajmuję</h2>
+            <p>Pracuję według Twojego projektu albo projektuję razem z Tobą. Na każdym etapie pomagam dobrać tkaninę, detal i wykończenie.</p>
+          </div>
+          <div class="a-grid">
+            <a class="a-item" href="#p-1"><span class="img"><img src="assets/img/realizacja-fotel.jpg" alt="Antyczny fotel obity niebieską tkaniną w ptaki, obok porcelanowa waza" loading="lazy"></span><h3>Renowacja mebli i antyków</h3><p>Tradycyjna renowacja foteli, krzeseł i sof, z odtworzeniem oryginału.</p></a>
+            <a class="a-item" href="#p-1"><span class="img"><img src="assets/img/realizacja-lawka.jpg" alt="Zielona ławka z pionowymi przeszyciami, obita tkaniną bouclé" loading="lazy"></span><h3>Meble na zamówienie</h3><p>Ławki, siedziska na wymiar, wezgłowia i pufy, do domów i restauracji.</p></a>
+            <a class="a-item" href="#p-1"><span class="img"><img src="assets/img/realizacja-rolety.jpg" alt="Rolety rzymskie z tkaniny w motywy roślinne nad oknem" loading="lazy"></span><h3>Dekoracje okien i wnętrz</h3><p>Rolety rzymskie, zasłony, lamberkiny, abażury i poduszki.</p></a>
+            <a class="a-item" href="#p-1"><span class="img"><img src="assets/img/realizacja-aksamit.jpg" alt="Pikowane siedzisko z musztardowego aksamitu, zbliżenie" loading="lazy"></span><h3>Tkaniny</h3><p>Stała współpraca z producentami z Anglii i dobór próbek pod projekt.</p></a>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="notes">
+      <div><h3>Co dopracowane</h3><p>Krótszy lead. Pod hero sekcja z obszarami: kadry z realizacji w tym samym pionowym formacie co wideo, więc strona trzyma jeden rytm.</p></div>
+      <div><h3>Motion</h3><p>Jeden moment: roleta odsłania wideo, a wzdłuż jej krawędzi jedzie mosiężna listwa, która na końcu znika. Bez animacji przy przewijaniu.</p></div>
+      <div><h3>Mikrointerakcje</h3><p>Ta sama mosiężna listwa rysuje się nad zdjęciem obszaru po najechaniu. Licznik scen „1 z 4”. Na telefonie menu zasuwa się jak zasłona.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= 2. PEŁNA WYSOKOŚĆ ================= -->
+  <section class="panel" id="p-2" role="tabpanel" aria-labelledby="t-2" hidden>
+    <div class="panel-bar"><p>Przewiń w dół: wideo zostaje na miejscu i przechodzi do realizacji pasującej do obszaru, który czytasz. Kliknij „Menu”.</p><button class="replay" type="button">Odtwórz animację</button></div>
+    <div class="frame">
+      <div class="H v2">
+        <div class="col">
+          <div class="hero-copy" data-zone="hero">
+            <a class="mark" href="#p-2">Fastryga</a>
+            <div>
+              <h1>Renowacja, meble na zamówienie, dekoracje okien.</h1>
+              <p class="lead">Wykonuję Twój projekt albo projektuję razem z Tobą.</p>
+              <div class="actions"><a class="btn" href="#p-2">Porozmawiajmy o Twoim projekcie</a><span class="btn-note">30 minut, bezpłatnie</span></div>
+              <p class="trust">The East London Furniture Institute, dyplom AMUSF</p>
+            </div>
+            <div class="player">
+              <div class="scenes"></div>
+              <p class="cap-row"><span class="caption"></span><span class="count"></span></p>
+            </div>
+          </div>
+          <section class="areas" aria-label="Czym się zajmuję">
+            <article class="area" data-scene="2"><img src="assets/img/realizacja-fotel.jpg" alt="Antyczny fotel obity niebieską tkaniną w ptaki" loading="lazy"><h3>Renowacja mebli i antyków</h3><p>Tradycyjna renowacja foteli, krzeseł i sof. Odtwarzam oryginał albo nadaję meblowi nowy charakter, zgodnie z Twoim projektem.</p><a class="more ulink" href="#p-2">Więcej o renowacji</a></article>
+            <article class="area" data-scene="0"><img src="assets/img/realizacja-lawka.jpg" alt="Zielona ławka z pionowymi przeszyciami" loading="lazy"><h3>Meble na zamówienie</h3><p>Ławki, siedziska na wymiar, wezgłowia i pufy, do domów i restauracji. Od koncepcji i wizualizacji po montaż.</p><a class="more ulink" href="#p-2">Więcej o meblach na zamówienie</a></article>
+            <article class="area" data-scene="3"><img src="assets/img/realizacja-rolety.jpg" alt="Rolety rzymskie z tkaniny w motywy roślinne" loading="lazy"><h3>Dekoracje okien i wnętrz</h3><p>Rolety rzymskie, zasłony, lamberkiny, abażury i poduszki, szyte na miarę projektu.</p><a class="more ulink" href="#p-2">Więcej o dekoracjach</a></article>
+            <article class="area" data-scene="1"><img src="assets/img/realizacja-aksamit.jpg" alt="Pikowane siedzisko z musztardowego aksamitu" loading="lazy"><h3>Tkaniny</h3><p>Na stałe współpracuję z producentami tkanin z Anglii i dobieram próbki pod konkretne wnętrze.</p><a class="more ulink" href="#p-2">Więcej o tkaninach</a></article>
+          </section>
+        </div>
+        <div class="side">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-2">Menu</button>
+          <div class="menu-panel" id="menu-2" hidden>
+            <div><nav aria-label="Menu"><a href="#p-2">Renowacja mebli</a><a href="#p-2">Meble na zamówienie</a><a href="#p-2">Dekoracje okien i wnętrz</a><a href="#p-2">Tkaniny</a><a href="#p-2">Realizacje</a><a href="#p-2">O mnie</a></nav></div>
+            <div><a class="btn" href="#p-2">Porozmawiajmy o Twoim projekcie</a><p class="contact"><span>780 727 723</span><span>nadlesnym@gmail.com</span></p></div>
+          </div>
+          <figure class="media"><video muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg"><source src="assets/video/hero-1080.mp4" type="video/mp4" media="(min-width: 900px)"><source src="assets/video/hero-720.mp4" type="video/mp4"></video></figure>
+          <span class="edge l" aria-hidden="true"></span><span class="edge r" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><h3>Co dopracowane</h3><p>Pasek scen przeszedł do lewej kolumny, więc wideo zajmuje całą wysokość bez przerw. Menu pod jednym przyciskiem.</p></div>
+      <div><h3>Motion</h3><p>Wideo rozsuwa się od środka, a dwie mosiężne linie odjeżdżają na boki jak krawędzie zasłon. Przy przewijaniu wideo stoi i przechodzi do pasującej realizacji przez krótkie przyciemnienie.</p></div>
+      <div><h3>Mikrointerakcje</h3><p>Czytany obszar jest wyraźny, pozostałe przygasają. „Menu” zasuwa panel na wideo jak zasłonę. Esc zamyka. Na telefonie obszary dostają własne kadry.</p></div>
+    </div>
+  </section>
+
+  <section class="spec">
+    <h2>System bez zmian</h2>
+    <p>Paleta i typografia jak w poprzedniej rundzie. Pozostaje do zatwierdzenia przed budową tokenów w React.</p>
+    <div class="sw-grid">
+      <div class="sw"><i style="background:#F7F6F2"></i><div><strong>Papier</strong><span>#F7F6F2</span><code>color.paper</code></div></div>
+      <div class="sw"><i style="background:#24231F"></i><div><strong>Grafit</strong><span>#24231F</span><code>color.ink</code></div></div>
+      <div class="sw"><i style="background:#1F3B2E"></i><div><strong>Zieleń</strong><span>#1F3B2E</span><code>color.green</code></div></div>
+      <div class="sw"><i style="background:#B08D3E"></i><div><strong>Mosiądz</strong><span>#B08D3E</span><code>color.brass</code></div></div>
+      <div class="sw"><i style="background:#3F6694"></i><div><strong>Kreda</strong><span>#3F6694</span><code>color.chalk</code></div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  // Sceny w wideo (s). Podpisy robocze, do potwierdzenia z Magdą.
+  const SCENES = [
+    { t: 0,  label: 'Ławka z pionowymi przeszyciami, bouclé' },
+    { t: 5,  label: 'Siedzisko pikowane, aksamit' },
+    { t: 9,  label: 'Antyczny fotel po renowacji' },
+    { t: 14, label: 'Rolety rzymskie i abażur' }
+  ];
+  const END = 18;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const endOf = i => SCENES[i + 1]?.t ?? END;
+  const sceneAt = t => { for (let i = SCENES.length - 1; i >= 0; i--) if (t >= SCENES[i].t) return i; return 0; };
+
+  function player(root) {
+    const video = root.querySelector('video'), media = root.querySelector('.media');
+    const bars = root.querySelector('.scenes'), cap = root.querySelector('.caption'), count = root.querySelector('.count');
+    let current = -1, raf = 0, only = null;
+    SCENES.forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'scene'; b.setAttribute('aria-label', 'Przejdź do: ' + s.label);
+      b.innerHTML = '<span><i></i></span>';
+      b.addEventListener('click', () => { only = null; seek(s.t + .02); if (video.paused && !reduce) start(); });
+      bars.append(b);
+    });
+    const toggle = document.createElement('button');
+    toggle.type = 'button'; toggle.className = 'toggle';
+    toggle.addEventListener('click', () => video.paused ? start() : stop());
+    bars.append(toggle);
+    const fills = [...bars.querySelectorAll('.scene i')];
+
+    function label(i) {
+      cap.classList.add('out');
+      setTimeout(() => { cap.textContent = SCENES[i].label; count.textContent = (i + 1) + ' z ' + SCENES.length; cap.classList.remove('out'); }, 250);
+    }
+    function tick() {
+      let t = video.currentTime;
+      if (only !== null && (t >= endOf(only) - .1 || t < SCENES[only].t)) { video.currentTime = SCENES[only].t + .02; t = video.currentTime; }
+      const idx = sceneAt(t);
+      fills.forEach((f, i) => f.style.setProperty('--p', i < idx ? 1 : i > idx ? 0 : Math.min(1, (t - SCENES[i].t) / (endOf(i) - SCENES[i].t))));
+      if (idx !== current) { current = idx; label(idx); }
+    }
+    function loop() { tick(); raf = requestAnimationFrame(loop); }
+    function start() { video.play().catch(() => {}); toggle.textContent = 'Pauza'; cancelAnimationFrame(raf); loop(); }
+    function stop() { video.pause(); toggle.textContent = 'Odtwórz'; cancelAnimationFrame(raf); tick(); }
+    function seek(t) { video.currentTime = t; tick(); }
+    function focus(i) {
+      if (i === only) return;
+      only = i;
+      if (i === null) return;
+      media.classList.remove('dip'); void media.offsetWidth; media.classList.add('dip');
+      setTimeout(() => seek(SCENES[i].t + .02), 230);
+    }
+    cap.textContent = SCENES[0].label; count.textContent = '1 z ' + SCENES.length; current = 0; toggle.textContent = 'Odtwórz';
+    return { start, stop, focus, reset() { only = null; seek(0); } };
+  }
+
+  // Menu jako zasłona
+  document.querySelectorAll('.menu-btn').forEach(btn => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    const open = () => { panel.hidden = false; void panel.offsetWidth; panel.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Zamknij'; setTimeout(() => panel.querySelector('a').focus({ preventScroll: true }), 300); };
+    const close = (refocus) => { panel.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu'; setTimeout(() => { if (!panel.classList.contains('open')) panel.hidden = true; }, 760); if (refocus) btn.focus(); };
+    btn.addEventListener('click', () => btn.getAttribute('aria-expanded') === 'true' ? close(false) : open());
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
+    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => close(false)));
+  });
+
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const players = panels.map(p => player(p.querySelector('.H')));
+
+  // Wariant 2: przewijanie obszarów przełącza scenę
+  const v2 = document.querySelector('.v2'), areas = v2.querySelector('.areas');
+  const zones = [v2.querySelector('[data-zone="hero"]'), ...v2.querySelectorAll('.area')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const s = e.target.dataset.scene;
+      zones.forEach(z => z.classList.toggle('is-active', z === e.target));
+      areas.classList.toggle('tracking', s !== undefined);
+      players[1].focus(s === undefined ? null : +s);
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  zones.forEach(z => io.observe(z));
+
+  function play(i) {
+    const h = panels[i].querySelector('.H');
+    h.classList.remove('play'); void h.offsetWidth; h.classList.add('play');
+    players.forEach((p, j) => { if (j !== i) p.stop(); });
+    players[i].reset();
+    if (!reduce) players[i].start();
+  }
+  function show(i, focus) {
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+    if (focus) tabs[i].focus();
+    history.replaceState(null, '', '#' + panels[i].id);
+    play(i);
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show((i + 1) % tabs.length, true);
+      if (e.key === 'ArrowLeft') show((i + tabs.length - 1) % tabs.length, true);
+    });
+  });
+  document.querySelectorAll('.replay').forEach((b, i) => b.addEventListener('click', () => play(i)));
+  window.addEventListener('hashchange', () => { const i = panels.findIndex(p => '#' + p.id === location.hash); if (i > -1) show(i); });
+  show(Math.max(0, panels.findIndex(p => '#' + p.id === location.hash)));
+})();
+</script>
+</body>
+</html>

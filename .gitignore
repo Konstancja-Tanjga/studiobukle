@@ -1,0 +1,5 @@
+# notatki robocze: tylko lokalnie
+CLAUDE.md
+docs/
+.claude/
+.DS_Store
