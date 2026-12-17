@@ -27,7 +27,7 @@ Podgląd: https://studiobukle.vercel.app, docelowo https://studiobukle.pl
 
 ## Najważniejsze elementy strony
 
-- **Tkaniny w 3D.** Wzornik 46 próbek z filtrami (rodzaj, kolor, wzór) i lista kolekcji producentów. Kliknięcie w próbkę obija model fotela, sofy albo rolety rzymskiej (three.js). Wzór kładzie się w skali raportu, welur ma połysk, bouclé fakturę. Bez WebGL zostaje zdjęcie próbki.
+- **Tkaniny w 3D.** Wzornik 47 próbek z filtrami (rodzaj, kolor, wzór) i lista kolekcji producentów. Kliknięcie w próbkę obija model fotela, sofy albo rolety rzymskiej (three.js). Wzór kładzie się w skali raportu, welur ma połysk, bouclé fakturę. Bez WebGL zostaje zdjęcie próbki.
 - **Realizacje.** Karuzela z suwakiem przed i po na stronie głównej i osobna strona ze wszystkimi realizacjami.
 - **Rozmowa o projekcie.** Przyciski prowadzą do WhatsAppa, formularz przyjmuje zdjęcia mebla, rezerwacja konsultacji przez Calendly (stała `CALENDLY_URL` w `prototyp-bukle.html`; bez linku zostaje makieta kalendarza).
 - **Ruch.** Obrazy odsłaniają się jak roleta rzymska, z mosiężną listwą na krawędzi. Nad sekcjami rysuje się mosiężna nitka z pętelką. Przy `prefers-reduced-motion` animacje są wyłączone albo uproszczone.
