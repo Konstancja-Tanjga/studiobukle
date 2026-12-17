@@ -288,8 +288,6 @@ h3{font-weight:var(--font-weight-regular);font-size:var(--text-h3);line-height:1
 .btn:disabled{opacity:.35;cursor:default;background-size:0 1px;background-color:var(--color-green)}
 .btn .lbl{display:inline-block;transition:transform .35s var(--ease-out)}
 .btn-note{font-size:var(--text-small);color:var(--color-ink-muted)}
-.trust{display:flex;align-items:center;gap:12px;font-size:var(--text-small);color:var(--color-ink-muted)}
-.trust::before{content:"";width:22px;height:1px;background:var(--color-brass);flex:none}
 
 /* ---------- Układ desktop: tekst po lewej, scena po prawej ---------- */
 .topbar{display:none}
@@ -297,7 +295,6 @@ h3{font-weight:var(--font-weight-regular);font-size:var(--text-h3);line-height:1
 .col{grid-column:1;grid-row:1;padding:0 var(--space-gutter);min-width:0}
 .stage{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh;z-index:9}
 .hero-copy{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:44px;padding:26px 0 30px}
-.hero-copy .trust{margin-top:30px}
 .sec{padding-top:var(--space-section)}
 
 .media{position:absolute;inset:0;overflow:hidden;background:#e9e7e1;z-index:0}
@@ -636,7 +633,6 @@ legend{padding:0}
   .stage .menu-btn{display:none}
   .hero-copy{min-height:0;display:block;padding:26px 0 8px}
   .hero-copy>.brand,.hero-copy .player{display:none}
-  .hero-copy .trust{margin-top:24px}
   .lead{margin-top:14px;font-size:1rem}
   .actions{margin-top:22px}
   .m-bar{display:grid;position:absolute;left:14px;right:10px;bottom:10px;z-index:3;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:5px}
@@ -790,7 +786,6 @@ legend{padding:0}
         <h1 id="h1">Renowacja, meble na zamówienie, dekoracje okien.</h1>
         <p class="lead">Wykonuję Twój projekt albo projektuję razem z Tobą.</p>
         <div class="actions"><a class="btn magnet" href="https://wa.me/48780727723?text=Dzie%C5%84%20dobry%2C%20pisz%C4%99%20w%20sprawie%20projektu." target="_blank" rel="noopener"><span class="lbl">Porozmawiajmy o Twoim projekcie</span></a><span class="btn-note">Pierwsze 30 minut bezpłatnie</span></div>
-        <p class="trust">The East London Furniture Institute, dyplom AMUSF</p>
       </div>
       <div class="player">
         <div class="scenes" aria-label="Realizacje w filmie"></div>
@@ -810,7 +805,7 @@ legend{padding:0}
           <h3><span class="n">Meble na zamówienie</span></h3><p>Ławki, siedziska na wymiar, wezgłowia i pufy, do domów i restauracji. Od koncepcji i wizualizacji po montaż.</p><a class="more ulink" href="#">Więcej o meblach na zamówienie</a></article>
         <article class="area" id="dekoracje" data-stage="scene" data-scene="3">
           <div class="m-media m-only"><img src="assets/img/kadr-rolety.jpg" alt="Rolety rzymskie w figi i liście" loading="lazy"></div>
-          <h3><span class="n">Dekoracje okien i wnętrz</span></h3><p>Rolety rzymskie, zasłony, lamberkiny, abażury i poduszki, szyte na miarę projektu.</p><a class="more ulink" href="#">Więcej o dekoracjach</a></article>
+          <h3><span class="n">Dekoracje okien i wnętrz</span></h3><p>Rolety rzymskie, zasłony, lamberkiny, abażury i poduszki, szyte na miarę według Twojego projektu.</p><a class="more ulink" href="#">Więcej o dekoracjach</a></article>
       </div>
       <div class="c-meta"><span class="c-count">1 z 3</span><span class="c-bar"><i></i></span></div>
     </section>
@@ -966,30 +961,32 @@ legend{padding:0}
 
     <section class="sec" id="o-mnie" aria-labelledby="h-about">
       <div class="sec-thread" data-thread style="--at:30%"></div>
-      <!-- Zdjęcie zastępcze z Pexels (fot. 6851153, licencja Pexels, bez wymogu podpisu). Do podmiany na portret Magdy w pracowni -->
-      <div class="about-1" data-stage="photo" data-src="assets/img/magda-pracownia.jpg" data-alt="Magda przy maszynie w pracowni">
+      <div class="about-1" data-stage="photo" data-src="assets/img/magda-portret.webp" data-alt="Magda przy pracy: przypina tkaninę do siedziska">
         <h2 id="h-about">O mnie</h2>
-        <p class="intro">Jestem Magda. Prowadzę pracownię tapicerską w Gardei koło Kwidzyna. Rzemiosła renowacji mebli uczyłam się w Londynie i stamtąd przywiozłam tradycyjne techniki oraz kontakty z producentami tkanin.</p>
-        <div class="m-media m-only"><img src="assets/img/magda-pracownia.jpg" alt="Magda przy maszynie w pracowni" loading="lazy"></div>
+        <p class="intro">Mam na imię Magda i stoję za marką, w której rzemiosło tapicerskie spotyka się z miłością do pięknych tkanin i ponadczasowego wzornictwa.</p>
+        <p class="intro">Swoją wiedzę i umiejętności tapicerskie zdobywałam w Londynie, kształcąc się w Shoreditch Design Rooms oraz Metropolitan University London (The East London Furniture Institute), gdzie uzyskałam dyplom rzemieślnika AMUSF.</p>
+        <p class="intro">Pracowałam zarówno z klientami indywidualnymi, jak i projektantami wnętrz w Anglii. Dziś swoje doświadczenie i pasję rozwijam na rynku polskim, tworząc i odnawiając meble oraz pomagając nadawać wnętrzom indywidualny charakter.</p>
+        <div class="m-media m-only"><img src="assets/img/magda-portret.webp" alt="Magda przy pracy: przypina tkaninę do siedziska" loading="lazy"></div>
       </div>
       <div class="about-2" data-stage="diploma">
         <h3>Wykształcenie</h3>
         <ul class="edu">
-          <li>London Metropolitan University<span>The East London Furniture Institute</span></li>
+          <li>London Metropolitan University<span>Tapicerka tradycyjna i nowoczesna</span></li>
           <li>Shoreditch Design Rooms<span>Renowacja i tapicerstwo tradycyjne</span></li>
           <li>Dyplom AMUSF<span>Association of Master Upholsterers and Soft Furnishers</span></li>
         </ul>
         <div class="m-dip m-only"><div class="dip-card"><b>Dyplom AMUSF</b><span class="todo">skan do zebrania</span></div></div>
-        <p class="intro">Na stałe współpracuję z producentami tkanin wysokiej jakości z Anglii.</p>
+        <p class="intro">Szczególne miejsce w moim sercu zajmują angielskie tkaniny, ich szlachetne faktury, kolory i bogactwo wzorów. Inspiruje mnie brytyjskie wzornictwo, jak i prostota mebli z epoki Mid-Century Modern – ich forma, proporcje i ponadczasowa elegancja.</p>
+        <p class="intro">Wierzę w piękno rzeczy tworzonych z uwagą, w meble, które zasługują na drugie życie, i wnętrza, które nie podążają ślepo za trendami, lecz mają własną historię.</p>
       </div>
     </section>
 
     <section class="sec" id="opinie" data-stage="video" aria-labelledby="h-quotes">
       <div class="sec-thread" data-thread style="--at:8%"></div>
-      <h2 id="h-quotes">Opinie projektantów</h2>
+      <h2 id="h-quotes">Opinie</h2>
       <div class="quotes c-track" data-carousel>
-        <figure class="quote"><blockquote><p class="todo">Miejsce na opinię projektantki lub projektanta: dwa, trzy zdania o współpracy, terminach i jakości wykonania.</p></blockquote><figcaption>Imię i nazwisko, pracownia projektowa</figcaption></figure>
-        <figure class="quote"><blockquote><p class="todo">Druga opinia, najlepiej o innym obszarze, na przykład o dekoracjach okien albo meblu na zamówienie.</p></blockquote><figcaption>Imię i nazwisko, pracownia projektowa</figcaption></figure>
+        <figure class="quote"><blockquote lang="en"><p>Magda assisted me on the Re-upholstering of a chair that I had for years, from the initial contact with Magda […], she was extremely prompt with her response, her advice for fabric choice and the actual re-upholstering of the chair. I was so pleased with the service and the quality of the re-upholstering that I will definitely use Magda […] again.</p></blockquote><figcaption>Daniela Stefanutti</figcaption></figure>
+        <figure class="quote"><blockquote lang="en"><p>Magda has done an amazing job on this chair we inherited. We loved the way she kept us informed all the way through the process with photographs &amp; emails. We are delighted with the result and can really recommend her. She’s delightful too!</p></blockquote><figcaption>Penny Mumford</figcaption></figure>
       </div>
       <div class="c-meta"><span class="c-count">1 z 2</span><span class="c-bar"><i></i></span></div>
     </section>
