@@ -19,6 +19,7 @@ Podgląd: https://studiobukle.vercel.app, docelowo https://studiobukle.pl
 | `prototyp-bukle.html` | Strona główna (pod adresem `/`). Na komputerze tekst po lewej, a po prawej przez cały czas wideo albo zdjęcie realizacji z obszaru, o którym się czyta. Na telefonie osobny układ. |
 | `realizacje.html` | Wszystkie realizacje: zakładki obszarów, filtry (mebel, wnętrze, tkanina, kolor, styl), stan w adresie, okno ze zdjęciami przed i po. |
 | `renowacja.html` | Podstrona obszaru: meble nowoczesne i mid-century, antyki, proces i naturalne materiały. Wspólne style podstron w `assets/css/podstrona.css`, zdjęcia w `assets/img/podstrony/`. |
+| `meble-na-zamowienie.html` | Podstrona obszaru: banquette, siedziska ogrodowe, poduszki na siedziska, zagłówki (ilustracje kształtów), pufy. |
 | `polityka-prywatnosci.html` | Szkic polityki prywatności do sprawdzenia przez prawnika. |
 | `obicie.html` | Narzędzie na telefon „Twój mebel w nowej tkaninie”: zdjęcie mebla, zaznaczenie obicia, podgląd w wybranej tkaninie. Zdjęcie nie opuszcza telefonu. |
 | `ksiega-znaku.html` | Księga znaku, 20 stron A4 (przycisk „Zapisz jako PDF”). |
