@@ -132,6 +132,10 @@ dialog.case[open]{animation:open .7s var(--ease-curtain)}
 .case-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);height:min(760px,calc(100svh - 40px))}
 .case-media{position:relative;background:#e9e7e1;overflow:hidden}
 .case-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case-thumbs{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;overflow-x:auto;z-index:2}
+.case-thumbs button{flex:none;width:56px;height:56px;padding:0;border:2px solid transparent;background:var(--color-paper);cursor:pointer}
+.case-thumbs button[aria-pressed="true"]{border-color:var(--color-brass)}
+.case-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .ba{--x:50%;position:absolute;inset:0;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba-przed{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
@@ -274,65 +278,126 @@ dialog.case[open]{animation:open .7s var(--ease-curtain)}
 <script>
 (() => {
   // ---------- Dane: jedna lista realizacji (w wersji docelowej osobny plik danych, bez CMS) ----------
-  // Zdjęcia zastępcze z Pexels (licencja Pexels). Pola z „todo” uzupełnia Magda.
+  // Zdjęcia: realizacje Magdy (assets/img/realizacje, webp do 1600 px). Rodzaj tkaniny, kolor i styl odczytane ze zdjęć, do sprawdzenia przez Magdę.
+  // Opisy (desc) Magda dośle; puste pole pokazuje „opis do uzupełnienia”.
   const IMG = 'assets/img/';
   const P = [
-    { id: 'antyczny-fotel', t: 'Antyczny fotel', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'aksamit', kolor: 'zolcie', styl: 'antyk',
-      img: 'fotel-antyk-po.jpg', przed: 'fotel-antyk-przed.jpg', alt: 'Antyczny fotel z rzeźbioną ramą, pikowane oparcie w musztardowym aksamicie',
-      zakres: 'Renowacja ramy, tapicerowanie tradycyjne z pikowaniem', tk: 'Aksamit, musztarda',
-      desc: 'Rama oczyszczona i wzmocniona, nowe sprężyny i wypełnienie z włosia, oparcie pikowane ręcznie na guziki.' },
-    { id: 'sofa-aksamit', t: 'Sofa w aksamicie', o: 'renowacja', mebel: 'sofa', wnetrze: 'dom', rodzaj: 'aksamit', kolor: 'zielenie', styl: 'wspolczesny',
-      img: 'sofa-po.jpg', przed: 'sofa-przed.jpg', alt: 'Sofa obita butelkowo zielonym aksamitem, pikowane siedzisko',
-      zakres: 'Nowe obicie, wymiana pianek i pasów', tk: 'Aksamit, butelkowa zieleń',
-      desc: 'Stara sofa z wygodną ramą dostała nowe pianki, pasy i obicie w kolorze dobranym do zieleni w salonie.' },
-    { id: 'antyczna-kanapa', t: 'Antyczna kanapa', o: 'renowacja', mebel: 'sofa', wnetrze: 'dom', rodzaj: 'aksamit', kolor: 'roze', styl: 'antyk',
-      img: 'kanapa-antyk-po.jpg', przed: 'kanapa-antyk-przed.jpg', alt: 'Antyczna kanapa ze złoconą ramą i pikowanym oparciem w pudrowym aksamicie',
-      zakres: 'Renowacja i złocenie ramy, pikowanie oparcia', tk: 'Aksamit, pudrowy róż',
-      desc: 'Rzeźbiona rama odnowiona i złocona, oparcie pikowane w karo tak jak w oryginale.' },
-    { id: 'fotel-pawie', t: 'Fotel w pawie', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'blekity', styl: 'antyk',
-      img: 'kadr-fotel.jpg', alt: 'Antyczny fotel obity bawełną z nadrukiem w pawie',
-      zakres: 'Renowacja i obicie tkaniną wybraną przez projektantkę', tk: 'Bawełna z nadrukiem w pawie',
-      desc: 'Wzór ułożony tak, żeby środek motywu wypadał na oparciu i siedzisku.' },
-    { id: 'szezlong', t: 'Szezlong przy oknie', o: 'renowacja', mebel: 'szezlong', wnetrze: 'dom', rodzaj: 'zakard', kolor: 'neutralne', styl: 'klasyczny',
-      img: 'szezlong.jpg', alt: 'Szezlong obity żakardem w ornament, stoi przy oknie',
-      zakres: 'Nowe obicie, poduszka w pasy do kompletu', tk: 'Żakard w ornament',
-      desc: 'Szezlong do czytania przy oknie, żakard odporny na ścieranie.' },
-    { id: 'lawka-przeszycia', t: 'Ławka z przeszyciami', o: 'meble', mebel: 'siedzisko', wnetrze: 'dom', rodzaj: 'boucle', kolor: 'zielenie', styl: 'wspolczesny',
-      img: 'kadr-lawka.jpg', alt: 'Zielona ławka bouclé z pionowymi przeszyciami',
-      zakres: 'Mebel na zamówienie, od koncepcji po montaż', tk: 'Bouclé, szałwia',
-      desc: 'Ławka na wymiar do wnęki, oparcie z pionowymi przeszyciami.' },
-    { id: 'siedzisko-kawiarnia', t: 'Siedzisko pikowane w kawiarni', o: 'meble', mebel: 'siedzisko', wnetrze: 'gastronomia', rodzaj: 'aksamit', kolor: 'zolcie', styl: 'wspolczesny',
-      img: 'kadr-aksamit.jpg', alt: 'Siedzisko pikowane z musztardowego aksamitu na drewnianych nogach',
-      zakres: 'Siedziska na wymiar do kawiarni', tk: 'Aksamit z wykończeniem odpornym na plamy',
-      desc: 'Pikowanie głębokie, ale łatwe w czyszczeniu; tkanina do wnętrz użytkowych.' },
-    { id: 'wezglowie-apartament', t: 'Wezgłowie w apartamencie', o: 'meble', mebel: 'wezglowie', wnetrze: 'hotel', rodzaj: 'aksamit', kolor: 'neutralne', styl: 'wspolczesny',
-      img: 'wezglowie.jpg', alt: 'Szare wezgłowie pikowane w karo nad łóżkiem',
-      zakres: 'Wezgłowie na wymiar, pikowanie w karo, montaż na ścianie', tk: 'Welur, szary',
-      desc: 'Seria wezgłowi do apartamentów na wynajem, montowane na listwach.' },
-    { id: 'restauracja', t: 'Siedziska do restauracji', o: 'meble', mebel: 'siedzisko', wnetrze: 'gastronomia', rodzaj: 'skora', kolor: 'roze', styl: 'wspolczesny',
-      img: 'restauracja-siedziska.jpg', alt: 'Czerwone ławy restauracyjne z pionowymi przeszyciami',
-      zakres: 'Ławy z pionowymi przeszyciami, montaż w lokalu', tk: 'Skóra ekologiczna, czerwień',
-      desc: 'Ławy w zabudowie, tkanina o wysokiej odporności na ścieranie.' },
-    { id: 'rolety-figi', t: 'Rolety rzymskie w figi', o: 'dekoracje', mebel: 'roleta', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'zielenie', styl: 'klasyczny',
-      img: 'kadr-rolety.jpg', alt: 'Rolety rzymskie z tkaniny w figi i liście',
-      zakres: 'Szycie i montaż rolet, abażur do kompletu', tk: 'Bawełna z nadrukiem w figi',
-      desc: 'Trzy rolety w jednym raporcie wzoru, żeby motywy łączyły się między oknami.' },
-    { id: 'zaslony-len', t: 'Zasłony z grafitowego lnu', o: 'dekoracje', mebel: 'zaslony', wnetrze: 'dom', rodzaj: 'len', kolor: 'neutralne', styl: 'wspolczesny',
-      img: 'zaslony.jpg', alt: 'Grafitowe lniane zasłony do podłogi przy oknie',
-      zakres: 'Zasłony na wymiar z podszewką zaciemniającą', tk: 'Len, grafit',
-      desc: 'Zasłony do samej podłogi, marszczenie na taśmie, podszewka zaciemniająca.' },
-    { id: 'abazur-len', t: 'Abażur z lnu', o: 'dekoracje', mebel: 'abazur', wnetrze: 'dom', rodzaj: 'len', kolor: 'neutralne', styl: 'klasyczny',
-      img: 'abazur.jpg', alt: 'Lampa z ceramiczną podstawą i lnianym abażurem',
-      zakres: 'Abażur na zamówienie do istniejącej lampy', tk: 'Len, kremowy',
-      desc: 'Proporcje abażuru dobrane do podstawy lampy, lniana tkanina na sztywnym stelażu.' }
+    { id: 'lawka-banquette', t: 'Ławka typu banquette z przeszyciami', o: 'meble', mebel: 'siedzisko', wnetrze: 'dom', rodzaj: 'welna', kolor: 'zielenie', styl: 'wspolczesny',
+      img: 'realizacje/lawka-banquette-1.webp', gal: ['realizacje/lawka-banquette-2.webp', 'realizacje/lawka-banquette-3.webp'], alt: 'Zielona ławka typu banquette z pionowymi przeszyciami w oparciu, przy stole w jadalni',
+      zakres: 'Mebel na zamówienie', tk: 'Tkanina melanżowa, zieleń', desc: '' },
+    { id: 'uszak-parker-knoll', t: 'Fotel uszak Parker Knoll', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'welur', kolor: 'blekity', styl: 'midcentury',
+      img: 'realizacje/uszak-parker-knoll-1.webp', alt: 'Fotel uszak Parker Knoll obity turkusowym welurem',
+      zakres: 'Renowacja i nowe obicie', tk: 'Welur, turkus', desc: '' },
+    { id: 'krzesla-uldum', t: 'Krzesła Johannesa Andersena dla Uldum Møbler', o: 'renowacja', mebel: 'krzeslo', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'neutralne', styl: 'midcentury',
+      img: 'realizacje/krzesla-uldum-1.webp', alt: 'Drewniane krzesła mid-century z nowymi kremowymi siedziskami i oparciami',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkanina kremowa', desc: '' },
+    { id: 'sofa-antyk-zielona', t: 'Antyczna sofa pikowana', o: 'renowacja', mebel: 'sofa', wnetrze: 'dom', rodzaj: 'welna', kolor: 'zielenie', styl: 'antyk',
+      img: 'realizacje/sofa-antyk-zielona-1.webp', gal: ['realizacje/sofa-antyk-zielona-2.webp'], alt: 'Antyczna sofa z pikowanym oparciem obita zieloną tkaniną',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkanina wełniana, zieleń', desc: '' },
+    { id: 'fotel-pikowany-zielony', t: 'Antyczny fotel pikowany', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'welna', kolor: 'zielenie', styl: 'antyk',
+      img: 'realizacje/fotel-pikowany-zielony-1.webp', gal: ['realizacje/fotel-pikowany-zielony-2.webp'], alt: 'Antyczny fotel z pikowanym oparciem w zielonej tkaninie, na toczonych nogach',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkanina, zieleń', desc: '' },
+    { id: 'fotele-antyk-roz', t: 'Para antycznych foteli', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'roze', styl: 'antyk',
+      img: 'realizacje/fotele-antyk-roz-1.webp', alt: 'Para rzeźbionych antycznych foteli w łososiowej tkaninie z lamówką',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkanina wzorzysta, łosoś', desc: '' },
+    { id: 'fotel-francuski', t: 'Francuski fotel w turkusie', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'welur', kolor: 'blekity', styl: 'antyk',
+      img: 'realizacje/fotel-francuski-1.webp', alt: 'Rzeźbiony francuski fotel obity turkusowym welurem',
+      zakres: 'Renowacja i nowe obicie', tk: 'Welur strukturalny, turkus', desc: '' },
+    { id: 'krzeslo-ptaki', t: 'Antyczne krzesło w ptaki', o: 'renowacja', mebel: 'krzeslo', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'blekity', styl: 'antyk',
+      img: 'realizacje/krzeslo-ptaki-1.webp', alt: 'Antyczne krzesło z rzeźbioną ramą obite tkaniną w ptaki i rośliny',
+      zakres: 'Renowacja i nowe obicie', tk: 'Bawełna z nadrukiem, błękit', desc: '' },
+    { id: 'laweczka-kwiaty', t: 'Antyczna ławeczka w kwiaty', o: 'renowacja', mebel: 'sofa', wnetrze: 'dom', rodzaj: 'welur', kolor: 'blekity', styl: 'antyk',
+      img: 'realizacje/laweczka-kwiaty-1.webp', alt: 'Antyczna ławeczka z metalowymi bokami obita ciemnym welurem w kwiaty',
+      zakres: 'Renowacja i nowe obicie', tk: 'Welur z nadrukiem w kwiaty', desc: '' },
+    { id: 'krzeslo-pikowane', t: 'Antyczne krzesło pikowane', o: 'renowacja', mebel: 'krzeslo', wnetrze: 'dom', rodzaj: 'welur', kolor: 'blekity', styl: 'antyk',
+      img: 'realizacje/krzeslo-pikowane-1.webp', alt: 'Antyczne krzesło z wysokim pikowanym oparciem na toczonych nogach',
+      zakres: 'Renowacja i nowe obicie', tk: 'Welur, szaroniebieski', desc: '' },
+    { id: 'szezlong', t: 'Szezlong', o: 'renowacja', mebel: 'szezlong', wnetrze: 'dom', rodzaj: 'zakard', kolor: 'neutralne', styl: 'antyk',
+      img: 'realizacje/szezlong-1.webp', alt: 'Antyczny szezlong z pikowanym oparciem na jodełkowej podłodze',
+      zakres: 'Renowacja i nowe obicie', tk: 'Żakard, krem', desc: '' },
+    { id: 'szezlong-krata', t: 'Szezlong w kratę', o: 'renowacja', mebel: 'szezlong', wnetrze: 'dom', rodzaj: 'welna', kolor: 'roze', styl: 'klasyczny',
+      img: 'realizacje/szezlong-krata-1.webp', alt: 'Szezlong obity wełną w fioletową kratę, w ogrodzie zimowym',
+      zakres: 'Renowacja i nowe obicie', tk: 'Wełna w kratę, fiolet', desc: '' },
+    { id: 'rzezbiona-rama', t: 'Rzeźbiona rama i lamówka', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'zielenie', styl: 'antyk',
+      img: 'realizacje/rzezbiona-rama-1.webp', alt: 'Zbliżenie rzeźbionego podłokietnika z nowym obiciem',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkanina w drobny wzór', desc: '' },
+    { id: 'slipper-chairs', t: 'Para krzeseł slipper', o: 'renowacja', mebel: 'krzeslo', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'roze', styl: 'klasyczny',
+      img: 'realizacje/slipper-chairs-1.webp', gal: ['realizacje/slipper-chairs-2.webp', 'realizacje/slipper-chairs-3.webp', 'realizacje/slipper-chairs-4.webp', 'realizacje/slipper-chairs-5.webp'], alt: 'Dwa krzesła typu slipper: jedno w zielone pasy, drugie w kwiaty',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkaniny w pasy i w kwiaty', desc: '' },
+    { id: 'krzeslo-pasy', t: 'Krzesło w kolorowe pasy', o: 'renowacja', mebel: 'krzeslo', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'roze', styl: 'klasyczny',
+      img: 'realizacje/krzeslo-pasy-1.webp', gal: ['realizacje/krzeslo-pasy-2.webp', 'realizacje/krzeslo-pasy-3.webp'], alt: 'Krzesło z rzeźbioną ramą obite tkaniną w kolorowe pasy',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkanina w pasy', desc: '' },
+    { id: 'fotel-pomaranczowy', t: 'Fotel w pomarańczowym welurze', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'welur', kolor: 'zolcie', styl: 'wspolczesny',
+      img: 'realizacje/fotel-pomaranczowy-1.webp', alt: 'Szeroki fotel w pomarańczowym welurze w salonie z pianinem',
+      zakres: 'Renowacja i nowe obicie', tk: 'Welur, pomarańcz', desc: '' },
+    { id: 'fotel-zolty', t: 'Fotel w żółty wzór', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'zolcie', styl: 'klasyczny',
+      img: 'realizacje/fotel-zolty-1.webp', gal: ['realizacje/fotel-zolty-2.webp'], alt: 'Fotel z lamówką obity żółtą tkaniną w roślinny wzór',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkanina w żółty wzór roślinny', desc: '' },
+    { id: 'fotel-krata', t: 'Fotel w różową kratę', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'welna', kolor: 'roze', styl: 'klasyczny',
+      img: 'realizacje/fotel-krata-1.webp', alt: 'Fotel z zaokrąglonym podłokietnikiem w różowej kracie',
+      zakres: 'Renowacja i nowe obicie', tk: 'Wełna w kratę, róż', desc: '' },
+    { id: 'krzeslo-liscie', t: 'Krzesło w błękitne liście', o: 'renowacja', mebel: 'krzeslo', wnetrze: 'dom', rodzaj: 'len', kolor: 'blekity', styl: 'klasyczny',
+      img: 'realizacje/krzeslo-liscie-1.webp', alt: 'Krzesło obite błękitnym lnem w liście',
+      zakres: 'Renowacja i nowe obicie', tk: 'Len z nadrukiem w liście', desc: '' },
+    { id: 'uszak-palmy', t: 'Uszak w turkusie i palmach', o: 'renowacja', mebel: 'fotel', wnetrze: 'dom', rodzaj: 'welur', kolor: 'blekity', styl: 'klasyczny',
+      img: 'realizacje/uszak-palmy-1.webp', alt: 'Fotel uszak: przód w turkusowym welurze, boki w tkaninie z liśćmi palm',
+      zakres: 'Renowacja i nowe obicie', tk: 'Welur i tkanina w palmy', desc: '' },
+    { id: 'krzesla-jadalnia', t: 'Krzesła do jadalni', o: 'renowacja', mebel: 'krzeslo', wnetrze: 'dom', rodzaj: 'len', kolor: 'neutralne', styl: 'wspolczesny',
+      img: 'realizacje/krzesla-jadalnia-1.webp', gal: ['realizacje/krzesla-jadalnia-2.webp'], alt: 'Tapicerowane krzesła do jadalni w beżowej tkaninie',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkanina lniana, beż', desc: '' },
+    { id: 'krzesla-krata', t: 'Siedziska krzeseł w kratę', o: 'renowacja', mebel: 'krzeslo', wnetrze: 'dom', rodzaj: 'welna', kolor: 'blekity', styl: 'klasyczny',
+      img: 'realizacje/krzesla-krata-1.webp', alt: 'Krzesła przy szklanym stole z siedziskami w granatową kratę',
+      zakres: 'Renowacja i nowe obicie', tk: 'Wełna w kratę, granat', desc: '' },
+    { id: 'sofa-niebieska', t: 'Sofa w błękicie z poduszkami', o: 'renowacja', mebel: 'sofa', wnetrze: 'dom', rodzaj: 'welur', kolor: 'blekity', styl: 'klasyczny',
+      img: 'realizacje/sofa-niebieska-1.webp', alt: 'Sofa w błękitnym welurze z poduszkami w kwiaty, przy ceglanej ścianie',
+      zakres: 'Renowacja i nowe obicie', tk: 'Welur, błękit', desc: '' },
+    { id: 'sofa-bezowa', t: 'Sofa z guzikami', o: 'renowacja', mebel: 'sofa', wnetrze: 'dom', rodzaj: 'len', kolor: 'neutralne', styl: 'wspolczesny',
+      img: 'realizacje/sofa-bezowa-1.webp', alt: 'Beżowa sofa z guzikami w oparciu, zbliżenie',
+      zakres: 'Renowacja i nowe obicie', tk: 'Tkanina, beż', desc: '' },
+    { id: 'lawka-sypialnia', t: 'Ławka do sypialni z wałkami', o: 'meble', mebel: 'siedzisko', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'zielenie', styl: 'klasyczny',
+      img: 'realizacje/lawka-sypialnia-1.webp', gal: ['realizacje/lawka-sypialnia-2.webp', 'realizacje/lawka-sypialnia-3.webp', 'realizacje/lawka-sypialnia-4.webp', 'realizacje/lawka-sypialnia-5.webp', 'realizacje/lawka-sypialnia-6.webp'], alt: 'Ławka z wałkami w nogach łóżka, pikowane siedzisko w miętowej tkaninie',
+      zakres: 'Mebel na zamówienie', tk: 'Tkanina w drobny wzór, mięta', desc: '' },
+    { id: 'siedzisko-wykusz', t: 'Siedzisko w wykuszu', o: 'meble', mebel: 'siedzisko', wnetrze: 'dom', rodzaj: 'welur', kolor: 'blekity', styl: 'wspolczesny',
+      img: 'realizacje/siedzisko-wykusz-1.webp', alt: 'Siedzisko z oparciem w wykuszu okiennym, w morskim welurze',
+      zakres: 'Mebel na zamówienie', tk: 'Welur, morski błękit', desc: '' },
+    { id: 'poduszka-siedzisko', t: 'Poduszka na siedzisko pod oknem', o: 'meble', mebel: 'siedzisko', wnetrze: 'dom', rodzaj: 'welur', kolor: 'zielenie', styl: 'wspolczesny',
+      img: 'realizacje/poduszka-siedzisko-1.webp', alt: 'Długa poduszka na siedzisko pod oknem w zielonym welurze',
+      zakres: 'Mebel na zamówienie', tk: 'Welur żakardowy, zieleń', desc: '' },
+    { id: 'fotele-ogrodowe', t: 'Poduszki do foteli ogrodowych', o: 'meble', mebel: 'siedzisko', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'blekity', styl: 'wspolczesny',
+      img: 'realizacje/fotele-ogrodowe-1.webp', alt: 'Dwa fotele ogrodowe z poduszkami w niebieską kratę',
+      zakres: 'Mebel na zamówienie', tk: 'Tkanina w niebieską kratę', desc: '' },
+    { id: 'hokery', t: 'Hokery barowe', o: 'meble', mebel: 'siedzisko', wnetrze: 'dom', rodzaj: 'len', kolor: 'neutralne', styl: 'wspolczesny',
+      img: 'realizacje/hokery-1.webp', alt: 'Trzy hokery barowe z białymi siedziskami przy wyspie kuchennej',
+      zakres: 'Mebel na zamówienie', tk: 'Tkanina, biel', desc: '' },
+    { id: 'pufa-pikowana', t: 'Pufa pikowana', o: 'meble', mebel: 'pufa', wnetrze: 'dom', rodzaj: 'welur', kolor: 'zolcie', styl: 'wspolczesny',
+      img: 'realizacje/pufa-pikowana-1.webp', alt: 'Pufa z głębokim pikowaniem w musztardowym welurze, na drewnianych nogach',
+      zakres: 'Mebel na zamówienie', tk: 'Welur, musztarda', desc: '' },
+    { id: 'pufa-krata', t: 'Pufa w kratę', o: 'meble', mebel: 'pufa', wnetrze: 'dom', rodzaj: 'welna', kolor: 'roze', styl: 'klasyczny',
+      img: 'realizacje/pufa-krata-1.webp', alt: 'Duża pufa w różowo-zieloną kratę w salonie',
+      zakres: 'Mebel na zamówienie', tk: 'Wełna w kratę', desc: '' },
+    { id: 'pufy-skrzynie', t: 'Pufy ze schowkiem', o: 'meble', mebel: 'pufa', wnetrze: 'dom', rodzaj: 'welur', kolor: 'zielenie', styl: 'klasyczny',
+      img: 'realizacje/pufy-skrzynie-1.webp', gal: ['realizacje/pufy-skrzynie-2.webp'], alt: 'Pufa ze schowkiem: wieko w zielonym welurze, wnętrze w pasy',
+      zakres: 'Mebel na zamówienie', tk: 'Welur i tkanina w pasy', desc: '' },
+    { id: 'zaslony-lambrekin', t: 'Zasłony z lambrekinem', o: 'dekoracje', mebel: 'zaslony', wnetrze: 'dom', rodzaj: 'len', kolor: 'neutralne', styl: 'klasyczny',
+      img: 'realizacje/zaslony-lambrekin-1.webp', gal: ['realizacje/zaslony-lambrekin-2.webp'], alt: 'Zasłony do parapetu z lambrekinem na oknie w sypialni',
+      zakres: 'Szycie na wymiar', tk: 'Tkanina, brąz', desc: '' },
+    { id: 'roleta-kwiaty', t: 'Roleta rzymska w owoce i kwiaty', o: 'dekoracje', mebel: 'roleta', wnetrze: 'dom', rodzaj: 'bawelna', kolor: 'roze', styl: 'klasyczny',
+      img: 'realizacje/roleta-kwiaty-1.webp', alt: 'Roleta rzymska w owoce i kwiaty nad oknem',
+      zakres: 'Szycie na wymiar', tk: 'Bawełna z nadrukiem', desc: '' },
+    { id: 'poduszki', t: 'Poduszki dekoracyjne', o: 'dekoracje', mebel: 'poduszka', wnetrze: 'dom', rodzaj: 'len', kolor: 'blekity', styl: 'klasyczny',
+      img: 'realizacje/poduszki-1.webp', gal: ['realizacje/poduszki-2.webp', 'realizacje/poduszki-3.webp', 'realizacje/poduszki-4.webp'], alt: 'Poduszki dekoracyjne na łóżku i sofie',
+      zakres: 'Szycie na wymiar', tk: 'Len z nadrukiem', desc: '' },
+    { id: 'obrus-stolik', t: 'Obrus na okrągły stolik', o: 'dekoracje', mebel: 'obrus', wnetrze: 'dom', rodzaj: 'len', kolor: 'neutralne', styl: 'klasyczny',
+      img: 'realizacje/obrus-stolik-1.webp', alt: 'Okrągły stolik z obrusem do ziemi i lampą',
+      zakres: 'Szycie na wymiar', tk: 'Len w drobny wzór', desc: '' }
   ];
   const AREAS = { renowacja: 'Renowacja', meble: 'Meble na zamówienie', dekoracje: 'Dekoracje okien i wnętrz' };
   const GROUPS = {
-    mebel: { fotel: 'Fotele', sofa: 'Sofy i kanapy', szezlong: 'Szezlongi', siedzisko: 'Siedziska i ławki', wezglowie: 'Wezgłowia', roleta: 'Rolety rzymskie', zaslony: 'Zasłony', abazur: 'Abażury' },
+    mebel: { fotel: 'Fotele', krzeslo: 'Krzesła', sofa: 'Sofy i kanapy', szezlong: 'Szezlongi', siedzisko: 'Siedziska i ławki', pufa: 'Pufy', wezglowie: 'Zagłówki', roleta: 'Rolety rzymskie', zaslony: 'Zasłony', poduszka: 'Poduszki', obrus: 'Obrusy', abazur: 'Abażury' },
     wnetrze: { dom: 'Dom', gastronomia: 'Restauracje i kawiarnie', hotel: 'Hotele i apartamenty' },
-    rodzaj: { boucle: 'Bouclé', aksamit: 'Aksamit', len: 'Len', bawelna: 'Bawełna', zakard: 'Żakard', skora: 'Skóra ekologiczna' },
+    rodzaj: { boucle: 'Bouclé', welur: 'Welur', len: 'Len', bawelna: 'Bawełna', welna: 'Wełna', zakard: 'Żakard' },
     kolor: { zielenie: 'Zielenie', zolcie: 'Żółcie', blekity: 'Błękity i granaty', roze: 'Róże i czerwienie', neutralne: 'Neutralne' },
-    styl: { antyk: 'Antyk', klasyczny: 'Klasyczny', wspolczesny: 'Współczesny' }
+    styl: { antyk: 'Antyk', midcentury: 'Mid-century', klasyczny: 'Klasyczny', wspolczesny: 'Współczesny' }
   };
   const DOTS = { zielenie: '#5E7A5F', zolcie: '#C49A3E', blekity: '#3F5A86', roze: '#B87862', neutralne: '#D6CDBC' };
   const WA = 'https://wa.me/48780727723?text=';
@@ -391,6 +456,7 @@ dialog.case[open]{animation:open .7s var(--ease-curtain)}
     }
   }
   const onlyBA = document.getElementById('only-ba');
+  if (!P.some(p => p.przed)) onlyBA.closest('.switch').style.display = 'none';
   onlyBA.addEventListener('change', () => { state.ba = onlyBA.checked; update(true); });
   const moreBtn = document.getElementById('more-btn'), moreGroups = document.querySelectorAll('.fg-more');
   const setMore = open => { moreGroups.forEach(x => { x.hidden = !open; }); moreBtn.setAttribute('aria-expanded', String(open)); moreBtn.textContent = open ? 'Mniej filtrów' : 'Więcej filtrów: tkanina, kolor, styl'; };
@@ -483,11 +549,15 @@ dialog.case[open]{animation:open .7s var(--ease-curtain)}
     cur = i; const p = P[i];
     media.innerHTML = p.przed
       ? `<div class="ba"><img src="${IMG + p.img}" alt="${p.alt}"><div class="ba-przed"><img src="${IMG + p.przed}" alt="${p.t}, stan przed pracami"></div><span class="ba-line" aria-hidden="true"><span class="ba-grip"></span></span><span class="ba-tag l">Przed</span><span class="ba-tag r">Po</span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Porównanie przed i po: przesuń w lewo albo w prawo"></div>`
-      : `<img src="${IMG + p.img}" alt="${p.alt}">`;
+      : `<img src="${IMG + p.img}" alt="${p.alt}">` + (p.gal ? `<div class="case-thumbs" role="group" aria-label="Więcej zdjęć">${[p.img, ...p.gal].map((g, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${IMG + g}"><img src="${IMG + g}" alt="Zdjęcie ${k + 1}" loading="lazy"></button>`).join('')}</div>` : '');
+    media.querySelectorAll('.case-thumbs button').forEach(t => t.addEventListener('click', () => {
+      media.querySelector(':scope>img').src = t.dataset.src;
+      media.querySelectorAll('.case-thumbs button').forEach(x => x.setAttribute('aria-pressed', String(x === t)));
+    }));
     if (p.przed) setupBA(media.querySelector('.ba'));
     document.getElementById('case-area').textContent = AREAS[p.o];
     document.getElementById('case-title').textContent = p.t;
-    document.getElementById('case-desc').textContent = p.desc;
+    const descEl = document.getElementById('case-desc'); descEl.textContent = p.desc || 'Opis realizacji do uzupełnienia.'; descEl.classList.toggle('todo', !p.desc);
     document.getElementById('case-facts').innerHTML =
       `<dt>Zakres</dt><dd>${p.zakres}</dd><dt>Tkanina</dt><dd>${p.tk} <span class="todo">(producent do uzupełnienia)</span></dd>` +
       `<dt>Wnętrze</dt><dd>${GROUPS.wnetrze[p.wnetrze]}</dd><dt>Projekt</dt><dd class="todo">pracownia, miasto</dd><dt>Rok</dt><dd class="todo">do uzupełnienia</dd>`;
