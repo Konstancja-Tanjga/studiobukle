@@ -474,6 +474,11 @@ h3{font-weight:var(--font-weight-regular);font-size:var(--text-h3);line-height:1
   .f-chips::-webkit-scrollbar{display:none}
   .badge{flex:none}
 }
+.collections{margin-top:26px;max-width:34em}
+.collections h3{font-size:1rem}
+.collections dl{margin-top:10px;border-top:1px solid var(--color-line)}
+.collections dl>div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-line);font-size:.9rem;line-height:1.55}
+.collections dt{color:var(--color-ink-muted)}
 .logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:26px;max-width:34em}
 .logos li{display:flex;align-items:center;justify-content:center;height:52px;border:1px solid var(--color-line);font-size:.72rem;color:var(--color-ink-muted);text-align:center;padding:0 6px}
 
@@ -822,25 +827,25 @@ legend{padding:0}
       <div class="m-drape m-only"></div>
       <div class="filters" id="filters" aria-label="Filtry tkanin">
         <div class="f-row" role="group" aria-labelledby="f-rodzaj"><span class="f-label" id="f-rodzaj">Rodzaj</span><div class="f-chips">
-          <button type="button" class="badge" data-f="rodzaj" data-v="boucle" aria-pressed="false">Bouclé</button><button type="button" class="badge" data-f="rodzaj" data-v="aksamit" aria-pressed="false">Aksamit</button><button type="button" class="badge" data-f="rodzaj" data-v="len" aria-pressed="false">Len</button><button type="button" class="badge" data-f="rodzaj" data-v="bawelna" aria-pressed="false">Bawełna</button>
+          <button type="button" class="badge" data-f="rodzaj" data-v="boucle" aria-pressed="false">Bouclé</button><button type="button" class="badge" data-f="rodzaj" data-v="welur" aria-pressed="false">Welur</button><button type="button" class="badge" data-f="rodzaj" data-v="len" aria-pressed="false">Len</button><button type="button" class="badge" data-f="rodzaj" data-v="bawelna" aria-pressed="false">Bawełna</button><button type="button" class="badge" data-f="rodzaj" data-v="welna" aria-pressed="false">Wełna</button>
         </div></div>
         <div class="f-row" role="group" aria-labelledby="f-kolor"><span class="f-label" id="f-kolor">Kolor</span><div class="f-chips">
           <button type="button" class="badge" data-f="kolor" data-v="zielenie" aria-pressed="false"><i style="background:#5E7A5F"></i>Zielenie</button><button type="button" class="badge" data-f="kolor" data-v="zolcie" aria-pressed="false"><i style="background:#C49A3E"></i>Żółcie</button><button type="button" class="badge" data-f="kolor" data-v="blekity" aria-pressed="false"><i style="background:#3F5A86"></i>Błękity i granaty</button><button type="button" class="badge" data-f="kolor" data-v="roze" aria-pressed="false"><i style="background:#B87862"></i>Róże i rdze</button><button type="button" class="badge" data-f="kolor" data-v="neutralne" aria-pressed="false"><i style="background:#D6CDBC"></i>Neutralne</button>
         </div></div>
         <div class="f-row" role="group" aria-labelledby="f-wzor"><span class="f-label" id="f-wzor">Wzór</span><div class="f-chips">
-          <button type="button" class="badge" data-f="wzor" data-v="gladka" aria-pressed="false">Gładkie</button><button type="button" class="badge" data-f="wzor" data-v="pasy" aria-pressed="false">Pasy i kraty</button><button type="button" class="badge" data-f="wzor" data-v="roslinne" aria-pressed="false">Rośliny i zwierzęta</button>
+          <button type="button" class="badge" data-f="wzor" data-v="gladka" aria-pressed="false">Gładkie</button><button type="button" class="badge" data-f="wzor" data-v="pasy" aria-pressed="false">Pasy i kraty</button><button type="button" class="badge" data-f="wzor" data-v="roslinne" aria-pressed="false">Rośliny i zwierzęta</button><button type="button" class="badge" data-f="wzor" data-v="abstrakt" aria-pressed="false">Abstrakt</button>
         </div></div>
-        <p class="f-count" aria-live="polite"><span id="f-count">22 tkaniny</span><button type="button" class="ulink f-clear" id="f-clear" hidden>Wyczyść filtry</button></p>
+        <p class="f-count" aria-live="polite"><span id="f-count">26 tkanin</span><button type="button" class="ulink f-clear" id="f-clear" hidden>Wyczyść filtry</button></p>
       </div>
       <div class="swatches" role="group" aria-label="Próbki tkanin">
         <button class="sw" type="button" aria-pressed="true" data-src="assets/img/tkanina-boucle.jpg" data-rodzaj="boucle" data-kolor="zielenie" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-boucle.jpg" alt="" loading="lazy"></span><span class="nm">Bouclé, szałwia</span><span class="pr todo">producent</span></button>
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-boucle-kremowe.jpg" data-rodzaj="boucle" data-kolor="neutralne" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-boucle-kremowe.jpg" alt="" loading="lazy"></span><span class="nm">Bouclé, kremowe</span><span class="pr todo">producent</span></button>
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-boucle-szare.jpg" data-rodzaj="boucle" data-kolor="neutralne" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-boucle-szare.jpg" alt="" loading="lazy"></span><span class="nm">Bouclé, szare</span><span class="pr todo">producent</span></button>
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-boucle-rdza.jpg" data-rodzaj="boucle" data-kolor="roze" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-boucle-rdza.jpg" alt="" loading="lazy"></span><span class="nm">Bouclé, rdza</span><span class="pr todo">producent</span></button>
-        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-aksamit.jpg" data-rodzaj="aksamit" data-kolor="zolcie" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-aksamit.jpg" alt="" loading="lazy"></span><span class="nm">Aksamit, musztarda</span><span class="pr todo">producent</span></button>
-        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-aksamit-zielen.jpg" data-rodzaj="aksamit" data-kolor="zielenie" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-aksamit-zielen.jpg" alt="" loading="lazy"></span><span class="nm">Aksamit, butelkowa zieleń</span><span class="pr todo">producent</span></button>
-        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-aksamit-roz.jpg" data-rodzaj="aksamit" data-kolor="roze" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-aksamit-roz.jpg" alt="" loading="lazy"></span><span class="nm">Aksamit, pudrowy róż</span><span class="pr todo">producent</span></button>
-        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-aksamit-granat.jpg" data-rodzaj="aksamit" data-kolor="blekity" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-aksamit-granat.jpg" alt="" loading="lazy"></span><span class="nm">Aksamit, granat</span><span class="pr todo">producent</span></button>
+        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-aksamit.jpg" data-rodzaj="welur" data-kolor="zolcie" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-aksamit.jpg" alt="" loading="lazy"></span><span class="nm">Welur, musztarda</span><span class="pr todo">producent</span></button>
+        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-aksamit-zielen.jpg" data-rodzaj="welur" data-kolor="zielenie" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-aksamit-zielen.jpg" alt="" loading="lazy"></span><span class="nm">Welur, butelkowa zieleń</span><span class="pr todo">producent</span></button>
+        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-aksamit-roz.jpg" data-rodzaj="welur" data-kolor="roze" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-aksamit-roz.jpg" alt="" loading="lazy"></span><span class="nm">Welur, pudrowy róż</span><span class="pr todo">producent</span></button>
+        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-aksamit-granat.jpg" data-rodzaj="welur" data-kolor="blekity" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-aksamit-granat.jpg" alt="" loading="lazy"></span><span class="nm">Welur, granat</span><span class="pr todo">producent</span></button>
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-len-naturalny.jpg" data-rodzaj="len" data-kolor="neutralne" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-len-naturalny.jpg" alt="" loading="lazy"></span><span class="nm">Len, naturalny</span><span class="pr todo">producent</span></button>
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-len-pasy.jpg" data-rodzaj="len" data-kolor="blekity neutralne" data-wzor="pasy"><span class="face"><img src="assets/img/tkanina-len-pasy.jpg" alt="" loading="lazy"></span><span class="nm">Len w pasy</span><span class="pr todo">producent</span></button>
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-krata-zielona.jpg" data-rodzaj="bawelna" data-kolor="zielenie neutralne" data-wzor="pasy"><span class="face"><img src="assets/img/tkanina-krata-zielona.jpg" alt="" loading="lazy"></span><span class="nm">Krata, bawełna</span><span class="pr todo">producent</span></button>
@@ -850,7 +855,12 @@ legend{padding:0}
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-bananowiec.jpg" data-rodzaj="len" data-kolor="zielenie neutralne" data-wzor="roslinne"><span class="face"><img src="assets/img/tkanina-bananowiec.jpg" alt="" loading="lazy"></span><span class="nm">Liście bananowca, len</span><span class="pr todo">producent</span></button>
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-ptaki.jpg" data-rodzaj="bawelna" data-kolor="blekity" data-wzor="roslinne"><span class="face"><img src="assets/img/tkanina-ptaki.jpg" alt="" loading="lazy"></span><span class="nm">Ptaki na gałęziach</span><span class="pr todo">producent</span></button>
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-motyle.jpg" data-rodzaj="len" data-kolor="neutralne roze" data-wzor="roslinne"><span class="face"><img src="assets/img/tkanina-motyle.jpg" alt="" loading="lazy"></span><span class="nm">Motyle, len</span><span class="pr todo">producent</span></button>
-        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-lampart.jpg" data-rodzaj="aksamit" data-kolor="zolcie neutralne" data-wzor="roslinne"><span class="face"><img src="assets/img/tkanina-lampart.jpg" alt="" loading="lazy"></span><span class="nm">Cętki lamparta, aksamit</span><span class="pr todo">producent</span></button>
+        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-lampart.jpg" data-rodzaj="welur" data-kolor="zolcie neutralne" data-wzor="roslinne"><span class="face"><img src="assets/img/tkanina-lampart.jpg" alt="" loading="lazy"></span><span class="nm">Cętki lamparta, welur</span><span class="pr todo">producent</span></button>
+        <!-- Próbki wełny i abstraktu: grafiki zastępcze wygenerowane w kodzie, do podmiany na zdjęcia próbek z próbników Magdy -->
+        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-welna-jodelka.jpg" data-rodzaj="welna" data-kolor="neutralne" data-wzor="gladka"><span class="face"><img src="assets/img/tkanina-welna-jodelka.jpg" alt="" loading="lazy"></span><span class="nm">Wełna w jodełkę</span><span class="pr todo">producent</span></button>
+        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-welna-krata.jpg" data-rodzaj="welna" data-kolor="zielenie blekity" data-wzor="pasy"><span class="face"><img src="assets/img/tkanina-welna-krata.jpg" alt="" loading="lazy"></span><span class="nm">Wełna w kratę</span><span class="pr todo">producent</span></button>
+        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-welna-abstrakt.jpg" data-rodzaj="welna" data-kolor="zolcie roze" data-wzor="abstrakt"><span class="face"><img src="assets/img/tkanina-welna-abstrakt.jpg" alt="" loading="lazy"></span><span class="nm">Wełna, abstrakt</span><span class="pr todo">producent</span></button>
+        <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-len-abstrakt.jpg" data-rodzaj="len" data-kolor="roze blekity zolcie" data-wzor="abstrakt"><span class="face"><img src="assets/img/tkanina-len-abstrakt.jpg" alt="" loading="lazy"></span><span class="nm">Flame stitch, len</span><span class="pr todo">producent</span></button>
         <!-- Wzór autorski (Konstancja Tanjga), cztery kolorystyki; raport większy niż w próbkach zastępczych -->
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-caballos-musztarda.jpg" data-rodzaj="bawelna" data-kolor="zolcie" data-wzor="roslinne" data-raport=".9"><span class="face"><img src="assets/img/tkanina-caballos-musztarda.jpg" alt="" loading="lazy"></span><span class="nm">Los caballos, musztarda</span><span class="pr">wzór: Konstancja Tanjga</span></button>
         <button class="sw" type="button" aria-pressed="false" data-src="assets/img/tkanina-caballos-blekit.jpg" data-rodzaj="bawelna" data-kolor="blekity" data-wzor="roslinne" data-raport=".9"><span class="face"><img src="assets/img/tkanina-caballos-blekit.jpg" alt="" loading="lazy"></span><span class="nm">Los caballos, błękit</span><span class="pr">wzór: Konstancja Tanjga</span></button>
@@ -862,9 +872,20 @@ legend{padding:0}
       </div>
       <p class="sw-hint">Przeciągnij wzornik w bok. <span class="hint-d">Najedź na tkaninę obok, żeby ją poruszyć.</span><span class="hint-m">Dotknij tkaniny, żeby ją poruszyć.</span></p>
       <p class="sw-more">Tu pokazuję tylko wybór. Pełne kolekcje producentów mam w próbnikach, które przywożę na spotkanie z Tobą albo z Twoim klientem.</p>
+      <div class="collections">
+        <h3>Kolekcje, z którymi pracuję</h3>
+        <dl>
+          <div><dt>Bouclé</dt><dd><a class="ulink" href="https://www.designersguild.com/" target="_blank" rel="noopener">Designers Guild, Cadenza</a></dd></div>
+          <div><dt>Welur</dt><dd><a class="ulink" href="https://www.sanderson.design/fabric/boho-velvets-old-gold-saf0133-09" target="_blank" rel="noopener">Sanderson, Boho Velvets</a> · <a class="ulink" href="https://www.houseofhackney.com/en-eu/collections/fabric/products/artemis-velvet-blush" target="_blank" rel="noopener">House of Hackney, Artemis (zwierzęta i rośliny)</a></dd></div>
+          <div><dt>Len</dt><dd><a class="ulink" href="https://www.osborneandlittle.com/empyrea_linen_f7581.html" target="_blank" rel="noopener">Osborne &amp; Little, Empyrea</a> · <a class="ulink" href="https://linwoodfabric.com/collections/danube" target="_blank" rel="noopener">Linwood, Danube</a> · <a class="ulink" href="https://linwoodfabric.com/collections/lola-printed-linen-stripe" target="_blank" rel="noopener">Linwood, Lola (pasy)</a> · <a class="ulink" href="https://linwoodfabric.com/collections/flori" target="_blank" rel="noopener">Linwood, Flori (rośliny)</a> · <a class="ulink" href="https://fermoie.com/products/flame-stitch-fabric-003" target="_blank" rel="noopener">Fermoie, Flame Stitch (abstrakt)</a></dd></div>
+          <div><dt>Bawełna</dt><dd><a class="ulink" href="https://www.houseofhackney.com/en-eu/collections/fabric/products/artists-stripe-cotton-linen-laurustine-galaxias" target="_blank" rel="noopener">House of Hackney, Artist’s Stripe</a> · <a class="ulink" href="https://fermoie.com/products/york-stripe-fabric-331" target="_blank" rel="noopener">Fermoie, York Stripe</a> · <a class="ulink" href="https://www.osborneandlittle.com/mabel-stripe-ncf4552.html" target="_blank" rel="noopener">Osborne &amp; Little, Mabel Stripe</a></dd></div>
+          <div><dt>Wełna</dt><dd><a class="ulink" href="https://www.moons.co.uk/interior-fabric/categories/upholstery/" target="_blank" rel="noopener">Abraham Moon (pasy i kraty)</a> · <a class="ulink" href="https://linwoodfabric.com/collections/ollaberry-roxburgh" target="_blank" rel="noopener">Linwood, Ollaberry i Roxburgh</a> · <a class="ulink" href="https://linwoodfabric.com/collections/balvenie" target="_blank" rel="noopener">Linwood, Balvenie (gładka)</a> · <a class="ulink" href="https://www.osborneandlittle.com/glencoe-f8142.html" target="_blank" rel="noopener">Osborne &amp; Little, Glencoe (abstrakt)</a></dd></div>
+          <div><dt>Gładkie</dt><dd><a class="ulink" href="https://linwoodfabric.com/collections/pluto" target="_blank" rel="noopener">Linwood, Pluto</a></dd></div>
+        </dl>
+      </div>
       <a class="try m-only" href="obicie.html"><img src="assets/img/kadr-fotel.jpg" alt=""><span><b>Zobacz swój mebel w nowej tkaninie</b>Zrób zdjęcie fotela albo sofy, stuknij w obicie i wybierz tkaninę.</span></a>
       <ul class="logos" aria-label="Producenci tkanin">
-        <li><span class="lg lg-serif">Morris &amp; Co.</span></li><li><span class="lg">SANDERSON</span></li><li><span class="lg lg-serif">Colefax and Fowler</span></li><li><span class="lg lg-wide">designers guild</span></li><li><span class="lg">Osborne &amp; Little</span></li><li><span class="lg lg-wide">LINWOOD</span></li>
+        <li><span class="lg lg-serif">Morris &amp; Co.</span></li><li><span class="lg">SANDERSON</span></li><li><span class="lg lg-serif">Colefax and Fowler</span></li><li><span class="lg lg-wide">designers guild</span></li><li><span class="lg">Osborne &amp; Little</span></li><li><span class="lg lg-wide">LINWOOD</span></li><li><span class="lg lg-serif">Fermoie</span></li><li><span class="lg">House of Hackney</span></li><li><span class="lg lg-serif">Abraham Moon</span></li>
       </ul>
     </section>
 
@@ -1213,7 +1234,7 @@ legend{padding:0}
   // Mockupy wnętrza w 3D (moduł WebGL na dole strony): fotel, sofa z lampą, okno z roletą rzymską przy białej ścianie.
   // Tu przygotowujemy tkaninę: wzór idzie jak jest, gładka dostaje średni kolor próbki i ziarno splotu.
   const MODES = { fotel: 'chair', sofa: 'sofa', roleta: 'blind' };
-  const GRAIN = { boucle: .22, aksamit: .05, len: .1, bawelna: .04 };
+  const GRAIN = { boucle: .22, welur: .05, len: .1, bawelna: .04, welna: .14 };
   let view = 'fotel', fabricEl = null;
   const texCache = new Map();
   const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -1872,7 +1893,7 @@ if (renderer) {
         t.anisotropy = 8; t.repeat.set(1 / tile, 1 / tile); chairTex.set(f.src, t); ok(t);
       };
       if (f.rgb) {
-        // gładka tkanina: średni kolor próbki + ziarno (bouclé mocne, aksamit prawie żadne)
+        // gładka tkanina: średni kolor próbki + ziarno (bouclé mocne, welur prawie żadne)
         const c = document.createElement('canvas'); c.width = c.height = f.size;
         const x = c.getContext('2d'), im = x.createImageData(f.size, f.size);
         for (let i = 0; i < f.size * f.size; i++) { const s = 1 + f.grain[i]; im.data[i * 4] = f.rgb[0] * s; im.data[i * 4 + 1] = f.rgb[1] * s; im.data[i * 4 + 2] = f.rgb[2] * s; im.data[i * 4 + 3] = 255; }
@@ -1882,9 +1903,9 @@ if (renderer) {
   }
   function applyFabric(f, t) {
     fabMat.map = t;
-    const velvet = f.rodzaj === 'aksamit', boucle = f.rodzaj === 'boucle';
+    const velvet = f.rodzaj === 'welur', boucle = f.rodzaj === 'boucle';
     fabMat.bumpMap = boucle ? t : null; fabMat.bumpScale = boucle ? 2.5 : 0;
-    // aksamit: połysk włosa w kolorze tkaniny, bez lustrzanego odbicia
+    // welur: połysk włosa w kolorze tkaniny, bez lustrzanego odbicia
     fabMat.sheen = velvet ? .9 : .2; fabMat.sheenRoughness = velvet ? .45 : .6;
     fabMat.sheenColor.setRGB(...(f.rgb || [110, 105, 95]).map(c => Math.min(1, c / 255 * 1.8)), THREE.SRGBColorSpace);
     fabMat.roughness = 1; fabMat.specularIntensity = velvet ? .15 : .3;
