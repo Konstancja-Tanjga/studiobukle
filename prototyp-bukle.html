@@ -624,7 +624,8 @@ legend{padding:0}
   .m-only{display:block}
   .d-only{display:none !important}
   .topbar{display:flex;position:sticky;top:0;z-index:10;height:var(--topbar);align-items:center;justify-content:space-between;padding:0 8px 0 20px;background:var(--color-paper)}
-  .topbar .mark{font-size:1.4rem;padding-bottom:12px}
+  /* nitka logo leży na dolnej linii paska (postęp przewijania), żeby pętelka była na tej samej linii */
+  .topbar .mark{font-size:1.4rem;padding-bottom:12px;align-self:flex-end;margin-bottom:-1.5px}
   .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--color-brass);transform-origin:left;transform:scaleX(var(--progress,0))}
   .site{display:block}
   .col{padding:0 20px}
@@ -1844,7 +1845,7 @@ if (renderer) {
     box(F, WH + 2 * F, .07, WW / 2 + F / 2, SILL + WH / 2, WALL_Z + .035);
     box(.045, WH, .05, 0, SILL + WH / 2, WALL_Z + .025);                         // słupek
     box(WW + .26, .035, .17, 0, SILL - .02, WALL_Z + .085);                       // parapet
-    // roleta: od wspornika nad oknem w dół, na dole trzy miękkie zakładki
+    // roleta: od górnej krawędzi nad oknem w dół, bez widocznego wspornika, na dole trzy miękkie zakładki
     const BW = WW + .16, TOP = SILL + WH + .14, DROP = .92, FOLD = .3, g = new THREE.PlaneGeometry(BW, DROP, 1, 200);
     const P = g.attributes.position, UV = g.attributes.uv;
     for (let i = 0; i < P.count; i++) {
@@ -1856,7 +1857,6 @@ if (renderer) {
     g.computeVertexNormals();
     const panel = new THREE.Mesh(g, fabMat); panel.castShadow = panel.receiveShadow = true;
     panel.position.set(0, TOP - DROP / 2, WALL_Z + .08); blind.add(panel);
-    box(BW + .02, .045, .05, 0, TOP + .005, WALL_Z + .07, fabMat);                // obszyty wspornik
   }
 
   const loader2 = new THREE.TextureLoader(), chairTex = new Map();
