@@ -23,9 +23,9 @@ button{font:inherit;color:inherit}
 .mark{position:relative;display:inline-block;padding-bottom:12px;font-size:1.55rem;line-height:1;white-space:nowrap;font-weight:340;font-stretch:116%;letter-spacing:.025em;text-decoration:none}
 .mark i{font-style:normal;font-weight:160}
 .thread{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;height:12px}
-.thread i{display:block;height:1px;margin-bottom:1.5px;background:var(--color-brass)}
+.thread i{display:block;height:1px;margin-bottom:1px;background:var(--color-brass)}
 .thread i:first-child{flex:0 0 64%}.thread i:last-child{flex:1 1 auto}
-.thread svg{flex:none;width:22px;height:12px;overflow:visible}
+.thread svg{flex:none;width:22px;height:12px;margin-right:-1px;overflow:visible}
 .thread path{fill:none;stroke:var(--color-brass);stroke-width:1}
 .top-r{display:flex;align-items:center;gap:22px}
 .back{font-size:.92rem;color:var(--color-ink-muted);text-decoration:none}

@@ -258,10 +258,10 @@ h3{font-weight:var(--font-weight-regular);font-size:var(--text-h3);line-height:1
 /* „studio” cieńsze niż „bukle”: jedno słowo, jak adres, ale nazwa czyta się od razu */
 .mark-name i{font-style:normal;font-weight:160}
 .thread{display:flex;align-items:flex-end;height:12px;pointer-events:none}
-.thread i{display:block;height:1px;margin-bottom:1.5px;background:var(--color-brass);transform-origin:left}
+.thread i{display:block;height:1px;margin-bottom:1px;background:var(--color-brass);transform-origin:left}
 .thread i:first-child{flex:0 0 var(--at,64%)}
 .thread i:last-child{flex:1 1 auto}
-.thread svg{flex:none;width:22px;height:12px;overflow:visible}
+.thread svg{flex:none;width:22px;height:12px;margin-right:-1px;overflow:visible}
 .thread path{fill:none;stroke:var(--color-brass);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0}
 .mark .thread{position:absolute;left:0;right:0;bottom:0}
 /* Rysowanie nitki: odcinek, pętelka, odcinek */
@@ -617,7 +617,7 @@ legend{padding:0}
   .d-only{display:none !important}
   .topbar{display:flex;position:sticky;top:0;z-index:10;height:var(--topbar);align-items:center;justify-content:space-between;padding:0 8px 0 20px;background:var(--color-paper)}
   /* nitka logo leży na dolnej linii paska (postęp przewijania), żeby pętelka była na tej samej linii */
-  .topbar .mark{font-size:1.4rem;padding-bottom:12px;align-self:flex-end;margin-bottom:-1.5px}
+  .topbar .mark{font-size:1.4rem;padding-bottom:12px;align-self:flex-end;margin-bottom:-1px}
   .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--color-brass);transform-origin:left;transform:scaleX(var(--progress,0))}
   .site{display:block}
   .col{padding:0 20px}
