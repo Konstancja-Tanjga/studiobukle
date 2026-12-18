@@ -46,14 +46,17 @@ header p{margin-top:14px;max-width:46em;color:var(--color-ink-muted);line-height
 [data-typo="brygada"] .mark-name{font-style:italic;font-weight:500;letter-spacing:.01em}
 [data-typo="fraunces"] .mark-name{font-weight:420;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:.01em}
 .thread{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;height:.3em;pointer-events:none}
-.thread i{display:block;height:max(1px,.012em);margin-bottom:.0375em;background:var(--color-brass);transform-origin:left}
-.thread i:first-child{flex:0 0 64%}
-.thread i:last-child{flex:1 1 auto}
+.thread .ln{flex:1 1 auto;width:auto;display:block;transform-origin:left}
+.thread .ln:first-child{flex:0 0 64%}
+.thread .ln:last-child{flex:1 1 auto}
 .thread svg{flex:none;width:.55em;height:.3em;overflow:visible}
 .thread path{fill:none;stroke:var(--color-brass);stroke-width:.42;stroke-dasharray:1;stroke-dashoffset:0}
-.thread.draw i:first-child{animation:t-line .55s var(--ease-out) backwards}
+/* linie i pętelka to SVG o tej samej siatce (y = 10,5), więc leżą na jednej wysokości; pętelka zachodzi na linie o 1 px, bez szczeliny */
+.thread svg:not(.ln){position:relative;margin:0 -1px}
+.thread .ln path{stroke-dasharray:none}
+.thread.draw .ln:first-child{animation:t-line .55s var(--ease-out) backwards}
 .thread.draw path{animation:t-loop .4s ease-in-out backwards .5s}
-.thread.draw i:last-child{animation:t-line .35s var(--ease-out) backwards .86s}
+.thread.draw .ln:last-child{animation:t-line .35s var(--ease-out) backwards .86s}
 @keyframes t-line{from{transform:scaleX(0)}}
 @keyframes t-loop{from{stroke-dashoffset:1}}
 
@@ -105,7 +108,7 @@ header p{margin-top:14px;max-width:46em;color:var(--color-ink-muted);line-height
 </style>
 </head>
 <body>
-<template id="thread-tpl"><span class="thread" aria-hidden="true"><i></i><svg viewBox="0 0 22 12"><path pathLength="1" d="M0 10.5C7 10.5 11.6 10 12.6 6.4 13.4 3.2 10.9 1 8.8 2.3 6.6 3.7 7.4 7.8 10.8 9.5 13.3 10.7 16 10.5 22 10.5"/></svg><i></i></span></template>
+<template id="thread-tpl"><span class="thread" aria-hidden="true"><svg class="ln" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 10.5H100"/></svg><svg viewBox="0 0 22 12"><path pathLength="1" d="M0 10.5C7 10.5 11.6 10 12.6 6.4 13.4 3.2 10.9 1 8.8 2.3 6.6 3.7 7.4 7.8 10.8 9.5 13.3 10.7 16 10.5 22 10.5"/></svg><svg class="ln" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 10.5H100"/></svg></span></template>
 <div class="wrap">
   <header>
     <h1>Bukle: trzy propozycje typografii</h1>

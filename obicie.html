@@ -55,11 +55,14 @@ a{color:inherit;text-decoration:none}
 .mark{position:relative;display:inline-block;padding-bottom:12px;font-size:1.3rem;line-height:1;white-space:nowrap;font-weight:340;font-stretch:116%;letter-spacing:.025em}
 .mark i{font-style:normal;font-weight:160}
 .thread{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;height:12px}
-.thread i{display:block;height:1px;margin-bottom:1.5px;background:var(--color-brass)}
-.thread i:first-child{flex:0 0 64%}
-.thread i:last-child{flex:1 1 auto}
+.thread .ln{flex:1 1 auto;width:auto;display:block}
+.thread .ln:first-child{flex:0 0 64%}
+.thread .ln:last-child{flex:1 1 auto}
 .thread svg{flex:none;width:22px;height:12px;overflow:visible}
 .thread path{fill:none;stroke:var(--color-brass);stroke-width:1}
+/* linie i pętelka to SVG o tej samej siatce (y = 10,5), więc leżą na jednej wysokości; pętelka zachodzi na linie o 1 px, bez szczeliny */
+.thread svg:not(.ln){position:relative;margin:0 -1px}
+.thread .ln path{stroke-dasharray:none}
 .back{font-size:.92rem;color:var(--color-ink-muted)}
 .ulink{position:relative}
 .ulink::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--color-chalk);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out)}
@@ -142,7 +145,7 @@ h1{font-weight:var(--display-weight);font-size:2.2rem;line-height:1.08;letter-sp
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="mark" href="prototyp-bukle.html" aria-label="studiobukle, strona główna"><i>studio</i>bukle<span class="thread" aria-hidden="true"><i></i><svg viewBox="0 0 22 12"><path d="M0 10.5C7 10.5 11.6 10 12.6 6.4 13.4 3.2 10.9 1 8.8 2.3 6.6 3.7 7.4 7.8 10.8 9.5 13.3 10.7 16 10.5 22 10.5"/></svg><i></i></span></a>
+    <a class="mark" href="prototyp-bukle.html" aria-label="studiobukle, strona główna"><i>studio</i>bukle<span class="thread" aria-hidden="true"><svg class="ln" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 10.5H100"/></svg><svg viewBox="0 0 22 12"><path d="M0 10.5C7 10.5 11.6 10 12.6 6.4 13.4 3.2 10.9 1 8.8 2.3 6.6 3.7 7.4 7.8 10.8 9.5 13.3 10.7 16 10.5 22 10.5"/></svg><svg class="ln" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 10.5H100"/></svg></span></a>
     <a class="back ulink" href="prototyp-bukle.html#tkaniny">Wróć do strony</a>
   </header>
 
