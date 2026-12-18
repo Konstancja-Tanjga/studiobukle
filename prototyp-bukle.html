@@ -358,16 +358,8 @@ h3{font-weight:var(--font-weight-regular);font-size:var(--text-h3);line-height:1
 .ba-tag.r{right:18px}
 .ba-range{position:absolute;bottom:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
 
-/* Dyplom w 3D: karta przechyla się za kursorem, po papierze przesuwa się mosiężny połysk */
-.diploma-layer{display:flex;align-items:center;justify-content:center;perspective:1100px}
-.dip-card{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;width:min(66%,460px);aspect-ratio:1.414;background:#FBFAF7;border:1px solid var(--color-line);
   box-shadow:0 30px 60px -34px rgba(36,35,31,.45),0 2px 6px rgba(36,35,31,.06);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s var(--ease-out);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
-.dip-card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(176,141,62,.55);pointer-events:none}
-.dip-card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),rgba(176,141,62,.22),transparent 45%);pointer-events:none;mix-blend-mode:multiply}
-.dip-card b{font-family:var(--font-display);font-weight:var(--display-weight);font-variation-settings:var(--display-vs);font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:var(--display-tracking)}
-.dip-card span{font-size:var(--text-small);color:var(--color-ink-muted)}
-.dip-card.moving{transition:transform .12s linear}
 
 /* Kalendarz konsultacji: Calendly Magdy (CALENDLY_URL) albo makieta */
 .booking-layer{display:flex;align-items:center;justify-content:center;padding:40px clamp(24px,4vw,56px);border-left:1px solid var(--color-line)}
@@ -698,8 +690,6 @@ legend{padding:0}
   .about-1 .m-media{margin:22px 0 0}
   .m-ph{position:relative;aspect-ratio:4/5;margin:22px 0 0;border:1px solid var(--color-line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px}
   .m-ph .ph-sub{font-size:var(--text-small);color:var(--color-ink-muted)}
-  .m-dip{display:flex;justify-content:center;perspective:900px;margin:26px 0 6px}
-  .m-dip .dip-card{width:88%}
 
   .quotes{margin:26px -20px 0;padding:0 20px}
   .quotes.c-track>figure{flex-basis:86%;padding:22px 20px;border:1px solid var(--color-line)}
@@ -749,9 +739,6 @@ legend{padding:0}
           <div class="slide"><img src="assets/img/realizacje/zaslony-lambrekin-1.webp" alt="Zasłony z lambrekinem na oknie w sypialni"></div>
         </div>
         <span class="slide-count" aria-hidden="true">1 z 5</span>
-      </div>
-      <div class="layer diploma-layer" hidden>
-        <div class="dip-card"><b>Dyplom AMUSF</b><span class="todo">skan do zebrania</span></div>
       </div>
       <div class="layer booking-layer" hidden></div>
       <span class="rail" aria-hidden="true"></span>
@@ -995,14 +982,13 @@ legend{padding:0}
         <p class="intro">Pracowałam zarówno z klientami indywidualnymi, jak i projektantami wnętrz w Anglii. Dziś swoje doświadczenie i pasję rozwijam na rynku polskim, tworząc i odnawiając meble oraz pomagając nadawać wnętrzom indywidualny charakter.</p>
         <div class="m-media m-only"><img src="assets/img/magda-portret.webp" alt="Magda przy pracy: przypina tkaninę do siedziska" loading="lazy"></div>
       </div>
-      <div class="about-2" data-stage="diploma">
+      <div class="about-2" data-stage="photo" data-src="assets/img/magda-portret.webp" data-alt="Magda przy pracy: przypina tkaninę do siedziska">
         <h3>Wykształcenie</h3>
         <ul class="edu">
           <li>London Metropolitan University<span>Tapicerka tradycyjna i nowoczesna</span></li>
           <li>Shoreditch Design Rooms<span>Renowacja i tapicerstwo tradycyjne</span></li>
           <li>Dyplom AMUSF<span>Association of Master Upholsterers and Soft Furnishers</span></li>
         </ul>
-        <div class="m-dip m-only"><div class="dip-card"><b>Dyplom AMUSF</b><span class="todo">skan do zebrania</span></div></div>
         <p class="intro">Szczególne miejsce w moim sercu zajmują angielskie tkaniny, ich szlachetne faktury, kolory i bogactwo wzorów. Inspiruje mnie brytyjskie wzornictwo, jak i prostota mebli z epoki Mid-Century Modern – ich forma, proporcje i ponadczasowa elegancja.</p>
         <p class="intro">Wierzę w piękno rzeczy tworzonych z uwagą, w meble, które zasługują na drugie życie, i wnętrza, które nie podążają ślepo za trendami, lecz mają własną historię.</p>
       </div>
@@ -1165,7 +1151,7 @@ legend{padding:0}
 
   // ---------- Scena desktop: warstwy wchodzą jak roleta ----------
   const slots = [...media.querySelectorAll('.slot')];
-  const L = { drape: media.querySelector('.drape-layer'), works: media.querySelector('.works-layer'), diploma: media.querySelector('.diploma-layer'), booking: media.querySelector('.booking-layer') };
+  const L = { drape: media.querySelector('.drape-layer'), works: media.querySelector('.works-layer'), booking: media.querySelector('.booking-layer') };
   const rail = media.querySelector('.rail');
   const layers = [...slots, ...Object.values(L)];
   let top = null, z = 1, curKey = 'video';
@@ -1405,23 +1391,6 @@ legend{padding:0}
     mba.classList.toggle('show-przed', b.dataset.ba === 'przed');
     mba.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   })));
-
-  // ---------- Dyplom w 3D ----------
-  function tiltable(card, area) {
-    let t = 0;
-    area.addEventListener('pointermove', e => {
-      if (reduce) return;
-      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.classList.add('moving');
-      card.style.setProperty('--ry', ((x - .5) * 16).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
-      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-      clearTimeout(t); t = setTimeout(() => card.classList.remove('moving'), 140);
-    });
-    area.addEventListener('pointerleave', () => { card.classList.remove('moving'); ['--rx', '--ry'].forEach(p => card.style.setProperty(p, '0deg')); });
-  }
-  tiltable(L.diploma.querySelector('.dip-card'), stage);
-  const mdip = document.querySelector('.m-dip .dip-card'); tiltable(mdip, mdip.parentElement);
 
   // ---------- Kalendarz konsultacji: Calendly Magdy albo makieta ----------
   // Wklej link do wydarzenia z Calendly (np. https://calendly.com/studiobukle/konsultacja).
