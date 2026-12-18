@@ -559,7 +559,7 @@ dialog.case[open]{animation:open .7s var(--ease-curtain)}
     document.getElementById('case-title').textContent = p.t;
     const descEl = document.getElementById('case-desc'); descEl.textContent = p.desc || 'Opis realizacji do uzupełnienia.'; descEl.classList.toggle('todo', !p.desc);
     document.getElementById('case-facts').innerHTML =
-      `<dt>Zakres</dt><dd>${p.zakres}</dd><dt>Tkanina</dt><dd>${p.tk} <span class="todo">(producent do uzupełnienia)</span></dd>` +
+      `<dt>Zakres</dt><dd>${p.zakres}</dd><dt>Tkanina</dt><dd>${p.tk}</dd>` +
       `<dt>Wnętrze</dt><dd>${GROUPS.wnetrze[p.wnetrze]}</dd><dt>Projekt</dt><dd class="todo">pracownia, miasto</dd><dt>Rok</dt><dd class="todo">do uzupełnienia</dd>`;
     document.getElementById('case-wa').href = WA + encodeURIComponent(`Dzień dobry, mam projekt podobny do realizacji „${p.t}” ze strony studiobukle.`);
     const pos = visible.indexOf(i);
