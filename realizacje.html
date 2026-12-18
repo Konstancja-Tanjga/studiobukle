@@ -279,7 +279,7 @@ dialog.case[open]{animation:open .7s var(--ease-curtain)}
 (() => {
   // ---------- Dane: jedna lista realizacji (w wersji docelowej osobny plik danych, bez CMS) ----------
   // Zdjęcia: realizacje Magdy (assets/img/realizacje, webp do 1600 px). Rodzaj tkaniny, kolor i styl odczytane ze zdjęć, do sprawdzenia przez Magdę.
-  // Opisy (desc) Magda dośle; puste pole pokazuje „opis do uzupełnienia”.
+  // Opisy (desc): puste pole jest ukryte.
   const IMG = 'assets/img/';
   const P = [
     { id: 'lawka-banquette', t: 'Ławka typu banquette z przeszyciami', o: 'meble', mebel: 'siedzisko', wnetrze: 'dom', rodzaj: 'welna', kolor: 'zielenie', styl: 'wspolczesny',
@@ -557,10 +557,10 @@ dialog.case[open]{animation:open .7s var(--ease-curtain)}
     if (p.przed) setupBA(media.querySelector('.ba'));
     document.getElementById('case-area').textContent = AREAS[p.o];
     document.getElementById('case-title').textContent = p.t;
-    const descEl = document.getElementById('case-desc'); descEl.textContent = p.desc || 'Opis realizacji do uzupełnienia.'; descEl.classList.toggle('todo', !p.desc);
+    const descEl = document.getElementById('case-desc'); descEl.textContent = p.desc || ''; descEl.hidden = !p.desc;
     document.getElementById('case-facts').innerHTML =
-      `<dt>Zakres</dt><dd>${p.zakres}</dd><dt>Tkanina</dt><dd>${p.tk} <span class="todo">(producent do uzupełnienia)</span></dd>` +
-      `<dt>Wnętrze</dt><dd>${GROUPS.wnetrze[p.wnetrze]}</dd><dt>Projekt</dt><dd class="todo">pracownia, miasto</dd><dt>Rok</dt><dd class="todo">do uzupełnienia</dd>`;
+      `<dt>Zakres</dt><dd>${p.zakres}</dd><dt>Tkanina</dt><dd>${p.tk}</dd>` +
+      `<dt>Wnętrze</dt><dd>${GROUPS.wnetrze[p.wnetrze]}</dd>`;
     document.getElementById('case-wa').href = WA + encodeURIComponent(`Dzień dobry, mam projekt podobny do realizacji „${p.t}” ze strony studiobukle.`);
     const pos = visible.indexOf(i);
     document.getElementById('case-pos').textContent = pos >= 0 ? `${pos + 1} z ${visible.length}` : '';
