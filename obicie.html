@@ -256,6 +256,7 @@ const texCache = new Map();
 // i hand (poprawki palcem: czerwone dodaje, niebieskie zdejmuje). Poprawki palcem mają zawsze pierwszeństwo.
 const hand = document.createElement('canvas'), hctx = hand.getContext('2d', { willReadFrequently: true });
 let sel = null, wood = null, taps = [];
+let photo = 0, lay = null, layId = 0, layer = null, layerOff = false, photoSent = 0;   // układ tkaniny na meblu
 
 // ---------- Krok 1: zdjęcie ----------
 const load = async (src, name) => {
@@ -267,6 +268,7 @@ const load = async (src, name) => {
   bctx.drawImage(img, 0, 0, W, H);
   orig = bctx.getImageData(0, 0, W, H).data;
   computeShading();
+  photo++; lay = null; layId++;
   sel = new Uint8Array(W * H); wood = new Uint8Array(W * H); taps = []; hctx.clearRect(0, 0, W, H);
   mctx.clearRect(0, 0, W, H); maskDirty = true; undo = []; $('#undo').disabled = true; fabric = null; imageName = name || 'mebel';
   syncUi(); paint();
@@ -283,6 +285,7 @@ $('#again').addEventListener('click', () => { $('#edit').hidden = true; $('#star
 // ---------- Światło i cień ----------
 // Cień liczony tylko z pikseli obicia (rozmyta jasność w obrębie zaznaczenia): fałdy i przeszycia zostają,
 // stary wzór i ciemna rama obok nie przebijają.
+let K = null;   // ile drobnych detali (szwy, guziki, fałdy) przenosimy w danym miejscu
 let A = null, mean = 0, maskCount = 0, maskDirty = true, patterned = false, Ls = null;
 function computeShading() {
   const n = W * H; L = new Float32Array(n);
@@ -310,6 +313,12 @@ function updateMask() {
   // żeby stary wzór nie przebijał. Gładkie obicie: węższy obszar, fałdy i przeszycia zostają.
   patterned = shade(0.022) > 0.13;
   if (patterned) shade(0.06);
+  // Tam, gdzie stare obicie ma własny wzór (także tylko na części mebla), drobnych detali nie przenosimy
+  const r = Math.max(3, Math.round(Math.max(W, H) * 0.03)), dev = new Float32Array(n);
+  for (let i = 0; i < n; i++) dev[i] = Math.abs(Ls[i] - B[i]) * M[i];
+  const bd = boxBlur(dev, r, W, H), bm = boxBlur(M, r, W, H);
+  K = new Float32Array(n);
+  for (let i = 0; i < n; i++) if (bm[i] > 0.02) K[i] = patterned ? 0.03 : 0.45 - 0.42 * Math.min(1, Math.max(0, (bd[i] / bm[i] / Math.max(B[i], 0.05) - 0.07) / 0.08));
   maskDirty = false;
 }
 function boxBlur(src, r, w, h) {
@@ -347,12 +356,12 @@ function paint() {
     }
     actx.putImageData(out, 0, 0); return;
   }
-  const detail = patterned ? 0.03 : 0.12, t = fabric.texData, pat = t && t.tile ? patternPixels(t, fabric.raport) : null, k = t && t.grain ? t.size / (30 * pxPerCm()) : 0;
+  const t = fabric.texData, pat = t && t.tile ? (lay ? layPixels(t, fabric.raport) : patternPixels(t, fabric.raport)) : null, k = t && t.grain ? t.size / (30 * pxPerCm()) : 0;
   for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
     const a = A[i]; if (a < 0.004) continue;
     const p = i * 4;
     const big = Math.min(1.6, Math.max(0.3, 1 + (B[i] / mean - 1) * 0.9));
-    const det = 1 + Math.max(-0.4, Math.min(0.4, (L[i] - B[i]) / Math.max(B[i], 0.05))) * detail;
+    const det = 1 + Math.max(-0.4, Math.min(0.4, (L[i] - B[i]) / Math.max(B[i], 0.05))) * K[i];
     let s = big * det, r, g, b;
     if (pat) { r = pat[p]; g = pat[p + 1]; b = pat[p + 2]; }
     else if (t) {
@@ -383,6 +392,51 @@ function patternPixels(t, raport) {
   const x = c.getContext('2d'); x.fillStyle = x.createPattern(resized(src, w, h), 'repeat'); x.fillRect(0, 0, W, H);
   Object.assign(t, { px: x.getImageData(0, 0, W, H).data, w, W, H });
   return t.px;
+}
+// Tkanina ułożona na meblu: dla każdego piksela znamy miejsce na tkaninie w centymetrach
+function layPixels(t, raport) {
+  if (!t.mips) {   // coraz mniejsze kopie próbki: tam, gdzie wzór ucieka w głąb, bierzemy mniejszą, więc nie migocze
+    t.mips = [];
+    for (let c = t.tile; ; c = resized(c, Math.max(1, c.width >> 1), Math.max(1, c.height >> 1))) {
+      t.mips.push({ d: c.getContext('2d').getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height });
+      if (Math.min(c.width, c.height) < 12) break;
+    }
+  }
+  const flat = patternPixels(t, raport), out = lay.px ??= new Uint8ClampedArray(W * H * 4), { U, V, size } = lay;
+  const wcm = raport * (t.mirror ? 2 : 1) * scale / 100, hcm = wcm * t.tile.height / t.tile.width;
+  for (let i = 0, p = 0; i < W * H; i++, p += 4) {
+    if (A[i] < 0.004) continue;
+    if (U[i] !== U[i]) { out[p] = flat[p]; out[p + 1] = flat[p + 1]; out[p + 2] = flat[p + 2]; continue; }
+    const level = Math.max(0, Math.min(t.mips.length - 1, Math.round(Math.log2(size[i] / wcm * t.tile.width + 1e-6) - 0.2))), { d, w, h } = t.mips[level];
+    let x = U[i] / wcm, y = V[i] / hcm; x = (x - Math.floor(x)) * w; y = (y - Math.floor(y)) * h;
+    const x0 = Math.min(w - 1, x | 0), y0 = Math.min(h - 1, y | 0), ax = x - x0, ay = y - y0, x1 = x0 + 1 === w ? 0 : x0 + 1, y1 = y0 + 1 === h ? 0 : y0 + 1;
+    const a = (y0 * w + x0) * 4, b = (y0 * w + x1) * 4, c = (y1 * w + x0) * 4, e = (y1 * w + x1) * 4;
+    for (let q = 0; q < 3; q++) out[p + q] = (d[a + q] * (1 - ax) + d[b + q] * ax) * (1 - ay) + (d[c + q] * (1 - ax) + d[e + q] * ax) * ay;
+  }
+  return out;
+}
+// Prosi worker o układ dla bieżącego zaznaczenia. Do tego czasu, i gdy się nie uda, wzór leży płasko.
+function requestLay() {
+  if (layerOff || !fabric?.raport || !hasMask()) return;
+  if (!layer) {
+    try { layer = new Worker('assets/js/uklad-worker.js', { type: 'module' }); } catch { layerOff = true; return; }
+    layer.onmessage = ({ data }) => {
+      if (data.error) { console.warn('Układanie wzoru', data.error); photoSent = 0; }
+      if (data.id !== layId) return;
+      lay = data.full || null; say(''); paint();
+    };
+    layer.onerror = () => { layerOff = true; say(''); };
+  }
+  const k = Math.min(1, 288 / Math.max(W, H)), w = Math.round(W * k), h = Math.round(H * k), m = new Uint8Array(w * h);
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) m[i] = A[Math.min(H - 1, Math.floor((y + .5) / k)) * W + Math.min(W - 1, Math.floor((x + .5) / k))] > 0.5 ? 1 : 0;
+  let rgba = null;
+  if (photoSent !== photo) {
+    const c = document.createElement('canvas'); c.width = c.height = 518;
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(before, 0, 0, 518, 518);
+    rgba = x.getImageData(0, 0, 518, 518).data; photoSent = photo;
+  }
+  if (!lay) say('Układam wzór na meblu…', true);
+  layer.postMessage({ id: ++layId, photo, rgba, mask: m, w, h, W, H, heightPx: pxPerCm() * FURNITURE_CM * k });
 }
 function resized(src, w, h) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -440,7 +494,7 @@ function setMode(m) {
 }
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 const pushUndo = () => { undo.push({ sel: sel.slice(), wood: wood.slice(), taps: taps.slice(), hand: hctx.getImageData(0, 0, W, H) }); if (undo.length > 12) undo.shift(); $('#undo').disabled = false; };
-$('#undo').addEventListener('click', () => { const s = undo.pop(); if (s) { ({ sel, wood, taps } = s); hctx.putImageData(s.hand, 0, 0); composeMask(); } $('#undo').disabled = !undo.length; syncUi(); paint(); });
+$('#undo').addEventListener('click', () => { const s = undo.pop(); if (s) { ({ sel, wood, taps } = s); hctx.putImageData(s.hand, 0, 0); composeMask(); } $('#undo').disabled = !undo.length; syncUi(); paint(); relay(); });
 
 function ensureSegmenter() {
   if (seg || segLoading) return segLoading;
@@ -478,7 +532,7 @@ async function tapSelect(nx, ny) {
   wood = findWood();
   composeMask();
   say(fabric ? '' : 'Teraz wybierz tkaninę poniżej');
-  syncUi(); paint();
+  syncUi(); paint(); relay();
 }
 
 // Składa warstwy w jedno zaznaczenie
@@ -582,6 +636,8 @@ function eraseRegion(px, py) {
   }
   composeMask(); paint();
 }
+// Po zmianie zaznaczenia stary układ zostaje na ekranie, aż policzy się nowy
+const relay = () => { if (fabric?.raport) requestLay(); else { lay = null; layId++; } };
 
 // Kolor w przestrzeni Lab: jasność osobno, więc cień na drewnie mniej przeszkadza
 function smallLab(w, h) {
@@ -665,7 +721,7 @@ stage.addEventListener('pointermove', e => {
 const end = e => {
   if (!drag) return;
   if (mode === 'erase' && !drag.moved && e.type === 'pointerup') eraseRegion(Math.floor(drag.x), Math.floor(drag.y));
-  drag = null; syncUi();
+  drag = null; syncUi(); relay();
 };
 stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
 let raf = 0;
@@ -701,7 +757,7 @@ FABRICS.forEach(f => {
     $('#fabric-name').textContent = f.name;
     $('#scale').hidden = !f.raport;
     if (!hasMask()) { say('Najpierw stuknij w obicie na zdjęciu'); return; }
-    say(''); paint(); curtain(); syncUi();
+    say(''); paint(); curtain(); syncUi(); if (!lay) requestLay();
   });
   chips.append(b);
 });
