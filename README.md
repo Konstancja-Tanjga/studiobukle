@@ -22,7 +22,7 @@ Podgląd: https://studiobukle.vercel.app, docelowo https://studiobukle.pl
 | `meble-na-zamowienie.html` | Podstrona obszaru: banquette, siedziska ogrodowe, poduszki na siedziska, zagłówki (ilustracje kształtów), pufy. |
 | `dekoracje.html` | Podstrona obszaru: zasłony (5 wykończeń), rolety rzymskie, lambrekiny, poduszki, abażury i inne dodatki. |
 | `polityka-prywatnosci.html` | Szkic polityki prywatności do sprawdzenia przez prawnika. |
-| `obicie.html` | Narzędzie na telefon „Twój mebel w nowej tkaninie”: zdjęcie mebla, zaznaczenie obicia, podgląd w wybranej tkaninie. Zdjęcie nie opuszcza telefonu. |
+| `obicie.html` | Narzędzie na telefon „Twój mebel w nowej tkaninie”: zdjęcie mebla, zaznaczenie obicia, podgląd w wybranej tkaninie. Drewniane nogi i rama są pomijane, a wielkość wzoru liczy się w centymetrach (`raport` w tablicy `FABRICS`) względem wysokości mebla. Zdjęcie nie opuszcza telefonu. |
 | `ksiega-znaku.html` | Księga znaku, 20 stron A4 (przycisk „Zapisz jako PDF”). |
 | `etykiety.html` | Etykiety z ceną do wydruku w domu: formularz i arkusz A4 z trzema zawieszkami. |
 | `mobile-bukle.html` | Podgląd strony na siedmiu telefonach. |
