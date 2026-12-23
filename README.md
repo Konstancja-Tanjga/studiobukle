@@ -22,7 +22,7 @@ Podgląd: https://studiobukle.vercel.app, docelowo https://studiobukle.pl
 | `meble-na-zamowienie.html` | Podstrona obszaru: banquette, siedziska ogrodowe, poduszki na siedziska, zagłówki (ilustracje kształtów), pufy. |
 | `dekoracje.html` | Podstrona obszaru: zasłony (5 wykończeń), rolety rzymskie, lambrekiny, poduszki, abażury i inne dodatki. |
 | `polityka-prywatnosci.html` | Szkic polityki prywatności do sprawdzenia przez prawnika. |
-| `obicie.html` | Narzędzie na telefon „Twój mebel w nowej tkaninie”: zdjęcie mebla, zaznaczenie obicia, podgląd w wybranej tkaninie. Zdjęcie nie opuszcza telefonu. |
+| `obicie.html` | Narzędzie na telefon „Twój mebel w nowej tkaninie”: zdjęcie mebla, zaznaczenie obicia, podgląd w wybranej tkaninie. Drewniane nogi i rama są pomijane, a wielkość wzoru liczy się w centymetrach (`raport` w tablicy `FABRICS`) względem wysokości mebla. Wzór układa się w perspektywie na oparciu, siedzisku i bokach: `assets/js/uklad-worker.js` liczy głębię zdjęcia, a `assets/js/uklad.js` rozwija na niej tkaninę. Model (27 MB) pobiera się dopiero po wybraniu tkaniny we wzór. Zdjęcie nie opuszcza telefonu. |
 | `ksiega-znaku.html` | Księga znaku, 20 stron A4 (przycisk „Zapisz jako PDF”). |
 | `etykiety.html` | Etykiety z ceną do wydruku w domu: formularz i arkusz A4 z trzema zawieszkami. |
 | `mobile-bukle.html` | Podgląd strony na siedmiu telefonach. |
@@ -81,6 +81,7 @@ Vercel buduje gałąź `main`. Ustawienia są w `vercel.json`: strona główna z
 ## Źródła i licencje
 
 - Archivo: SIL Open Font License, Google Fonts.
-- three.js (MIT), MediaPipe Interactive Segmenter (Apache 2.0), ładowane z CDN.
+- three.js (MIT), MediaPipe Interactive Segmenter (Apache 2.0), ładowane z CDN; onnxruntime-web (MIT), też z CDN.
+- Depth Anything V2 Small (Apache 2.0), głębia ze zdjęcia: `assets/model/`, eksport ONNX z [fabio-sim/Depth-Anything-ONNX](https://github.com/fabio-sim/Depth-Anything-ONNX), skwantyzowany do 8 bitów.
 - Zdjęcia zastępcze: Pexels (licencja Pexels). Do wymiany na zdjęcia pracowni.
 - Wzór „Los caballos”: Konstancja Tanjga.
